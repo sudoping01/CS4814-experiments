@@ -136,6 +136,23 @@ with its outcome (e.g. print("grasp:", res.ok, res.error)) so a failure can be t
 Answer with ONE ```python code block and nothing else."""
 
 
+def sandbox_rules() -> str:
+    """ASPIRE's executor rules (cap_harness.runtime), stated to the model so its code is not refused."""
+    try:
+        from cap_harness import runtime as rt
+
+        builtins = ", ".join(sorted(k for k in rt._SAFE_BUILTINS if not k.startswith("_")))
+        imports = ", ".join(sorted(rt.ALLOWED_IMPORTS))
+        banned = ", ".join(sorted(rt._SENSITIVE_KEYS))
+    except Exception:
+        builtins, imports, banned = "abs, all, any, bool, dict, enumerate, float, int, len, list, max, min, print, " \
+            "range, reversed, round, set, sorted, str, sum, tuple, zip", "math", "success, reward, qpos"
+    return (f"Sandbox rules (code that breaks them is refused or crashes): the only built-ins are {builtins}; "
+            f"no getattr, hasattr, isinstance, type, open or exec. The only import is "
+            f"`import {imports}`. No names or attributes starting with _; no class, with, global, async or del. "
+            f"Do not use these words in names or attributes: {banned}. Read result fields directly (res.ok, res.error).")
+
+
 def write_program(instruction: str, image: np.ndarray | None = None, image_kind: str = "none",
                   marks: list[str] | None = None, example_file: str = "object_swap_seed1.py") -> tuple[str, dict, str]:
     """Returns (code, usage, the prompt text without the API reference). image_kind: none | raw | marked."""
@@ -153,7 +170,7 @@ def write_program(instruction: str, image: np.ndarray | None = None, image_kind:
         parts.append(image)
     prompt += "Write the program."
     parts.append(prompt)
-    text, usage = generate(parts, system=SYSTEM)
+    text, usage = generate(parts, system=SYSTEM + "\n" + sandbox_rules())
     m = re.search(r"```(?:python)?\s*\n(.*?)```", text, re.S)
     code = (m.group(1) if m else text).strip() + "\n"
     return code, usage, prompt

@@ -14,7 +14,7 @@
   header h1 { margin: 0; font-size: 17px; font-weight: 600; }
   header .sub { color: #9ca3af; font-size: 13px; }
   header .spacer { flex: 1; }
-  .pill { padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #374151; }
+  .pill { color: #fff !important; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #374151; }
   .pill.run { background: #1d4ed8; } .pill.ok { background: var(--ok); } .pill.bad { background: var(--bad); }
   main { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 16px; padding: 16px 20px; align-items: start; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
@@ -39,6 +39,9 @@
   .view img { width: 100%; height: 100%; object-fit: contain; display: block; }
   .view .cap { position: absolute; left: 8px; top: 8px; background: rgba(0,0,0,.6); color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 5px; }
   .view.big { grid-column: 1 / -1; }
+  .view .empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center;
+                 color: #cbd5e1; font-size: 15px; padding: 40px; line-height: 1.6; pointer-events: none; }
+  .view .empty:empty { display: none; }
   .status { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 10px 14px; border-bottom: 1px solid var(--line); }
   .status b { font-size: 15px; }
   pre { margin: 0; font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace; background: #0f172a; color: #e2e8f0; padding: 10px 12px; border-radius: 8px; overflow: auto; max-height: 420px; white-space: pre; }
@@ -122,7 +125,7 @@
       <div class="status"><b id="title">No run yet</b><span class="small" id="sub"></span><span style="flex: 1"></span><span id="verdict"></span></div>
       <div class="body">
         <div class="views">
-          <div class="view big"><img id="v-perception" alt=""><span class="cap">Perception: what the robot's vision saw (after preprocessing)</span></div>
+          <div class="view big"><img id="v-perception" alt=""><span class="cap">Perception: what the robot's vision saw (after preprocessing)</span><div class="empty" id="percMsg"></div></div>
           <div class="view"><img id="v-agentview" alt=""><span class="cap">Scene camera (agentview)</span></div>
           <div class="view"><img id="v-wrist" alt=""><span class="cap">Wrist camera</span></div>
         </div>
@@ -248,9 +251,17 @@ function drawStatus(r) {
   else if (res) { s.className = "pill " + (res.task_success ? "ok" : "bad"); s.textContent = res.task_success ? "success" : "failed"; }
   else { s.className = "pill"; s.textContent = st.state || "idle"; }
   $("#go").disabled = r.running; $("#stop").disabled = !r.running;
+  const nPerc = V.events.filter(e => e.kind === "perception" || e.kind === "marks").length;
+  const pe = res && res.program_error ? (res.program_error.message || JSON.stringify(res.program_error)) : "";
+  $("#percMsg").textContent = nPerc ? "" : r.running
+    ? (st.state === "writing program" ? "The model is writing the program…\nThe first perception call will appear here."
+       : st.state === "loading simulator" || st.state === "starting" ? "Loading the simulator…" : "Waiting for the program's first perception call…")
+    : res ? (pe ? "No perception call: the program stopped before looking at the scene.\n" + pe
+                : "This run made no perception call.") : "";
+  $("#percMsg").style.whiteSpace = "pre-line";
   if (res) {
     $("#verdict").innerHTML = `<span class="${res.task_success ? "ok" : "bad"}">${res.task_success ? "Task succeeded" : "Task failed"}</span>
-      <span class="small"> · ${esc(res.termination_reason || res.error || "")} · ${res.steps ?? "?"} steps · ${res.perception_calls ?? 0} perception calls (${res.perception_failed ?? 0} failed) · ${res.wall_s} s</span>`;
+      <span class="small"> · ${esc(res.termination_reason || res.error || "")}${res.program_error ? ' · <span class="bad">' + esc((res.program_error.message || "").replace("program execution failed: ", "")) + "</span>" : ""} · ${res.steps ?? "?"} steps · ${res.perception_calls ?? 0} perception calls (${res.perception_failed ?? 0} failed) · ${res.wall_s} s</span>`;
     if (!$("#videos").children.length && r.videos.length)
       $("#videos").innerHTML = r.videos.map(v => `<figure style="margin: 0"><video controls muted playsinline src="/runs/${encodeURIComponent(V.run)}/video/${v}.mp4" style="width: 100%; border-radius: 8px"></video><figcaption class="small">${v === "agentview" ? "scene camera" : v === "robot0_eye_in_hand" ? "wrist camera" : v}</figcaption></figure>`).join("");
     if (res.program_error && !$("#log").dataset.err) { $("#log").dataset.err = 1; $("#log").textContent += "\nprogram error: " + JSON.stringify(res.program_error) + "\n"; }
