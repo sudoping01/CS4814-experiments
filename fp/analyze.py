@@ -151,6 +151,8 @@ def _short(c: str) -> str:
 
 
 if __name__ == "__main__":
-    for d in sys.argv[1:]:
-        for s in analyze(Path(d)):
+    import os
+
+    for d in sys.argv[1:]:            # relative to where the command was typed (py.sh changes directory)
+        for s in analyze(Path(os.environ.get("FP_CALLER_CWD", ".")) / d):
             print(s)

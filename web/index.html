@@ -8,6 +8,7 @@
   :root { --bg: #f5f6f8; --card: #fff; --ink: #1b2330; --muted: #66707e; --line: #e2e5ea; --acc: #2563eb;
           --ok: #15803d; --bad: #b91c1c; --warn: #b45309; }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
   header { display: flex; align-items: center; gap: 14px; padding: 12px 20px; background: #111827; color: #fff; }
   header h1 { margin: 0; font-size: 17px; font-weight: 600; }
@@ -15,7 +16,7 @@
   header .spacer { flex: 1; }
   .pill { padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #374151; }
   .pill.run { background: #1d4ed8; } .pill.ok { background: var(--ok); } .pill.bad { background: var(--bad); }
-  main { display: grid; grid-template-columns: 360px 1fr; gap: 16px; padding: 16px 20px; align-items: start; }
+  main { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 16px; padding: 16px 20px; align-items: start; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
   .card h2 { margin: 0; font-size: 14px; padding: 10px 14px; border-bottom: 1px solid var(--line); display: flex; gap: 8px; align-items: baseline; }
   .card h2 .hint { font-weight: 400; color: var(--muted); font-size: 12px; }
@@ -143,7 +144,7 @@
       </div>
       <div class="body" data-p="log" hidden><pre id="log"></pre></div>
       <div class="body" data-p="video" hidden><div class="grid2" id="videos"></div></div>
-      <div class="body" data-p="exp" hidden><div id="exp" class="small">No experiments yet. Run one with <code>./py.sh -m fp.experiment</code>.</div></div>
+      <div class="body" data-p="exp" hidden><div id="exp" class="small" style="overflow-x: auto">No experiments yet. Run one with <code>./py.sh -m fp.experiment</code>.</div></div>
     </div>
   </div>
 </main>

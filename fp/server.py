@@ -196,7 +196,10 @@ class H(BaseHTTPRequestHandler):
                 return self._send(200, run_info(m.group(1), int(q.get("since", ["0"])[0])))
             m = re.match(r"^/live/([^/]+)/(agentview|wrist|perception)\.jpg$", p)
             if m and ID_RE.match(m.group(1)):
-                return self._file(RUNS / m.group(1) / "live" / f"{m.group(2)}.jpg", RUNS)
+                f = RUNS / m.group(1) / "live" / f"{m.group(2)}.jpg"
+                if not f.exists():                         # no frame yet: nothing to show, not an error
+                    return self._send(204, b"", "image/jpeg")
+                return self._file(f, RUNS)
             m = re.match(r"^/runs/([^/]+)/perception/(\d{3}\.jpg)$", p)
             if m and ID_RE.match(m.group(1)):
                 return self._file(RUNS / m.group(1) / "perception" / m.group(2), RUNS)
