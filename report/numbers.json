@@ -1,0 +1,166 @@
+{
+ "sim_llm": {
+  "sam3": {
+   "success": 3,
+   "n": 18,
+   "rate": 0.16666666666666666,
+   "ci95": [
+    0.05836470400465757,
+    0.39222499638359243
+   ],
+   "mean_episode_s": 55.833333333333336,
+   "mean_seg_s": 1.7977676470588237,
+   "calls": 34,
+   "failed_calls": 0,
+   "motion_failures": 15
+  },
+  "nosam": {
+   "success": 2,
+   "n": 18,
+   "rate": 0.1111111111111111,
+   "ci95": [
+    0.031018868453582787,
+    0.3280024486660421
+   ],
+   "mean_episode_s": 68.16111111111111,
+   "mean_seg_s": 4.893522857142856,
+   "calls": 35,
+   "failed_calls": 0,
+   "motion_failures": 16
+  },
+  "fisher_p": 1.0,
+  "by_task": {
+   "soup_basket/sam3": [
+    3,
+    0
+   ],
+   "soup_basket/nosam": [
+    3,
+    0
+   ],
+   "open_drawer/sam3": [
+    3,
+    0
+   ],
+   "open_drawer/nosam": [
+    3,
+    0
+   ],
+   "wine_cabinet/sam3": [
+    3,
+    2
+   ],
+   "wine_cabinet/nosam": [
+    3,
+    1
+   ],
+   "wine_rack/sam3": [
+    3,
+    0
+   ],
+   "wine_rack/nosam": [
+    3,
+    0
+   ],
+   "bowl_drawer/sam3": [
+    3,
+    0
+   ],
+   "bowl_drawer/nosam": [
+    3,
+    0
+   ],
+   "microwave/sam3": [
+    3,
+    1
+   ],
+   "microwave/nosam": [
+    3,
+    1
+   ]
+  }
+ },
+ "sim_fixed": {
+  "sam3": {
+   "success": 6,
+   "n": 18,
+   "rate": 0.3333333333333333,
+   "ci95": [
+    0.1627855436366286,
+    0.5625093065574964
+   ]
+  },
+  "nosam": {
+   "success": 6,
+   "n": 18,
+   "rate": 0.3333333333333333,
+   "ci95": [
+    0.1627855436366286,
+    0.5625093065574964
+   ]
+  },
+  "fisher_p": 1.0,
+  "by_task": {
+   "soup_basket/sam3": [
+    3,
+    3
+   ],
+   "soup_basket/nosam": [
+    3,
+    3
+   ],
+   "open_drawer/sam3": [
+    3,
+    0
+   ],
+   "open_drawer/nosam": [
+    3,
+    0
+   ],
+   "wine_cabinet/sam3": [
+    3,
+    0
+   ],
+   "wine_cabinet/nosam": [
+    3,
+    0
+   ],
+   "wine_rack/sam3": [
+    3,
+    0
+   ],
+   "wine_rack/nosam": [
+    3,
+    0
+   ],
+   "bowl_drawer/sam3": [
+    3,
+    0
+   ],
+   "bowl_drawer/nosam": [
+    3,
+    0
+   ],
+   "microwave/sam3": [
+    3,
+    3
+   ],
+   "microwave/nosam": [
+    3,
+    3
+   ]
+  }
+ },
+ "real_perception": {
+  "sam3": [
+   "<'orange coffee capsule' via sam3: pos (0.386, 0.237, 0.996) top 2.0 cm, size 2.0 x 2.3 cm, score 0.02>",
+   "<'white mug' via sam3: pos (0.412, -0.418, 0.990) top 9.3 cm, size 7.2 x 7.0 cm, score 0.95>",
+   "<'square of masking tape on the table' via sam3: pos (0.607, 0.200, 0.990) top 0.0 cm, size 20.1 x 20.9 cm, score 0.88>"
+  ],
+  "classic": [
+   "<'orange coffee capsule' via classic: pos (0.387, 0.235, 0.996) top 2.0 cm, size 1.1 x 1.2 cm, score 0.44>",
+   "<'white mug' via classic: pos (0.586, 0.225, 0.991) top 4.9 cm, size 8.2 x 2.0 cm, score 1.00>",
+   "None"
+  ]
+ }
+}

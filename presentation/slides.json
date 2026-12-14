@@ -1,0 +1,70 @@
+[
+ {
+  "n": 1,
+  "title": "Title",
+  "prompt": "Title slide. Big hand-lettered title on two lines, with the words 'Eyes' and 'Code' highlighted with yellow marker: \"Giving Code-as-Policy Robots Better Eyes\". Subtitle in handwriting below: \"Does segmentation (SAM 3) change task success? In simulation and on a real robot arm\". Small text at the bottom left: \"Seydou DIALLO  ·  Computer Vision & Image Processing  ·  DAUST  ·  December 2026\". Illustration on the right: a friendly two-armed robot at a table, a speech bubble above it containing exactly these three lines of Python code in a monospace hand font and nothing else:\ncap = find(\"orange capsule\")\nzone = find(\"taped square\")\nmove(cap, inside(zone))\n, and one of its eyes drawn as a camera lens projecting a soft colored mask outline onto an orange coffee capsule on the table."
+ },
+ {
+  "n": 2,
+  "title": "Hook",
+  "prompt": "Opening question slide. Top small handwriting: \"In the last few years, robotics has exploded.\" Center big title in a soft blue cloud shape: \"What if you could just tell a robot what to do?\" Around it, a lively scene: a robot arm in a kitchen, a robot folding a shirt, a robot in a warehouse picking boxes, a humanoid robot waving, a robot in a lab with test tubes, small drones. At the bottom center a person speaking into a speech bubble: \"Put the orange capsule inside the square.\" and an arrow from the bubble to a robot arm reaching for an orange capsule next to a square of tape on a table."
+ },
+ {
+  "n": 3,
+  "title": "How robots got their policies",
+  "prompt": "Timeline slide titled \"How robots got their policies\" with the subtitle \"A policy maps what the robot sees to what it does\". A horizontal hand-drawn road from left to right with four stops, each a pastel card with an icon:\n1 (grey-blue) \"Hand-coded control\" - icon: engineer with a wrench and a flowchart. Caption: \"Engineers write every rule. Precise, but brittle.\"\n2 (mint) \"Learned policies\" - icon: robot learning from a human demonstration and a reward star. Caption: \"Reinforcement & imitation learning. Needs lots of data per task.\"\n3 (lilac) \"Language as policy\" - icon: a big neural network brain with a camera and a speech bubble feeding it, robot arm moving. Caption: \"Vision-language-action models (RT-2, OpenVLA, pi0, GR00T): words and pixels in, motor actions out.\"\n4 (yellow, highlighted, with a small star) \"Code as policy\" - icon: a language model writing a Python program that calls functions, robot executing it. Caption: \"A language model writes a program that calls perception and motion tools (Code as Policies, ASPIRE).\"\nBottom bar with a lightbulb: \"Code is readable, checkable and reusable, but it is only as good as what the robot sees.\""
+ },
+ {
+  "n": 4,
+  "title": "Code as policy",
+  "prompt": "Explainer slide titled \"Code as policy: how it works\". Left to right flow diagram with hand-drawn arrows:\n(1) a person with a speech bubble \"Pick the alphabet soup and put it in the basket\";\n(2) a language model drawn as a friendly brain-robot labeled \"LLM brain (Gemini / Claude)\" writing code;\n(3) a code card showing these exact lines in a monospace hand font:\nsoup = localize_object(\"alphabet soup\")\nmove_to_pose(above(soup))\nclose_gripper()\nbasket = localize_object(\"basket\")\nmove_to_pose(above(basket)); open_gripper()\n(4) a robot arm executing it.\nUnder step (3), a dashed arrow down to a highlighted peach box labeled \"The eyes: perception\" containing a camera image of objects with colored masks, and the text \"localize_object = segmentation + depth -> 3D position\". A big red-ink circle around this peach box with the handwritten note \"our project lives here\"."
+ },
+ {
+  "n": 5,
+  "title": "Research question",
+  "prompt": "Slide titled \"Our question\". A big highlighted card in the middle: \"Does a strong segmentation model (SAM 3) make code-as-policy robots succeed more often than classical image processing?\" Below, two side-by-side pastel cards:\nLeft card, sky blue, title \"With SAM 3\": icon of a camera image with clean colored object masks and a text prompt tag \"orange capsule\". Text: \"Text-prompted segmentation: one sentence, one mask\".\nRight card, mint green, title \"Without SAM\": icon of a camera image with color threshold blobs, edges and a depth ruler. Text: \"Classical image processing: color thresholds, depth, edges, region growing, connected components\".\nBottom bar with a target icon: \"Same tasks, same robot, same program brain: only the eyes change. Measure: task success rate.\""
+ },
+ {
+  "n": 6,
+  "title": "Two platforms",
+  "prompt": "Slide titled \"Two complementary testbeds\" with subtitle \"Same question, two worlds\". Two big rounded panels side by side, number badges 1 and 2 in yellow circles.\nPanel 1 (lilac) title \"Simulation\": drawing of a white Franka robot arm in a simple 3D kitchen with a basket, cans, a drawer and a wine bottle. Bullet lines: \"LIBERO-Pro scenes, run through NVIDIA's ASPIRE\" / \"Brain: Gemini writes the program\" / \"6 tasks x 3 seeds x 2 perception modes\" / \"Judge: the simulator's goal check\".\nPanel 2 (peach) title \"Real robot\": drawing of a bimanual robot (two black arms with white grippers) seen from a torso camera above a wooden table, an orange capsule and a square of masking tape. Bullet lines: \"OpenArm, torso depth camera (ZED)\" / \"Brain: Claude writes the program\" / \"Every move is planned, then approved by a person\" / \"Judge: is the object inside the square?\".\nBottom bar with a lightbulb: \"Every episode is recorded: video, what perception saw, program, log.\""
+ },
+ {
+  "n": 7,
+  "title": "Two ways to see",
+  "prompt": "Slide titled \"Two ways to see\" with subtitle \"Every pipeline ends the same way: mask + depth -> 3D position and size\". Three columns of pastel cards, each a vertical mini flowchart with small doodles and arrows:\nColumn 1, sky blue, header \"SAM 3 (both platforms)\": steps: \"text query: 'orange coffee capsule'\" -> \"SAM 3 returns every matching mask + score\" -> \"keep the best mask with depth\".\nColumn 2, lilac, header \"No SAM in simulation\": steps: \"Gemini points at the object (one pixel)\" -> \"region growing from that seed\" -> \"stop at depth jumps > 6 mm and Canny edges (bilateral-filtered image)\" -> \"keep the largest component\".\nColumn 3, mint green, header \"No SAM on the real robot\": steps: \"HSV color threshold\" -> \"keep pixels raised above the table (depth)\" -> \"opening + closing\" -> \"connected components, size check\" and a small side note box: \"tape square: top-hat keeps thin lines, then holes in the contour hierarchy\".\nAt the bottom a wide peach bar with a small camera-and-ruler icon: \"pixel (u, v) + depth Z -> camera ray -> robot frame -> position, height, size\"."
+ },
+ {
+  "n": 8,
+  "title": "Sim results, Gemini",
+  "prompt": "Results slide titled \"Results 1: simulation, Gemini writes the program\". Left half: a big hand-drawn bar chart with two bars, a blue bar labeled \"SAM 3\" with the value \"3 / 18 (17%)\" above it, and a green bar labeled \"No SAM\" with the value \"2 / 18 (11%)\" above it; the green bar is slightly shorter than the blue one, both bars are short (y axis from 0% to 100%, labeled \"task success\"). Under the chart small text: \"Difference within chance (Fisher p = 1.0)\".\nRight half: three stacked pastel note cards with icons:\nCard 1 (yellow, magnifier icon) \"0 failed perception calls: every call returned a mask\".\nCard 2 (peach, robot arm with a red X icon) \"31 of 31 failures happened in motion: 'final trajectory waypoint did not converge', grasps beside the object\".\nCard 3 (sky blue, stopwatch icon) \"SAM 3: 1.8 s per call. No SAM: 4.9 s (needs a Gemini call to point)\".\nBottom highlighted bar with a lightbulb: \"With model-written programs, the brain was the bottleneck, not the eyes.\""
+ },
+ {
+  "n": 9,
+  "title": "Control",
+  "prompt": "Results slide titled \"Results 2: same program, different eyes\" with subtitle \"ASPIRE's hand-written programs, only perception changes\". In the center, a hand-drawn table with 3 columns: \"Task\", \"SAM 3\", \"No SAM\", and these rows exactly:\n\"Soup in basket\" | \"3/3\" | \"3/3\"\n\"Close microwave\" | \"3/3\" | \"3/3\"\n\"Open drawer\" | \"0/3\" | \"0/3\"\n\"Wine on cabinet\" | \"0/3\" | \"0/3\"\n\"Wine on rack\" | \"0/3\" | \"0/3\"\n\"Bowl in drawer\" | \"0/3\" | \"0/3\"\nand a bold total row: \"Total\" | \"6/18\" | \"6/18\". Use green check marks next to 3/3 cells and small grey crosses next to 0/3 cells. On the right, a small doodle of two identical robots with different eyes (one with a blue camera eye, one with a green magnifier eye) both shrugging, with a speech bubble: \"Same result, task by task\". Bottom bar with a lightbulb: \"In simple simulated scenes, both pipelines saw well enough: the program decided success.\""
+ },
+ {
+  "n": 10,
+  "title": "Real robot perception",
+  "inputs": [
+   "inputs/real_perception.png"
+  ],
+  "prompt": "Slide titled \"Results 3: on the real robot, the scene gets harder\". In the middle, show the provided photo (two camera views side by side) as a framed picture pinned with tape, keeping the photo exactly as it is: do not redraw, restyle or relabel it. Above the left half of the photo a small blue tag \"SAM 3\", above the right half a small green tag \"Classical CV\". Below the photo, three small pastel note cards side by side:\n(yellow) \"Capsule: both found it, 2 mm apart\"\n(sky blue) \"White mug: SAM 3 finds it. Color threshold picks the white box\"\n(peach) \"Taped square half covered by a box: SAM 3 still finds it. Contour method loses it\".\nBottom bar with a lightbulb: \"Classical CV sees colors and shapes. SAM 3 sees objects.\""
+ },
+ {
+  "n": 11,
+  "title": "Takeaways",
+  "prompt": "Slide titled \"What we learned\". Four pastel cards in a 2x2 grid, each with a numbered yellow badge and a small doodle icon:\n1 (lilac, brain icon) \"Brain first. With model-written programs, motion errors dominate: better eyes cannot fix an unreachable pose.\"\n2 (sky blue, eye icon) \"Eyes matter when the scene is hard: similar objects, occlusion, clutter. Simple scenes: any pipeline is enough.\"\n3 (peach, icon: a soup can with a question mark) \"Words vs appearance. Texture swaps break names: 'alphabet soup' no longer looks like soup. Query what it looks like: 'blue soup can'.\"\n4 (mint, toolbox icon) \"Classical image processing is fast, free and explainable, and as precise as SAM 3 for a simple, saturated object.\"\nBottom bar with a shield icon: \"Safety: on the real robot, every motion is planned, shown, and approved by a person at the e-stop.\" Icons must contain no text or letters."
+ },
+ {
+  "n": 12,
+  "title": "Next steps",
+  "prompt": "Slide titled \"Next steps\" with subtitle \"Questions we want to answer next\". Five stacked pastel rows in the style of a research-question list, each with a colored rounded label on the left:\nRQ1 (yellow) \"Does SAM 3 win once scenes are cluttered, with look-alike objects and occlusion?\"\nRQ2 (sky blue) \"Can the program-writing model choose better queries by looking at the image first?\"\nRQ3 (mint) \"How do noise, blur, low light and compression change each pipeline, and can classical enhancement (denoising, CLAHE, gamma) recover it?\"\nRQ4 (lilac) \"Does a SAM 3 annotated image (set-of-mark) help the model write better programs?\"\nRQ5 (peach) \"How many real-robot episodes do we need to see the gap with confidence?\""
+ },
+ {
+  "n": 13,
+  "title": "Thanks",
+  "prompt": "Closing slide. Mostly empty warm off-white background with playful hand-drawn doodles only in the four corners (small robot arms, cameras, colored segmentation outlines drawn around small objects, code brackets, a tape square with an orange capsule). In the center, large handwritten text: \"Thank you\" and below it, smaller: \"Questions & open discussion\". At the bottom center, small text: \"github.com/sudoping01/CS4814-experiments\"."
+ }
+]

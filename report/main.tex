@@ -1,0 +1,376 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{authblk}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage{amsmath, amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, backgrounds, calc}
+\usepackage[backend=biber, style=numeric, sorting=none]{biblatex}
+\usepackage[colorlinks=true, citecolor=blue, linkcolor=blue, urlcolor=blue]{hyperref}
+
+\addbibresource{references.bib}
+
+% Colours used in the figures
+\definecolor{samcol}{HTML}{2E86AB}
+\definecolor{cvcol}{HTML}{7FB069}
+\definecolor{llmcol}{HTML}{A23B72}
+\definecolor{robcol}{HTML}{F18F01}
+\definecolor{greycol}{HTML}{6C757D}
+\definecolor{lightbg}{HTML}{F4F6F8}
+
+% Placeholder for values still to fill
+\newcommand{\tofill}[1]{\textcolor{red}{[#1]}}
+
+% ---- Numbers (from report/numbers.json, written by report/make_figures.py) ----
+\newcommand{\simSamK}{3}\newcommand{\simSamN}{18}\newcommand{\simSamRate}{16.7\%}\newcommand{\simSamCI}{5.8--39.2\%}
+\newcommand{\simNoK}{2}\newcommand{\simNoN}{18}\newcommand{\simNoRate}{11.1\%}\newcommand{\simNoCI}{3.1--32.8\%}
+\newcommand{\simFisher}{1.0}
+\newcommand{\fixSamK}{6}\newcommand{\fixSamN}{18}\newcommand{\fixSamRate}{33.3\%}
+\newcommand{\fixNoK}{6}\newcommand{\fixNoN}{18}\newcommand{\fixNoRate}{33.3\%}
+\newcommand{\fixFisher}{1.0}
+\newcommand{\realSamK}{\tofill{k}}\newcommand{\realSamN}{\tofill{n}}
+\newcommand{\realCvK}{\tofill{k}}\newcommand{\realCvN}{\tofill{n}}
+
+\lstset{basicstyle=\ttfamily\footnotesize, columns=fullflexible, frame=single, framerule=0.4pt,
+        rulecolor=\color{greycol!60}, backgroundcolor=\color{lightbg}, keywordstyle=\color{llmcol}\bfseries,
+        commentstyle=\color{greycol}\itshape, stringstyle=\color{samcol}, language=Python, showstringspaces=false}
+
+\tikzset{
+  box/.style={draw, rounded corners=3pt, align=center, font=\small, minimum height=9mm, inner sep=4pt, fill=white, thick},
+  arr/.style={-{Stealth[length=2mm]}, thick},
+}
+
+\title{\textbf{Giving Code-as-Policy Robots Better Eyes}\\[6pt]
+\large Does segmentation (SAM 3) change task success, in simulation and on a real robot arm?}
+\author{Seydou DIALLO}
+\affil{Dakar American University of Science and Technology (DAUST)\\
+Computer Vision and Image Processing, Final Project\\
+Professor: \tofill{name}}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Robots can now be told what to do in plain language. One of the most transparent ways to do this is \emph{code as policy}: a large language model (LLM) reads the instruction and writes a short program that calls perception and motion functions, and the robot runs it. The program is readable and checkable, but it can only be as good as what the robot sees: every \texttt{localize\_object("...")} call hides a computer vision pipeline. In this project we ask how much that pipeline matters. We compare a modern text-prompted segmentation model, \textbf{SAM 3}, with \textbf{classical image processing} (colour thresholds, depth, edges, region growing, morphology and connected components) on two testbeds: a simulated Franka arm in LIBERO-Pro driven by NVIDIA's ASPIRE framework, where Gemini writes the programs, and a real bimanual OpenArm with a torso depth camera, where Claude writes the programs and a person approves every motion. In simulation, with model-written programs, SAM 3 succeeded in \simSamK/\simSamN{} episodes (\simSamRate) against \simNoK/\simNoN{} (\simNoRate) without SAM; every failure came from motion, not from a failed perception call, so the brain, not the eyes, was the bottleneck. With ASPIRE's hand-written programs, where only perception changes, both conditions reached \fixSamK/\fixSamN{} (\fixSamRate), with the same outcome on every task: in these scenes, the program decided success and either pipeline saw well enough. SAM 3 was also 2.7 times faster per perception call (1.8~s against 4.9~s), because the pipeline without SAM needs a call to the language model to point. On the real robot, both pipelines located a small orange capsule within a few millimetres of each other, but only SAM 3 separated a white mug from a white box and kept finding a taped square when another object covered part of it. We release the code, the benchmark page and every recorded episode (video, perception images, program, log).
+\end{abstract}
+
+%==========================================================
+\section{Introduction}
+%==========================================================
+
+In the last few years, robotics has exploded. Robot arms fold laundry, sort parcels in warehouses, cook, and work in laboratories; humanoid robots walk out of research labs and into factories. Much of this progress comes from one idea: give the robot a \emph{policy} that can be described in words. A policy is the function that maps what the robot sees to what it does. For decades, policies were written by hand by engineers. Then they were learned from data, with reinforcement learning and imitation learning. Today they can be produced by large models that understand language.
+
+There are two main ways to do this. In \textbf{language as policy}, a vision-language-action (VLA) model such as RT-2~\cite{brohan2023rt2}, OpenVLA~\cite{kim2024openvla}, $\pi_0$~\cite{black2024pi0} or GR00T~N1~\cite{bjorck2025gr00t} receives the camera images and the instruction, and outputs motor commands directly. In \textbf{code as policy}~\cite{liang2022cap,huang2023voxposer,lu2026aspire}, a language model writes a program that calls a library of perception and motion functions, and the program is executed. The second approach does not need robot training data for each new task, and its decisions are written down in a form that a person can read, test and correct before anything moves.
+
+\paragraph{A capsule on a table.} Imagine a robot at a workbench, and someone says: ``Put the orange capsule inside the taped square.'' A code-as-policy system answers with a few lines:
+
+\begin{lstlisting}
+cap  = find("orange capsule")
+zone = find("taped square")
+move(cap, inside(zone))
+\end{lstlisting}
+
+Everything that is hard about the task hides inside \texttt{find}. The robot has to turn millions of pixels into ``the capsule is here, 2~cm tall, 1.5~cm wide''. If the capsule is confused with a red mark on the table, or the square is not found because a box covers one of its sides, the program is perfectly correct and the robot still fails. In code as policy, the language model is the brain, but computer vision is the eyes.
+
+\paragraph{The question.} Recent segmentation models promise to make these eyes much better. SAM 3~\cite{carion2025sam3} segments every instance of a concept named in a short text phrase. Before such models, the same job was done with classical image processing: colour thresholds, edges, depth, region growing and connected components~\cite{gonzalez2018dip}. This project asks a simple question: \textbf{for a code-as-policy robot, does a strong segmentation model change how often the task succeeds?} And if it does not, where do the failures come from?
+
+\paragraph{Contributions.} In this project we:
+\begin{itemize}
+  \item build a benchmark that runs the same code-as-policy tasks with SAM 3 and without it, on a simulated arm (LIBERO-Pro~\cite{zhou2025liberopro} through ASPIRE~\cite{lu2026aspire}) and on a real bimanual OpenArm~\cite{openarm};
+  \item implement classical perception pipelines without any segmentation model: model pointing plus region growing on depth and colour edges in simulation, and HSV thresholds, height above the table, morphology, connected components and a top-hat tape detector on the real robot;
+  \item run 36 simulated episodes with programs written by Gemini~\cite{gemini}, a control experiment with fixed hand-written programs, and real-robot episodes with programs written by Claude, where every motion is approved by a person;
+  \item record every episode (video, the images perception received with its masks, the program and the log) and release a small benchmark page to run and browse them.
+\end{itemize}
+
+%==========================================================
+\section{Background}
+%==========================================================
+
+\subsection{From hand-coded control to learned policies}
+
+Classical robot programs are written by engineers: a sequence of poses, a state machine, a few sensor checks. They are precise and predictable, but each new object, layout or task needs new code. Learned policies replace the hand-written rules with a neural network trained by reinforcement learning or by imitating human demonstrations. They handle variation better, but they need a lot of data for every task and every robot, and their decisions are hard to inspect.
+
+\subsection{Language as policy}
+
+Vision-language-action models connect a pretrained vision-language model to the robot's actions. RT-1~\cite{brohan2022rt1} trained a transformer on a large set of real demonstrations; RT-2~\cite{brohan2023rt2} showed that web-scale vision-language knowledge transfers to robot control; OpenVLA~\cite{kim2024openvla}, $\pi_0$~\cite{black2024pi0} and GR00T~N1~\cite{bjorck2025gr00t} followed with open models, flow-matching action heads and humanoid robots. These models are impressive, but they remain closely tied to their training distribution: LIBERO-Pro~\cite{zhou2025liberopro} reports that models scoring above 90\% on the standard LIBERO benchmark~\cite{liu2023libero} can fall to near zero when objects, positions or instructions are perturbed.
+
+\subsection{Code as policy}
+
+Code as Policies~\cite{liang2022cap} showed that a language model, given a few example programs and an API of perception and control functions, can write new robot programs for new instructions, without any robot training. VoxPoser~\cite{huang2023voxposer} extended the idea with 3D value maps that the model composes in code. ASPIRE~\cite{lu2026aspire}, released by NVIDIA in 2026, provides a code-as-policy runtime for LIBERO-Pro and real robots: a sandboxed Python executor, tools such as \texttt{localize\_object}, \texttt{move\_to\_pose} and \texttt{close\_gripper}, and SAM~3 as its default perception. Its \texttt{localize\_object} segments the object in the camera image, back-projects the mask with the depth image to a 3D point cloud in the robot's frame, and returns its pose. This is exactly the step we vary.
+
+\subsection{Segmentation: from classical image processing to SAM 3}
+
+Classical segmentation groups pixels by low-level cues: thresholds on intensity or colour, edges~\cite{canny1986}, region growing from seed points~\cite{adams1994srg}, mathematical morphology and connected components~\cite{gonzalez2018dip}. These methods are fast, need no training data and are easy to explain, but they depend on hand-chosen parameters and break with lighting, texture or clutter. The Segment Anything family changed this: SAM~\cite{kirillov2023sam} segments any object from a point or a box, SAM~2~\cite{ravi2024sam2} extends it to video, and SAM~3~\cite{carion2025sam3} segments all the instances of a concept given as a short noun phrase (\emph{promptable concept segmentation}). For code as policy this is a natural fit: the program already names the object it needs.
+
+%==========================================================
+\section{Methodology}
+%==========================================================
+
+\subsection{Overview}
+
+Figure~\ref{fig:overview} shows the system. The instruction goes to a language model (Gemini in simulation, Claude on the real robot), which writes a program. The program runs against a small API. Its perception calls go to one of two pipelines, SAM~3 or classical image processing, chosen per episode; everything else (the tasks, the robot, the motion functions, the judge) stays the same. Every episode is recorded in its own folder.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=6mm and 9mm]
+  \node[box] (instr) {Instruction\\\footnotesize ``Put the orange capsule\\\footnotesize inside the taped square''};
+  \node[box, right=of instr, fill=llmcol!12, draw=llmcol] (llm) {LLM brain\\\footnotesize Gemini (sim)\\\footnotesize Claude (real)};
+  \node[box, right=of llm] (prog) {Program\\\footnotesize \texttt{find}, \texttt{move},\\\footnotesize \texttt{localize\_object}\ldots};
+  \node[box, right=of prog, fill=robcol!12, draw=robcol] (robot) {Robot\\\footnotesize LIBERO-Pro Franka\\\footnotesize or OpenArm};
+  \node[box, below=12mm of prog, xshift=-22mm, fill=samcol!12, draw=samcol] (sam) {SAM 3\\\footnotesize text prompt $\rightarrow$ masks};
+  \node[box, below=12mm of prog, xshift=22mm, fill=cvcol!15, draw=cvcol] (cv) {Classical CV\\\footnotesize colour, depth, edges,\\\footnotesize region growing};
+  \node[box, below=10mm of sam, xshift=22mm] (geo) {Mask + depth $\rightarrow$ 3D position and size};
+  \node[box, right=of geo, xshift=8mm, fill=lightbg] (rec) {Episode record\\\footnotesize video, perception,\\\footnotesize program, log, result};
+  \draw[arr] (instr) -- (llm);
+  \draw[arr] (llm) -- (prog);
+  \draw[arr] (prog) -- node[above, font=\scriptsize]{motion} (robot);
+  \draw[arr, dashed] (prog) -- node[left, font=\scriptsize]{perception call} (sam);
+  \draw[arr, dashed] (prog) -- (cv);
+  \draw[arr] (sam) -- (geo);
+  \draw[arr] (cv) -- (geo);
+  \draw[arr] (geo.west) -| ++(-1.1,0) |- (prog.west);
+  \draw[arr, greycol] (robot) |- (rec);
+\end{tikzpicture}
+\caption{The benchmark. Only the perception pipeline changes between conditions (dashed arrows); the brain, the program API, the robot and the judge stay the same.}
+\label{fig:overview}
+\end{figure}
+
+\subsection{From a mask to a 3D object}
+
+Both pipelines end the same way. A binary mask $M$ over the image is turned into 3D points with the depth image $Z$ and the pinhole camera model. For a pixel $(u, v)$ with depth $Z(u,v) > 0$ and intrinsics $(f_x, f_y, c_x, c_y)$:
+\begin{equation}
+\mathbf{p}_{\text{cam}} = Z(u,v)\left(\frac{u - c_x}{f_x},\; \frac{v - c_y}{f_y},\; 1\right)^{\!\top},
+\qquad
+\mathbf{p}_{\text{world}} = R\,\mathbf{p}_{\text{cam}} + \mathbf{t},
+\end{equation}
+where $(R, \mathbf{t})$ is the camera pose in the robot's frame, from calibration. On the real robot, the table is a plane with unit normal $\mathbf{n}$ through a point $\mathbf{c}$, so each pixel also gets a height above the table,
+\begin{equation}
+h(u,v) = \mathbf{n}^{\top}\left(\mathbf{p}_{\text{world}}(u,v) - \mathbf{c}\right).
+\end{equation}
+The object's position is the centre of the 5th--95th percentile box of its points (robust to stray depth at the mask's edge), its size is the extent of that box, and its height is the 95th percentile of $h$. In simulation, ASPIRE does the same back-projection inside \texttt{localize\_object}.
+
+\subsection{Perception with SAM 3}
+
+The program's text query (``orange coffee capsule'', ``basket'') is sent with the camera image to SAM~3, which returns every matching instance as a mask with a confidence score. We keep the best-scored mask that has valid depth. We use ASPIRE's SAM~3 service (GPU, on an NVIDIA DGX Spark) for both testbeds.
+
+\subsection{Perception without SAM}
+
+\paragraph{Simulation: pointing and region growing.} ASPIRE's programs only give a text query, and classical methods cannot read text. So we let the language model do the one thing a classical pipeline cannot: it \emph{points} at the named object in the image (one pixel). From that seed, a region grows over neighbouring pixels~\cite{adams1994srg} and stops at object boundaries, which we define with two cues: a depth jump larger than 6~mm between neighbours, and Canny edges~\cite{canny1986} computed on a bilateral-filtered image~\cite{tomasi1998bilateral} (smoothing texture but keeping edges). The region is limited to a 160-pixel radius and the largest connected component is kept. No segmentation model is involved. (The project also contains a second variant, a box drawn by the model and GrabCut, not used in the main benchmark.)
+
+\paragraph{Real robot: colour, height and shape.} On the real robot, the program (written by Claude) gives the classical pipeline explicit parameters instead of a sentence: a colour name and an expected size. The object detector:
+\begin{enumerate}
+  \item smooths the image with a $5\times5$ Gaussian and converts it to HSV;
+  \item keeps pixels inside the colour's HSV range (e.g.\ orange: $H \in [0, 14] \cup [170, 179]$, $S \geq 150$, $V \geq 90$);
+  \item keeps only pixels raised above the table ($0.8~\text{cm} < h < 35~\text{cm}$) and inside the workspace, which removes the table's own texture and shadows;
+  \item cleans the mask with a morphological opening ($3\times3$) and closing ($7\times7$);
+  \item labels connected components and keeps the largest one whose size fits the expected range.
+\end{enumerate}
+The tape square needs a different idea, since tape is flat and almost the colour of the light wooden table. Tape pixels are bright and nearly unsaturated ($S < 13$, $V > 130$) and lie on the table plane ($|h| < 6$~mm). Sunlight glare and white objects pass the same test, so a white top-hat (the mask minus its opening with a $31\times31$ kernel) keeps only structures thinner than about 2~cm, that is, lines. After a closing, we look for \emph{holes} in the contour hierarchy: the region enclosed by a closed line of tape. The largest roughly square hole (4 to 8 vertices after polygon approximation, aspect ratio 0.5--2, filling at least 60\% of its bounding box) is the zone.
+
+\subsection{Simulation testbed}
+
+We use six LIBERO-Pro tasks for which ASPIRE ships a hand-written program (Table~\ref{tab:tasks}). Five come from the ``swap'' suites, where LIBERO-Pro changes object textures and positions to test generalisation. Each episode uses a seed that selects one of the task's saved initial states. ASPIRE runs the program in its sandbox and the simulator's own goal check decides success.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lll}
+\toprule
+Task & LIBERO-Pro suite (id) & Instruction \\
+\midrule
+Soup in basket & object\_swap (0) & Pick the alphabet soup and place it in the basket \\
+Open drawer & goal\_swap (0) & Open the middle layer of the drawer \\
+Wine on cabinet & goal\_swap (2) & Put the wine bottle on the top of the drawer \\
+Wine on rack & goal\_swap (9) & Put the wine bottle on the rack \\
+Bowl in drawer & libero\_10\_swap (3) & Put the black bowl in the bottom drawer of the cabinet and close it \\
+Close microwave & libero\_90 (33) & Close the microwave \\
+\bottomrule
+\end{tabular}
+\caption{Simulation tasks.}
+\label{tab:tasks}
+\end{table}
+
+\paragraph{Programs written by Gemini.} Right after the scene is reset, Gemini (\texttt{gemini-3.5-flash}) receives the instruction, the camera image, ASPIRE's API reference, one example program for a \emph{different} task, and the sandbox's rules (allowed built-ins, only \texttt{import math}, no names starting with an underscore). Its program is checked with ASPIRE's own validator before the episode; if it is rejected, the error is sent back once for a corrected version, like a compiler error (this happened in 6 of 36 episodes). The same program-writing procedure is used in both perception conditions.
+
+\paragraph{Fixed programs (control).} To separate the eyes from the brain, we also run ASPIRE's hand-written programs unchanged, with SAM~3 or without it. Here only perception differs.
+
+\subsection{Real-robot testbed}
+
+The real robot is an OpenArm~\cite{openarm}, a bimanual arm with 7 joints and a gripper per side, with a ZED Mini stereo camera on the torso looking down at a light wooden table. The camera's pose in the robot's frame comes from a calibration fitted to the arms (2.3~mm residual).
+
+\paragraph{Programs written by Claude.} For the real robot, Claude, the AI assistant used throughout the project, writes the task programs (Listing~\ref{lst:capsule}). The same program runs with either perception: \texttt{find} uses the text query with SAM~3, and the colour and size parameters with the classical pipeline.
+
+\begin{lstlisting}[caption={The real-robot program for the capsule task.}, label={lst:capsule}]
+OBJECT = dict(query="orange coffee capsule", colour="orange", max_cm=6)
+ZONE   = dict(query="square of masking tape on the table", tape=True)
+
+def run(r):
+    cap  = r.find(**OBJECT)
+    zone = r.find(**ZONE)
+    if cap is None or zone is None:
+        r.say("cannot see the capsule or the square: stop"); return
+    if r.contains(zone, cap.pos, margin=0.01):
+        r.say("the capsule is already inside the square"); return
+    r.move(cap, r.inside(zone))     # a point inside the square, within reach
+\end{lstlisting}
+
+\paragraph{Safety: a person in the loop.} Programs never drive the motors. \texttt{move} posts a step to the robot's live server; a motion planner (by a teammate) plans a collision-checked pick and place, the plan is shown on a web page as a ghost arm, and a person with the emergency stop approves it before it runs. The planner only reaches the near part of the table ($x < 0.55$~m), so \texttt{inside} puts the goal 3~cm inside the square's near edge.
+
+\paragraph{Judge.} Success must not depend on the perception being tested. Before the episode, SAM~3 locates the square once as a reference; after the episode, the moved object's position comes from the live server's depth-based object tracker. The episode succeeds if that position lies inside the reference square. A person can override the verdict on the benchmark page after watching the video.
+
+\subsection{Recording and the benchmark page}
+
+Every episode, simulated or real, is saved in \texttt{episodes/<id>/}: \texttt{video.mp4} (the camera, with the latest perception drawing in a corner on the real robot), \texttt{perception/*.jpg} (each perception call drawn over the image it received), \texttt{program.py}, \texttt{log.txt} and \texttt{result.json}. A small web page shows the success rate per platform and perception, runs simulated episodes with the camera and perception live, and lists every episode with its video.
+
+%==========================================================
+\section{Results}
+%==========================================================
+
+\subsection{Simulation, programs written by Gemini}
+
+Table~\ref{tab:sim} and Figure~\ref{fig:simllm} show the 36 episodes (6 tasks $\times$ 3 seeds $\times$ 2 perception conditions).
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lccc}
+\toprule
+ & SAM 3 & Without SAM \\
+\midrule
+Successes & \simSamK/\simSamN & \simNoK/\simNoN \\
+Success rate (95\% Wilson interval) & \simSamRate{} (\simSamCI) & \simNoRate{} (\simNoCI) \\
+Perception calls (failed) & 34 (0) & 35 (0) \\
+Mean time per perception call & 1.8 s & 4.9 s \\
+Mean episode time & 55.8 s & 68.2 s \\
+Failures from motion or the goal check & 15/15 & 16/16 \\
+\bottomrule
+\end{tabular}
+\caption{Simulation with Gemini-written programs. Fisher's exact test between the two conditions: $p = \simFisher$.}
+\label{tab:sim}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{images/sim_llm_by_task.png}
+\caption{Success per task with Gemini-written programs (3 seeds each).}
+\label{fig:simllm}
+\end{figure}
+
+SAM~3 succeeded once more than the pipeline without SAM, but with 18 episodes per condition this difference is well within chance (Fisher's $p = \simFisher$). The more important result is \emph{where} the episodes failed. No perception call failed outright in either condition: every call returned a mask. All 31 failures happened later, during motion: the most common message in the logs is \emph{``final trajectory waypoint did not converge''}, when the program asks for a pose the arm cannot reach in the number of steps it allowed, or a grasp that closes beside the object. With model-written programs, the brain was the bottleneck, not the eyes.
+
+\subsection{Simulation, fixed hand-written programs}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{images/sim_fixed_by_task.png}
+\caption{Success per task with ASPIRE's hand-written programs: only perception changes.}
+\label{fig:simfixed}
+\end{figure}
+
+With ASPIRE's hand-written programs, SAM~3 succeeded in \fixSamK/\fixSamN{} episodes (\fixSamRate) and the pipeline without SAM in \fixNoK/\fixNoN{} (\fixNoRate), Fisher's $p = \fixFisher$ (Figure~\ref{fig:simfixed}). The two conditions did not just reach the same total: they had the same outcome on every task. Both succeeded in all three soup and all three microwave episodes, and both failed all the others, where ASPIRE's programs fail after perception has succeeded: the programs' own reports show the objects were localized, then the gripper could not orient to the drawer handle, side-grasp the bottle, or lower the bowl into the drawer. Per episode, perception took 4.0~s with SAM~3 and 8.3~s without it. In these simulated scenes, with one well-separated target object, both pipelines produced positions good enough for the program, and the program, not perception, decided success.
+
+\subsection{What the eyes saw}
+
+Figure~\ref{fig:simperc} shows the first perception call of the soup task. LIBERO-Pro's swap suite replaces the objects' textures, so the can that the instruction calls ``alphabet soup'' no longer looks like one. Asked for ``alphabet soup can'', SAM~3 returned five candidates with low scores (at most 0.29), spread over two different cans and the milk carton: the name no longer identifies one object. In an earlier test run of the same task, its best answer (0.11) was the milk carton itself. ASPIRE's own hand-written program asks for ``blue soup can'' instead, describing what the object looks like rather than what it is called. The pipeline without SAM relies on Gemini's pointing, which uses the whole image and the instruction to choose one object, then grows a tight region around the point.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/sim_perception_soup.png}
+\caption{First perception call of the soup task, seed 1. Left: SAM 3, query ``alphabet soup can'' written by Gemini (five low-score masks on different objects). LIBERO-Pro changes the textures between runs, so the two scenes differ. Right: without SAM, Gemini's point and the grown region.}
+\label{fig:simperc}
+\end{figure}
+
+\subsection{Real robot}
+
+\paragraph{Perception.} Figure~\ref{fig:realperc} compares the two pipelines on the same torso-camera frame.
+\begin{itemize}
+  \item \textbf{Capsule.} Both pipelines found it, 2~mm apart in position (0.386, 0.237~m against 0.387, 0.235~m), and both agreed with the robot's own depth-based object tracker within 2~mm in an earlier frame. SAM~3 gave it a very low score (0.02), so a program that thresholds on the score would have rejected a correct answer.
+  \item \textbf{White mug.} SAM~3 segmented the mug (score 0.95). The colour pipeline cannot tell two white objects apart: it returned one face of the white cardboard box.
+  \item \textbf{Taped square.} With a box standing over one side of the square, SAM~3 still segmented the tape (0.88). The classical detector found nothing, because the box breaks the closed line of tape, so there is no hole in the contour hierarchy. In an earlier frame without the occlusion, both found the square, with centres 0.5~cm apart.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/real_perception.png}
+\caption{Real robot, same frame. Left: SAM 3 with text prompts (capsule, mug, tape square). Right: the classical pipeline (HSV + height + connected components; tape: top-hat + contour holes). The classical pipeline returns the box's side as the ``white mug'' and misses the partly covered square.}
+\label{fig:realperc}
+\end{figure}
+
+\paragraph{Task success.} With Claude-written programs and every motion approved by a person, SAM~3 succeeded in \realSamK/\realSamN{} capsule episodes and the classical pipeline in \realCvK/\realCvN. \tofill{describe the real runs: failures, retries, what the videos show}
+
+%==========================================================
+\section{Discussion}
+%==========================================================
+
+\subsection{Brain or eyes?}
+
+The two simulation experiments tell different parts of the story. When a language model writes the program, motion errors dominate: wrong approach heights, too few steps to converge, grasps that close beside the object. Better segmentation cannot fix a program that asks for an unreachable pose. When the program is fixed, perception is the only thing that changes, and still nothing changed: the same tasks succeeded and failed with both pipelines. In these scenes, one named object stands apart from the others on a plain floor, which is an easy case for any segmentation method; a good enough position is all the program needs. Perception becomes the bottleneck only when the scene makes it hard: similar objects, occlusion, clutter. This is what the real robot showed (two white objects, a partly covered square), and it is where SAM~3's advantage lies. For a code-as-policy system, better eyes pay off once the brain is good enough \emph{and} the scene is hard enough to need them.
+
+\subsection{Words versus appearance}
+
+Text-prompted segmentation inherits a weakness from language: it segments what a word \emph{means}, and a perturbed scene can break the link between the name and the appearance (the ``alphabet soup'' that no longer looks like soup). A program that describes appearance (``blue soup can'') does better. This suggests that the program-writing model should look at the image before choosing its queries, and that queries should describe colour and shape, not only category.
+
+\subsection{What classical image processing still offers}
+
+The classical pipeline is fast, needs no GPU or training data, and every step can be explained and tuned. On the real robot it located a small, saturated object as precisely as SAM~3. Its limits are exactly those taught in an image processing course: it sees colours and shapes, not objects. Two white objects are the same to a colour threshold, and a shape detector built on a closed contour fails as soon as something occludes it. SAM~3's advantage is semantic and grows with clutter.
+
+\subsection{Limitations}
+
+\begin{itemize}
+  \item \textbf{Small samples.} With 18 episodes per condition, only large differences can be detected. More seeds would narrow the intervals.
+  \item \textbf{Low base rate and easy scenes.} With model-written programs, few episodes succeed, which hides perception effects (a floor effect). The simulated scenes have few, well-separated objects; harder scenes (clutter, similar objects) are needed to measure the gap in simulation.
+  \item \textbf{Different baselines on each platform.} The sim pipeline without SAM still uses a language model to point; the real one uses only classical processing with parameters written in the program. They answer the same question, but they are not the same method.
+  \item \textbf{Real-robot scale.} Real episodes are slow and need a person at the robot, so there are few of them, on one task and one table.
+  \item \textbf{Judge.} The real-robot judge uses SAM~3 once to locate the square before the run. It is applied identically to both conditions, but it is not fully independent of SAM~3.
+\end{itemize}
+
+\subsection{Safety}
+
+Programs written by a language model can be wrong in ways that are dangerous on a real robot. In this project, model-written code ran without restriction only in simulation. On the real robot, programs could only request motions through a planner that checks collisions, and nothing moved without a person approving the plan with the emergency stop at hand.
+
+%==========================================================
+\section{Conclusion and Future Work}
+%==========================================================
+
+We built a benchmark that changes only the eyes of a code-as-policy robot, SAM~3 against classical image processing, in simulation and on a real robot arm, and recorded every episode. With programs written by a language model, success was low in both conditions and limited by motion, not perception. With fixed hand-written programs, both pipelines gave exactly the same outcomes, task by task: in simple simulated scenes, perception was good enough either way. On the real robot, SAM~3 handled what classical processing cannot: two objects of the same colour, and a shape partly hidden by another object. Classical processing remained as precise as SAM~3 for a simple, saturated object, at a fraction of the cost.
+
+For future work, we want to:
+\begin{itemize}
+  \item run more seeds and more real-robot episodes, to measure smaller differences;
+  \item let the program-writing model choose its queries from the image (appearance, not category), and give it feedback from failed motions so it can repair its program;
+  \item measure the effect of image degradations (noise, blur, low light, compression) and classical enhancement (denoising, CLAHE, gamma) on both pipelines; the code for this study is already in the project (\texttt{fp/preprocess.py});
+  \item compare with set-of-mark prompting~\cite{yang2023som}, where the model writes its program from the image annotated by SAM~3.
+\end{itemize}
+
+%==========================================================
+\section*{Code and data}
+%==========================================================
+
+Code, the benchmark page and every recorded episode: \url{https://github.com/sudoping01/CS4814-experiments}.
+
+%==========================================================
+\section*{Disclosure of AI Use}
+%==========================================================
+
+AI models are part of this project's method, and we also used an AI assistant to build and document it:
+\begin{itemize}
+  \item \textbf{In the experiments.} Gemini writes the simulated robot programs and points at objects in the pipeline without SAM. Claude (Anthropic) writes the real-robot programs. These roles are described in Section~3 and are part of what is evaluated.
+  \item \textbf{In building the project.} We used Claude as a coding assistant to write the benchmark code, the perception pipelines, the web page and the analysis scripts.
+  \item \textbf{In writing.} Claude helped turn our notes and results into this report, draw the diagrams and format the tables and bibliography. The slide illustrations were generated with Gemini's image model.
+\end{itemize}
+
+We designed the study, chose the tasks and conditions, supervised the real-robot runs, reviewed all the numbers, figures and references in this document, and take full responsibility for it.
+
+\printbibliography[heading=bibintoc]
+
+\end{document}
