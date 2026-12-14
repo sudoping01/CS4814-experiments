@@ -152,7 +152,7 @@ def _run(a, run_dir: Path, live: Live, suite: str, task_id: int, program_file: s
             t = time.time()
             example = "put_bowl_in_bottom_drawer.py" if program_file == "object_swap_seed1.py" else "object_swap_seed1.py"
             new_code, usage, prompt = llm.write_program(instruction, send, a.llm_image, marks, example_file=example)
-            out.update(llm_s=round(time.time() - t, 1), llm_tokens=usage.get("totalTokenCount"),
+            out.update(llm_s=round(time.time() - t, 1), llm_tokens=usage.get("totalTokenCount"), llm_repaired=usage.get("repaired"),
                        llm_prompt=prompt, marks=marks)
             program_path.write_text(new_code)
             live.event("program", source="model", model=llm.MODEL, code=new_code, llm_s=out["llm_s"],

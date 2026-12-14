@@ -173,7 +173,35 @@ def write_program(instruction: str, image: np.ndarray | None = None, image_kind:
         parts.append(image)
     prompt += "Write the program."
     parts.append(prompt)
-    text, usage = generate(parts, system=SYSTEM + "\n" + sandbox_rules())
-    m = re.search(r"```(?:python)?\s*\n(.*?)```", text, re.S)
-    code = (m.group(1) if m else text).strip() + "\n"
+    system = SYSTEM + "\n" + sandbox_rules()
+    text, usage = generate(parts, system=system)
+    code = _code(text)
+    err = check_program(code)
+    if err:                                    # one repair round, like a compiler error fed back to the model
+        text2, usage2 = generate(parts + [f"Your program:\n```python\n{code}```\nwas rejected before running: {err}\n"
+                                          "Answer with the corrected program, ONE ```python code block."], system=system)
+        code = _code(text2)
+        usage = {k: (usage.get(k) or 0) + (usage2.get(k) or 0) for k in set(usage) | set(usage2)
+                 if isinstance(usage.get(k, 0), (int, float)) and isinstance(usage2.get(k, 0), (int, float))}
+        usage["repaired"] = err
     return code, usage, prompt
+
+
+def _code(text: str) -> str:
+    m = re.search(r"```(?:python)?\s*\n(.*?)```", text, re.S)
+    return (m.group(1) if m else text).strip() + "\n"
+
+
+def check_program(code: str) -> str | None:
+    """ASPIRE's own static check (syntax, forbidden nodes and names), run before the episode."""
+    import ast
+    try:
+        from cap_harness.runtime import _ProgramValidator
+        tree = ast.parse(code, mode="exec")
+        _ProgramValidator().visit(tree)
+        compile(tree, "<generated-program>", "exec")
+    except (SyntaxError, ValueError) as e:
+        return f"{type(e).__name__}: {e}"
+    except ImportError:
+        return None
+    return None
