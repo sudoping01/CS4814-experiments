@@ -1,0 +1,22 @@
+{
+  "camera_frame": "camera/agentview",
+  "camera_name": "camera/agentview",
+  "candidates": [
+    {
+      "box_xyxy": [
+        122,
+        219,
+        254,
+        280
+      ],
+      "index": 0,
+      "label": "wooden rack",
+      "mask_pixels": 1667,
+      "score": 0.5
+    }
+  ],
+  "image_shape": [
+    512,
+    800
+  ]
+}

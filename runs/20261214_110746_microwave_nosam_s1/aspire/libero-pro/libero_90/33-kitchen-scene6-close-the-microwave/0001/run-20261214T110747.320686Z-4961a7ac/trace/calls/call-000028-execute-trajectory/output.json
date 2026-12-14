@@ -1,0 +1,242 @@
+{
+  "$type": "ExecutionResult",
+  "diagnostics": {
+    "failed_waypoint": 9
+  },
+  "error": {
+    "$type": "ApiError",
+    "code": "timeout",
+    "details": {
+      "joint_error_rad": 0.015555047841972439,
+      "max_steps": 120,
+      "tolerance_rad": 0.01
+    },
+    "message": "final trajectory waypoint did not converge",
+    "recoverable": true
+  },
+  "final_errors": {},
+  "final_observation": {
+    "$type": "Observation",
+    "cameras": {
+      "agentview": {
+        "$type": "CameraObservation",
+        "camera_pose": {
+          "$type": "Pose",
+          "frame": "robot_base",
+          "position": {
+            "$array_inline": [
+              1.318613174683477,
+              0.0,
+              0.6983500240372423
+            ],
+            "dtype": "float64",
+            "shape": [
+              3
+            ]
+          },
+          "quaternion_wxyz": {
+            "$array_inline": [
+              -0.304849718806489,
+              0.6380177212293419,
+              0.6380177212293417,
+              -0.30484983801576876
+            ],
+            "dtype": "float64",
+            "shape": [
+              4
+            ]
+          }
+        },
+        "depth_shape": [
+          512,
+          800
+        ],
+        "frame": "camera/agentview",
+        "intrinsics": [
+          [
+            618.0386719675123,
+            0.0,
+            400.0
+          ],
+          [
+            0.0,
+            618.0386719675123,
+            256.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "rgb_shape": [
+          512,
+          800,
+          3
+        ],
+        "timestamp_s": 23.25
+      },
+      "robot0_eye_in_hand": {
+        "$type": "CameraObservation",
+        "camera_pose": {
+          "$type": "Pose",
+          "frame": "robot_base",
+          "position": {
+            "$array_inline": [
+              0.45395588047250673,
+              0.0116104566613216,
+              0.09524377047922561
+            ],
+            "dtype": "float64",
+            "shape": [
+              3
+            ]
+          },
+          "quaternion_wxyz": {
+            "$array_inline": [
+              -0.012621493120745668,
+              0.7101629701105493,
+              -0.7039203542873788,
+              -0.0023213390741298762
+            ],
+            "dtype": "float64",
+            "shape": [
+              4
+            ]
+          }
+        },
+        "depth_shape": [
+          512,
+          800
+        ],
+        "frame": "camera/robot0_eye_in_hand",
+        "intrinsics": [
+          [
+            333.6256954473487,
+            0.0,
+            400.0
+          ],
+          [
+            0.0,
+            333.6256954473487,
+            256.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "rgb_shape": [
+          512,
+          800,
+          3
+        ],
+        "timestamp_s": 23.25
+      }
+    },
+    "robot_state": {
+      "$type": "RobotState",
+      "base_frame": "robot_base",
+      "embodiment": "libero",
+      "end_effector_poses": {
+        "primary": {
+          "$type": "Pose",
+          "frame": "robot_base",
+          "position": {
+            "$array_inline": [
+              0.4053668784302501,
+              0.013232829867796588,
+              -0.0024572049183924083
+            ],
+            "dtype": "float64",
+            "shape": [
+              3
+            ]
+          },
+          "quaternion_wxyz": {
+            "$array_inline": [
+              -0.010566247522114032,
+              0.9999079066645771,
+              0.004414312489883517,
+              0.007283299266569802
+            ],
+            "dtype": "float64",
+            "shape": [
+              4
+            ]
+          }
+        }
+      },
+      "gripper_positions": {
+        "primary": 0.0
+      },
+      "joint_names": {
+        "primary": [
+          "robot0_joint1",
+          "robot0_joint2",
+          "robot0_joint3",
+          "robot0_joint4",
+          "robot0_joint5",
+          "robot0_joint6",
+          "robot0_joint7"
+        ]
+      },
+      "joint_positions": {
+        "primary": {
+          "$array_inline": [
+            -0.08057726817510366,
+            0.46308034449905167,
+            0.06173373148054513,
+            -2.631720574020979,
+            -0.17674511042464594,
+            3.1074388588874164,
+            0.9281406960073824
+          ],
+          "dtype": "float64",
+          "shape": [
+            7
+          ]
+        }
+      },
+      "joint_velocities": {
+        "primary": {
+          "$array_inline": [
+            -2.5789349436798534e-05,
+            1.3588507671223972e-05,
+            -0.0001444287324359052,
+            4.824872652992526e-05,
+            -1.0234440821609095e-05,
+            -2.2034922471607008e-05,
+            -2.8602940107425546e-05
+          ],
+          "dtype": "float64",
+          "shape": [
+            7
+          ]
+        }
+      },
+      "timestamp_s": 23.25
+    },
+    "task_context": {
+      "$type": "TaskContext",
+      "family": "90",
+      "language": "close the microwave",
+      "metadata": {
+        "init_mode": "saved",
+        "init_state_count": 50,
+        "init_state_index": 0,
+        "task_ref": "libero_90:33"
+      },
+      "suite": "libero_90",
+      "task_id": 33,
+      "task_name": "KITCHEN_SCENE6_close_the_microwave"
+    },
+    "timestamp_s": 23.25
+  },
+  "ok": false,
+  "status": "timeout",
+  "steps_executed": 129,
+  "terminated": false,
+  "truncated": false
+}

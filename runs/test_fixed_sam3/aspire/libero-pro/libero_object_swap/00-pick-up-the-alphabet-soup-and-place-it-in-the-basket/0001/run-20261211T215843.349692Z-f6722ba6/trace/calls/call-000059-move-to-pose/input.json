@@ -1,0 +1,35 @@
+{
+  "args": [
+    {
+      "$type": "Pose",
+      "frame": "robot_base",
+      "position": {
+        "$array_inline": [
+          0.5885182756410541,
+          0.2849354404642313,
+          0.2844473642400648
+        ],
+        "dtype": "float64",
+        "shape": [
+          3
+        ]
+      },
+      "quaternion_wxyz": {
+        "$array_inline": [
+          -0.001553146195872997,
+          0.999429104192967,
+          0.01527591600400612,
+          -0.030094847053546085
+        ],
+        "dtype": "float64",
+        "shape": [
+          4
+        ]
+      }
+    }
+  ],
+  "kwargs": {
+    "max_steps": 250,
+    "tolerance": 0.03
+  }
+}

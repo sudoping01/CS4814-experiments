@@ -1,0 +1,19 @@
+{
+  "$type": "PlanResult",
+  "diagnostics": {},
+  "error": {
+    "$type": "ApiError",
+    "code": "ik_failed",
+    "details": {
+      "max_orientation_error_rad": 0.15,
+      "max_position_error_m": 0.02,
+      "orientation_error_rad": 0.25626452065589916,
+      "position_error_m": 0.2215858988479986,
+      "provider": "pyroki"
+    },
+    "message": "PyRoki solution exceeds the public pose residual limits",
+    "recoverable": true
+  },
+  "ok": false,
+  "trajectory": null
+}

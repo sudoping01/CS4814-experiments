@@ -1,0 +1,96 @@
+{
+  "$type": "SegmentationSet",
+  "diagnostics": {
+    "provider": "sam3",
+    "query": "alphabet soup can"
+  },
+  "error": null,
+  "ok": true,
+  "segmentations": [
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        397.0990295410156,
+        302.24310302734375,
+        442.63983154296875,
+        369.28631591796875
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "alphabet soup can",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.2890625
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        342.0431213378906,
+        200.8692626953125,
+        377.39385986328125,
+        250.709716796875
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "alphabet soup can",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.2265625
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        252.24803161621094,
+        264.52001953125,
+        295.5633850097656,
+        345.92413330078125
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "alphabet soup can",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.09033203125
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        266.07757568359375,
+        245.2105712890625,
+        291.5791931152344,
+        265.2939453125
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "alphabet soup can",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.061767578125
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        417.268310546875,
+        237.66006469726562,
+        440.2738037109375,
+        266.6230773925781
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "alphabet soup can",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.056884765625
+    }
+  ]
+}

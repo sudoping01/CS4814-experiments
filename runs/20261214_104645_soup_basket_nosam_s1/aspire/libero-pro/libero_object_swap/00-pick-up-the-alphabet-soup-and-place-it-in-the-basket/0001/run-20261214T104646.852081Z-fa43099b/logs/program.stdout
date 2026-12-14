@@ -1,0 +1,11 @@
+open_gripper: True None
+localize target: True None
+move_pregrasp: True None
+move_grasp: True None
+close_gripper: True None
+lift: True None
+localize basket: True None
+move_above_basket: True None
+move_to_drop: True None
+release: True None
+retract: True None

@@ -1,0 +1,237 @@
+{
+  "$type": "ExecutionResult",
+  "diagnostics": {
+    "joint_target_converged": true,
+    "orientation_error_rad": 0.008319186301230424,
+    "position_error_m": 0.002395749961077479,
+    "trajectory_executed": true
+  },
+  "error": null,
+  "final_errors": {
+    "primary": 0.002395749961077479
+  },
+  "final_observation": {
+    "$type": "Observation",
+    "cameras": {
+      "agentview": {
+        "$type": "CameraObservation",
+        "camera_pose": {
+          "$type": "Pose",
+          "frame": "robot_base",
+          "position": {
+            "$array_inline": [
+              1.4965773716836135,
+              5.216182733499864e-07,
+              0.65
+            ],
+            "dtype": "float64",
+            "shape": [
+              3
+            ]
+          },
+          "quaternion_wxyz": {
+            "$array_inline": [
+              -0.34323072246337577,
+              0.6182166363517069,
+              0.6182176496305745,
+              -0.34323140791672757
+            ],
+            "dtype": "float64",
+            "shape": [
+              4
+            ]
+          }
+        },
+        "depth_shape": [
+          512,
+          800
+        ],
+        "frame": "camera/agentview",
+        "intrinsics": [
+          [
+            618.0386719675123,
+            0.0,
+            400.0
+          ],
+          [
+            0.0,
+            618.0386719675123,
+            256.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "rgb_shape": [
+          512,
+          800,
+          3
+        ],
+        "timestamp_s": 17.45
+      },
+      "robot0_eye_in_hand": {
+        "$type": "CameraObservation",
+        "camera_pose": {
+          "$type": "Pose",
+          "frame": "robot_base",
+          "position": {
+            "$array_inline": [
+              0.5752704099157832,
+              0.28987582068455164,
+              0.45319594674989344
+            ],
+            "dtype": "float64",
+            "shape": [
+              3
+            ]
+          },
+          "quaternion_wxyz": {
+            "$array_inline": [
+              0.020841304961022232,
+              0.7172890576764321,
+              -0.6960979705512285,
+              -0.02257572013555183
+            ],
+            "dtype": "float64",
+            "shape": [
+              4
+            ]
+          }
+        },
+        "depth_shape": [
+          512,
+          800
+        ],
+        "frame": "camera/robot0_eye_in_hand",
+        "intrinsics": [
+          [
+            333.6256954473487,
+            0.0,
+            400.0
+          ],
+          [
+            0.0,
+            333.6256954473487,
+            256.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "rgb_shape": [
+          512,
+          800,
+          3
+        ],
+        "timestamp_s": 17.45
+      }
+    },
+    "robot_state": {
+      "$type": "RobotState",
+      "base_frame": "robot_base",
+      "embodiment": "libero",
+      "end_effector_poses": {
+        "primary": {
+          "$type": "Pose",
+          "frame": "robot_base",
+          "position": {
+            "$array_inline": [
+              0.5194093877663566,
+              0.2885130731719883,
+              0.35940892388556345
+            ],
+            "dtype": "float64",
+            "shape": [
+              3
+            ]
+          },
+          "quaternion_wxyz": {
+            "$array_inline": [
+              -0.0012062918068378912,
+              0.9994144830242168,
+              0.014985897265639243,
+              -0.030735303230293744
+            ],
+            "dtype": "float64",
+            "shape": [
+              4
+            ]
+          }
+        }
+      },
+      "gripper_positions": {
+        "primary": 0.7738411656723548
+      },
+      "joint_names": {
+        "primary": [
+          "robot0_joint1",
+          "robot0_joint2",
+          "robot0_joint3",
+          "robot0_joint4",
+          "robot0_joint5",
+          "robot0_joint6",
+          "robot0_joint7"
+        ]
+      },
+      "joint_positions": {
+        "primary": {
+          "$array_inline": [
+            0.20646033738241065,
+            0.16068303323132072,
+            0.3116274572302449,
+            -1.7963031184910585,
+            -0.01843119821868493,
+            1.8965816350424705,
+            1.27788494421369
+          ],
+          "dtype": "float64",
+          "shape": [
+            7
+          ]
+        }
+      },
+      "joint_velocities": {
+        "primary": {
+          "$array_inline": [
+            3.692530443084242e-06,
+            0.0032280759434842824,
+            1.0301481580897414e-05,
+            0.04338527725186111,
+            -4.4735796634283575e-05,
+            -5.605631769216471e-05,
+            0.00011570622677765734
+          ],
+          "dtype": "float64",
+          "shape": [
+            7
+          ]
+        }
+      },
+      "timestamp_s": 17.45
+    },
+    "task_context": {
+      "$type": "TaskContext",
+      "family": "object",
+      "language": "Pick the alphabet soup and place it in the basket",
+      "metadata": {
+        "init_mode": "saved",
+        "init_state_count": 50,
+        "init_state_index": 0,
+        "task_ref": "libero_object_swap:0"
+      },
+      "suite": "libero_object_swap",
+      "task_id": 0,
+      "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket"
+    },
+    "timestamp_s": 17.45
+  },
+  "ok": true,
+  "status": "success",
+  "steps_executed": 79,
+  "terminated": false,
+  "truncated": false
+}

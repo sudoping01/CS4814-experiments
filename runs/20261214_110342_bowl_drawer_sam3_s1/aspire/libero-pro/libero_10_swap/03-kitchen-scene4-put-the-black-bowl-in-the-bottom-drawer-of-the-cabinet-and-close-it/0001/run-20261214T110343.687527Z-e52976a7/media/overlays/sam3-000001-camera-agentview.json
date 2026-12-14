@@ -1,0 +1,70 @@
+{
+  "camera_frame": "camera/agentview",
+  "camera_name": "camera/agentview",
+  "candidates": [
+    {
+      "box_xyxy": [
+        392,
+        243,
+        458,
+        295
+      ],
+      "index": 0,
+      "label": "black bowl",
+      "mask_pixels": 2434,
+      "score": 0.671875
+    },
+    {
+      "box_xyxy": [
+        432,
+        21,
+        447,
+        31
+      ],
+      "index": 1,
+      "label": "black bowl",
+      "mask_pixels": 136,
+      "score": 0.08544921875
+    },
+    {
+      "box_xyxy": [
+        395,
+        276,
+        454,
+        295
+      ],
+      "index": 2,
+      "label": "black bowl",
+      "mask_pixels": 425,
+      "score": 0.08203125
+    },
+    {
+      "box_xyxy": [
+        352,
+        22,
+        363,
+        30
+      ],
+      "index": 3,
+      "label": "black bowl",
+      "mask_pixels": 60,
+      "score": 0.0771484375
+    },
+    {
+      "box_xyxy": [
+        392,
+        243,
+        458,
+        295
+      ],
+      "index": 4,
+      "label": "black bowl",
+      "mask_pixels": 2452,
+      "score": 0.06884765625
+    }
+  ],
+  "image_shape": [
+    512,
+    800
+  ]
+}

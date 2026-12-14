@@ -1,0 +1,11 @@
+find soup: True True
+find basket: True True
+open_gripper: True None
+approach_soup: False timeout: final trajectory waypoint did not converge
+descend_soup: True None
+close_gripper: True None
+lift_soup: True None
+above_basket: True None
+lower_basket: True None
+release_soup: True None
+retreat: True None

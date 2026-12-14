@@ -1,0 +1,71 @@
+{
+  "$type": "LocalizationResult",
+  "diagnostics": {},
+  "error": null,
+  "geometry": {
+    "$type": "ObjectGeometry",
+    "extents": {
+      "$array_inline": [
+        0.08342340089915248,
+        0.08660499420292346,
+        0.07849816113379648
+      ],
+      "dtype": "float64",
+      "shape": [
+        3
+      ]
+    },
+    "point_count": 709,
+    "pose": {
+      "$type": "Pose",
+      "frame": "robot_base",
+      "position": {
+        "$array_inline": [
+          0.4548983494466699,
+          0.06400670451446543,
+          0.0098018625262236
+        ],
+        "dtype": "float64",
+        "shape": [
+          3
+        ]
+      },
+      "quaternion_wxyz": {
+        "$array_inline": [
+          0.3253593277141077,
+          -0.722402795524109,
+          -0.6069120264981678,
+          -0.06271603447495312
+        ],
+        "dtype": "float64",
+        "shape": [
+          4
+        ]
+      }
+    }
+  },
+  "ok": true,
+  "point_cloud": {
+    "$type": "PointCloud",
+    "frame": "robot_base",
+    "has_colors": true,
+    "point_count": 709
+  },
+  "segmentation": {
+    "$type": "Segmentation",
+    "box_xyxy": [
+      412.0,
+      242.0,
+      450.0,
+      272.0
+    ],
+    "camera_name": "agentview",
+    "frame": "camera/agentview",
+    "label": "black bowl",
+    "mask_shape": [
+      512,
+      800
+    ],
+    "score": 0.5
+  }
+}

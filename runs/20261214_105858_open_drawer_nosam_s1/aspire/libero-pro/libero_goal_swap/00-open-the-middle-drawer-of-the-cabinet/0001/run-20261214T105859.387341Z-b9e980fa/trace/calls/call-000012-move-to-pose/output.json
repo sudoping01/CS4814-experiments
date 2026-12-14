@@ -1,0 +1,242 @@
+{
+  "$type": "ExecutionResult",
+  "diagnostics": {
+    "failed_waypoint": 8
+  },
+  "error": {
+    "$type": "ApiError",
+    "code": "timeout",
+    "details": {
+      "joint_error_rad": 0.310757415523943,
+      "max_steps": 120,
+      "tolerance_rad": 0.01
+    },
+    "message": "final trajectory waypoint did not converge",
+    "recoverable": true
+  },
+  "final_errors": {},
+  "final_observation": {
+    "$type": "Observation",
+    "cameras": {
+      "agentview": {
+        "$type": "CameraObservation",
+        "camera_pose": {
+          "$type": "Pose",
+          "frame": "robot_base",
+          "position": {
+            "$array_inline": [
+              1.318613174683477,
+              0.0,
+              0.6983500240372423
+            ],
+            "dtype": "float64",
+            "shape": [
+              3
+            ]
+          },
+          "quaternion_wxyz": {
+            "$array_inline": [
+              -0.304849718806489,
+              0.6380177212293419,
+              0.6380177212293417,
+              -0.30484983801576876
+            ],
+            "dtype": "float64",
+            "shape": [
+              4
+            ]
+          }
+        },
+        "depth_shape": [
+          512,
+          800
+        ],
+        "frame": "camera/agentview",
+        "intrinsics": [
+          [
+            618.0386719675123,
+            0.0,
+            400.0
+          ],
+          [
+            0.0,
+            618.0386719675123,
+            256.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "rgb_shape": [
+          512,
+          800,
+          3
+        ],
+        "timestamp_s": 8.55
+      },
+      "robot0_eye_in_hand": {
+        "$type": "CameraObservation",
+        "camera_pose": {
+          "$type": "Pose",
+          "frame": "robot_base",
+          "position": {
+            "$array_inline": [
+              0.4287414821148598,
+              -0.1557746008923173,
+              0.3157549145449373
+            ],
+            "dtype": "float64",
+            "shape": [
+              3
+            ]
+          },
+          "quaternion_wxyz": {
+            "$array_inline": [
+              -0.040981053685006576,
+              -0.7037181334981935,
+              0.7055829520218796,
+              0.07248475454035527
+            ],
+            "dtype": "float64",
+            "shape": [
+              4
+            ]
+          }
+        },
+        "depth_shape": [
+          512,
+          800
+        ],
+        "frame": "camera/robot0_eye_in_hand",
+        "intrinsics": [
+          [
+            333.6256954473487,
+            0.0,
+            400.0
+          ],
+          [
+            0.0,
+            333.6256954473487,
+            256.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "rgb_shape": [
+          512,
+          800,
+          3
+        ],
+        "timestamp_s": 8.55
+      }
+    },
+    "robot_state": {
+      "$type": "RobotState",
+      "base_frame": "robot_base",
+      "embodiment": "libero",
+      "end_effector_poses": {
+        "primary": {
+          "$type": "Pose",
+          "frame": "robot_base",
+          "position": {
+            "$array_inline": [
+              0.3638799043599463,
+              -0.15149468370574917,
+              0.22809833399665347
+            ],
+            "dtype": "float64",
+            "shape": [
+              3
+            ]
+          },
+          "quaternion_wxyz": {
+            "$array_inline": [
+              -0.02227657512158623,
+              0.996526356870206,
+              -0.001318589172350836,
+              -0.08023238489813084
+            ],
+            "dtype": "float64",
+            "shape": [
+              4
+            ]
+          }
+        }
+      },
+      "gripper_positions": {
+        "primary": 0.8742068436089406
+      },
+      "joint_names": {
+        "primary": [
+          "robot0_joint1",
+          "robot0_joint2",
+          "robot0_joint3",
+          "robot0_joint4",
+          "robot0_joint5",
+          "robot0_joint6",
+          "robot0_joint7"
+        ]
+      },
+      "joint_positions": {
+        "primary": {
+          "$array_inline": [
+            -0.15824352732321684,
+            -0.2215055324877228,
+            -0.23092821920183548,
+            -2.5800372863384005,
+            -0.08404257218866204,
+            2.1964788267703685,
+            0.46396046961935306
+          ],
+          "dtype": "float64",
+          "shape": [
+            7
+          ]
+        }
+      },
+      "joint_velocities": {
+        "primary": {
+          "$array_inline": [
+            4.0180540223090366e-06,
+            0.0002864160120425954,
+            4.039986911003729e-06,
+            0.00027542541268455963,
+            -5.1672561101312415e-05,
+            -1.696288363973544e-05,
+            5.922186322384912e-05
+          ],
+          "dtype": "float64",
+          "shape": [
+            7
+          ]
+        }
+      },
+      "timestamp_s": 8.55
+    },
+    "task_context": {
+      "$type": "TaskContext",
+      "family": "goal",
+      "language": "Open the middle layer of the drawer",
+      "metadata": {
+        "init_mode": "saved",
+        "init_state_count": 50,
+        "init_state_index": 0,
+        "task_ref": "libero_goal_swap:0"
+      },
+      "suite": "libero_goal_swap",
+      "task_id": 0,
+      "task_name": "open_the_middle_drawer_of_the_cabinet"
+    },
+    "timestamp_s": 8.55
+  },
+  "ok": false,
+  "status": "timeout",
+  "steps_executed": 128,
+  "terminated": false,
+  "truncated": false
+}

@@ -1,0 +1,42 @@
+{
+  "$type": "ObjectGeometry",
+  "extents": {
+    "$array_inline": [
+      0.3157265537510585,
+      0.21285752599781343,
+      0.24003208377014382
+    ],
+    "dtype": "float64",
+    "shape": [
+      3
+    ]
+  },
+  "point_count": 11797,
+  "pose": {
+    "$type": "Pose",
+    "frame": "robot_base",
+    "position": {
+      "$array_inline": [
+        0.5327382278582321,
+        0.2775503547482589,
+        0.06429742937074734
+      ],
+      "dtype": "float64",
+      "shape": [
+        3
+      ]
+    },
+    "quaternion_wxyz": {
+      "$array_inline": [
+        0.9844406081483107,
+        0.029185992556757287,
+        0.1534520593594727,
+        -0.08048187588145533
+      ],
+      "dtype": "float64",
+      "shape": [
+        4
+      ]
+    }
+  }
+}

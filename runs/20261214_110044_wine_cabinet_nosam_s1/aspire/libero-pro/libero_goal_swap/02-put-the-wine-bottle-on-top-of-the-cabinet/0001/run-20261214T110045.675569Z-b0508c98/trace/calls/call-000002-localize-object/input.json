@@ -1,0 +1,8 @@
+{
+  "args": [
+    "wine bottle"
+  ],
+  "kwargs": {
+    "camera_name": "agentview"
+  }
+}

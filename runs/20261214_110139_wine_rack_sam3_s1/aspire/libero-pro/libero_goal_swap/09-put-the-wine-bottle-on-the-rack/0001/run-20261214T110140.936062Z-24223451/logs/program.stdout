@@ -1,0 +1,14 @@
+open gripper: True None
+localize bottle: True None
+pregrasp: True None
+grasp position: False timeout: final trajectory waypoint did not converge
+close gripper: True None
+lift step 1: True None
+lift step 2: True None
+lift step 3: True None
+lift step 4: True None
+localize rack: True None
+move above rack: False ik_failed: PyRoki solution exceeds the public pose residual limits
+move to place: False timeout: final trajectory waypoint did not converge
+release bottle: True None
+retreat: False ik_failed: PyRoki solution exceeds the public pose residual limits

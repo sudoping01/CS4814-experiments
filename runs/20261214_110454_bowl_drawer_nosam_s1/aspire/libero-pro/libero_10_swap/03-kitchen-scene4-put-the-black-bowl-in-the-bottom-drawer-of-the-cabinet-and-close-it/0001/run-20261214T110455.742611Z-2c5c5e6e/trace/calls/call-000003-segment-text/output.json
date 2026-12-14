@@ -1,0 +1,28 @@
+{
+  "$type": "SegmentationSet",
+  "diagnostics": {
+    "provider": "vlm_region",
+    "query": "black bowl"
+  },
+  "error": null,
+  "ok": true,
+  "segmentations": [
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        412.0,
+        242.0,
+        450.0,
+        272.0
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "black bowl",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.5
+    }
+  ]
+}

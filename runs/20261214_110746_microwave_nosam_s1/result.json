@@ -1,0 +1,85 @@
+{
+ "run_id": "20261214_110746_microwave_nosam_s1",
+ "task": "microwave",
+ "suite": "libero_90",
+ "task_id": 33,
+ "seed": 1,
+ "mode": "llm",
+ "backend": "vlm_region",
+ "pre": "none",
+ "llm_image": "raw",
+ "instruction": "close the microwave",
+ "task_language": "close the microwave",
+ "llm_s": 53.1,
+ "llm_tokens": 15689,
+ "llm_repaired": null,
+ "llm_prompt": "Task: \"close the microwave\".\nThis is the agentview camera image of the scene at the start.\nWrite the program.",
+ "marks": null,
+ "task_success": true,
+ "program_ok": true,
+ "termination_reason": "task_succeeded",
+ "aspire_run": "aspire/libero-pro/libero_90/33-kitchen-scene6-close-the-microwave/0001/run-20261214T110747.320686Z-4961a7ac",
+ "steps": 634,
+ "sim_s": 31.7,
+ "program_error": null,
+ "stdout": "close gripper: True \nlocalize door: True \nlocalize microwave: True \nmove pre_push: False timeout: final trajectory waypoint did not converge\nmove push_start: True \npush w1: True \npush w2: False timeout: final trajectory waypoint did not converge\npush w3: False timeout: final trajectory waypoint did not converge\nretreat: False terminated: episode ended before trajectory execution completed\n",
+ "perception_calls": 2,
+ "perception_failed": 0,
+ "perception_s": 8.206,
+ "first_score": 0.5,
+ "psnr_db": null,
+ "calls": [
+  {
+   "i": 0,
+   "call": "text",
+   "query": "microwave door",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 5429,
+   "error": null,
+   "t_pre_s": 0.0003,
+   "t_seg_s": 4.4359,
+   "img": {
+    "mean": 110.70688232421875,
+    "contrast": 72.02715330335619,
+    "sharpness": 416.4276429852903
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1393,
+   "vlm_point": [
+    488.8,
+    219.1
+   ]
+  },
+  {
+   "i": 1,
+   "call": "text",
+   "query": "microwave",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 16781,
+   "error": null,
+   "t_pre_s": 0.0001,
+   "t_seg_s": 3.7704,
+   "img": {
+    "mean": 110.70688232421875,
+    "contrast": 72.02715330335619,
+    "sharpness": 416.4276429852903
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1426,
+   "vlm_point": [
+    603.2,
+    302.1
+   ]
+  }
+ ],
+ "wall_s": 85.3,
+ "episode": "sim-microwave-nosam-s1-20261214_110911"
+}

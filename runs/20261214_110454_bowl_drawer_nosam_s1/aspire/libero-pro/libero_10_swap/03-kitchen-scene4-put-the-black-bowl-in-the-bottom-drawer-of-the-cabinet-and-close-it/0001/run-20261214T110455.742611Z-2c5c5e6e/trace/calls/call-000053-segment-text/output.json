@@ -1,0 +1,28 @@
+{
+  "$type": "SegmentationSet",
+  "diagnostics": {
+    "provider": "vlm_region",
+    "query": "cabinet"
+  },
+  "error": null,
+  "ok": true,
+  "segmentations": [
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        91.0,
+        237.0,
+        259.0,
+        351.0
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "cabinet",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.5
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "$type": "SegmentationSet",
+  "diagnostics": {
+    "provider": "sam3",
+    "query": "microwave door"
+  },
+  "error": null,
+  "ok": true,
+  "segmentations": [
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        577.8311767578125,
+        285.3814392089844,
+        642.0476684570312,
+        433.3750305175781
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "microwave door",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.10986328125
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        579.8426513671875,
+        -1.6791458129882812,
+        775.0435791015625,
+        40.6170768737793
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "microwave door",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.055419921875
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        408.0260314941406,
+        170.49656677246094,
+        803.8250122070312,
+        433.32830810546875
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "microwave door",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.052978515625
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        406.7923889160156,
+        168.38632202148438,
+        573.4474487304688,
+        270.20611572265625
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "microwave door",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.05224609375
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        570.044677734375,
+        173.8788604736328,
+        802.6162109375,
+        433.96258544921875
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "microwave door",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.046142578125
+    }
+  ]
+}

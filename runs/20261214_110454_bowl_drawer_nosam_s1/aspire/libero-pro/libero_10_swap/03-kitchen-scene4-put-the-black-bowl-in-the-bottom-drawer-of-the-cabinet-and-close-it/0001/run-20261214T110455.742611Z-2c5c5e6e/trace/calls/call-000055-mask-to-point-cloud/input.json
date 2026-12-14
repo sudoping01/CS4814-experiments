@@ -1,0 +1,244 @@
+{
+  "args": [
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        91.0,
+        237.0,
+        259.0,
+        351.0
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "cabinet",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.5
+    }
+  ],
+  "kwargs": {
+    "camera_name": "agentview",
+    "observation": {
+      "$type": "Observation",
+      "cameras": {
+        "agentview": {
+          "$type": "CameraObservation",
+          "camera_pose": {
+            "$type": "Pose",
+            "frame": "robot_base",
+            "position": {
+              "$array_inline": [
+                1.318613174683477,
+                0.0,
+                0.6983500240372423
+              ],
+              "dtype": "float64",
+              "shape": [
+                3
+              ]
+            },
+            "quaternion_wxyz": {
+              "$array_inline": [
+                -0.304849718806489,
+                0.6380177212293419,
+                0.6380177212293417,
+                -0.30484983801576876
+              ],
+              "dtype": "float64",
+              "shape": [
+                4
+              ]
+            }
+          },
+          "depth_shape": [
+            512,
+            800
+          ],
+          "frame": "camera/agentview",
+          "intrinsics": [
+            [
+              618.0386719675123,
+              0.0,
+              400.0
+            ],
+            [
+              0.0,
+              618.0386719675123,
+              256.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "rgb_shape": [
+            512,
+            800,
+            3
+          ],
+          "timestamp_s": 27.900000000000002
+        },
+        "robot0_eye_in_hand": {
+          "$type": "CameraObservation",
+          "camera_pose": {
+            "$type": "Pose",
+            "frame": "robot_base",
+            "position": {
+              "$array_inline": [
+                0.634326591018119,
+                -0.11719679248825061,
+                0.4428938482185062
+              ],
+              "dtype": "float64",
+              "shape": [
+                3
+              ]
+            },
+            "quaternion_wxyz": {
+              "$array_inline": [
+                0.017438437288478076,
+                0.7078995209374677,
+                -0.7058820865927466,
+                -0.017454196885267198
+              ],
+              "dtype": "float64",
+              "shape": [
+                4
+              ]
+            }
+          },
+          "depth_shape": [
+            512,
+            800
+          ],
+          "frame": "camera/robot0_eye_in_hand",
+          "intrinsics": [
+            [
+              333.6256954473487,
+              0.0,
+              400.0
+            ],
+            [
+              0.0,
+              333.6256954473487,
+              256.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "rgb_shape": [
+            512,
+            800,
+            3
+          ],
+          "timestamp_s": 27.900000000000002
+        }
+      },
+      "robot_state": {
+        "$type": "RobotState",
+        "base_frame": "robot_base",
+        "embodiment": "libero",
+        "end_effector_poses": {
+          "primary": {
+            "$type": "Pose",
+            "frame": "robot_base",
+            "position": {
+              "$array_inline": [
+                0.5796026014821497,
+                -0.11734409751960821,
+                0.34847847197875004
+              ],
+              "dtype": "float64",
+              "shape": [
+                3
+              ]
+            },
+            "quaternion_wxyz": {
+              "$array_inline": [
+                -1.1143717715661921e-05,
+                0.9996945618014325,
+                0.0014265415058303077,
+                -0.024672818237720495
+              ],
+              "dtype": "float64",
+              "shape": [
+                4
+              ]
+            }
+          }
+        },
+        "gripper_positions": {
+          "primary": 0.038988533896808016
+        },
+        "joint_names": {
+          "primary": [
+            "robot0_joint1",
+            "robot0_joint2",
+            "robot0_joint3",
+            "robot0_joint4",
+            "robot0_joint5",
+            "robot0_joint6",
+            "robot0_joint7"
+          ]
+        },
+        "joint_positions": {
+          "primary": {
+            "$array_inline": [
+              -0.1547511951512287,
+              0.14828484338324463,
+              -0.04474757737576368,
+              -1.8325736085627746,
+              -0.0034197219600695505,
+              1.9323436922278632,
+              0.585155626516717
+            ],
+            "dtype": "float64",
+            "shape": [
+              7
+            ]
+          }
+        },
+        "joint_velocities": {
+          "primary": {
+            "$array_inline": [
+              -1.7417668466192677e-11,
+              -9.443458877462348e-12,
+              -1.3305628793902e-11,
+              -3.705351646782168e-12,
+              4.759844640418301e-11,
+              -1.0511579669988453e-11,
+              3.0948147678755314e-11
+            ],
+            "dtype": "float64",
+            "shape": [
+              7
+            ]
+          }
+        },
+        "timestamp_s": 27.900000000000002
+      },
+      "task_context": {
+        "$type": "TaskContext",
+        "family": "long",
+        "language": "put the black bowl in the bottom drawer of the cabinet and close it",
+        "metadata": {
+          "init_mode": "saved",
+          "init_state_count": 50,
+          "init_state_index": 0,
+          "task_ref": "libero_10_swap:3"
+        },
+        "suite": "libero_10_swap",
+        "task_id": 3,
+        "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it"
+      },
+      "timestamp_s": 27.900000000000002
+    },
+    "target_frame": "robot_base"
+  }
+}

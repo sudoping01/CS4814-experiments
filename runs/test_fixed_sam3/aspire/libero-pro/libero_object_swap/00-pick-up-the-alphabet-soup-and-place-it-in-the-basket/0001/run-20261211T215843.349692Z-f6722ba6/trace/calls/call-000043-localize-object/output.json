@@ -1,0 +1,71 @@
+{
+  "$type": "LocalizationResult",
+  "diagnostics": {},
+  "error": null,
+  "geometry": {
+    "$type": "ObjectGeometry",
+    "extents": {
+      "$array_inline": [
+        0.3162135894465094,
+        0.20782921864497778,
+        0.23799139004029873
+      ],
+      "dtype": "float64",
+      "shape": [
+        3
+      ]
+    },
+    "point_count": 11988,
+    "pose": {
+      "$type": "Pose",
+      "frame": "robot_base",
+      "position": {
+        "$array_inline": [
+          0.538518275641054,
+          0.2849354404642313,
+          0.0644473642400648
+        ],
+        "dtype": "float64",
+        "shape": [
+          3
+        ]
+      },
+      "quaternion_wxyz": {
+        "$array_inline": [
+          0.9842610703294231,
+          0.028245110560059426,
+          0.15087841907661428,
+          -0.08756747010374455
+        ],
+        "dtype": "float64",
+        "shape": [
+          4
+        ]
+      }
+    }
+  },
+  "ok": true,
+  "point_cloud": {
+    "$type": "PointCloud",
+    "frame": "robot_base",
+    "has_colors": true,
+    "point_count": 11988
+  },
+  "segmentation": {
+    "$type": "Segmentation",
+    "box_xyxy": [
+      499.96746826171875,
+      210.1024932861328,
+      620.5927734375,
+      324.64215087890625
+    ],
+    "camera_name": "agentview",
+    "frame": "camera/agentview",
+    "label": "the basket",
+    "mask_shape": [
+      512,
+      800
+    ],
+    "score": 0.90234375
+  }
+}

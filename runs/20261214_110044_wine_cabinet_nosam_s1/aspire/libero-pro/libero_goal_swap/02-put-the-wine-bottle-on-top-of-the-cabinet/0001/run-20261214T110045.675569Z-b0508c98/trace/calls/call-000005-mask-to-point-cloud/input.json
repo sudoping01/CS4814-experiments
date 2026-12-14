@@ -1,0 +1,244 @@
+{
+  "args": [
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        384.0,
+        237.0,
+        410.0,
+        319.0
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "wine bottle",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.5
+    }
+  ],
+  "kwargs": {
+    "camera_name": "agentview",
+    "observation": {
+      "$type": "Observation",
+      "cameras": {
+        "agentview": {
+          "$type": "CameraObservation",
+          "camera_pose": {
+            "$type": "Pose",
+            "frame": "robot_base",
+            "position": {
+              "$array_inline": [
+                1.318613174683477,
+                0.0,
+                0.6983500240372423
+              ],
+              "dtype": "float64",
+              "shape": [
+                3
+              ]
+            },
+            "quaternion_wxyz": {
+              "$array_inline": [
+                -0.304849718806489,
+                0.6380177212293419,
+                0.6380177212293417,
+                -0.30484983801576876
+              ],
+              "dtype": "float64",
+              "shape": [
+                4
+              ]
+            }
+          },
+          "depth_shape": [
+            512,
+            800
+          ],
+          "frame": "camera/agentview",
+          "intrinsics": [
+            [
+              618.0386719675123,
+              0.0,
+              400.0
+            ],
+            [
+              0.0,
+              618.0386719675123,
+              256.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "rgb_shape": [
+            512,
+            800,
+            3
+          ],
+          "timestamp_s": 0.0
+        },
+        "robot0_eye_in_hand": {
+          "$type": "CameraObservation",
+          "camera_pose": {
+            "$type": "Pose",
+            "frame": "robot_base",
+            "position": {
+              "$array_inline": [
+                0.5069620778409458,
+                2.463122057482277e-05,
+                0.3552841355231343
+              ],
+              "dtype": "float64",
+              "shape": [
+                3
+              ]
+            },
+            "quaternion_wxyz": {
+              "$array_inline": [
+                0.020076971360655192,
+                0.7069956365259251,
+                -0.7066474389968138,
+                -0.020086864203496407
+              ],
+              "dtype": "float64",
+              "shape": [
+                4
+              ]
+            }
+          },
+          "depth_shape": [
+            512,
+            800
+          ],
+          "frame": "camera/robot0_eye_in_hand",
+          "intrinsics": [
+            [
+              333.6256954473487,
+              0.0,
+              400.0
+            ],
+            [
+              0.0,
+              333.6256954473487,
+              256.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "rgb_shape": [
+            512,
+            800,
+            3
+          ],
+          "timestamp_s": 0.0
+        }
+      },
+      "robot_state": {
+        "$type": "RobotState",
+        "base_frame": "robot_base",
+        "embodiment": "libero",
+        "end_effector_poses": {
+          "primary": {
+            "$type": "Pose",
+            "frame": "robot_base",
+            "position": {
+              "$array_inline": [
+                0.4515353394341761,
+                2.5980782187243834e-12,
+                0.26127947572964005
+              ],
+              "dtype": "float64",
+              "shape": [
+                3
+              ]
+            },
+            "quaternion_wxyz": {
+              "$array_inline": [
+                -6.995296257848677e-06,
+                0.9995966048795355,
+                0.00024621283402737846,
+                -0.028400120485872978
+              ],
+              "dtype": "float64",
+              "shape": [
+                4
+              ]
+            }
+          }
+        },
+        "gripper_positions": {
+          "primary": 0.9680706309427122
+        },
+        "joint_names": {
+          "primary": [
+            "robot0_joint1",
+            "robot0_joint2",
+            "robot0_joint3",
+            "robot0_joint4",
+            "robot0_joint5",
+            "robot0_joint6",
+            "robot0_joint7"
+          ]
+        },
+        "joint_positions": {
+          "primary": {
+            "$array_inline": [
+              1.5535874380400542e-12,
+              -0.1610373889999996,
+              3.926422495318038e-12,
+              -2.44459747,
+              1.7834256123998196e-12,
+              2.2267522,
+              0.7853981633974513
+            ],
+            "dtype": "float64",
+            "shape": [
+              7
+            ]
+          }
+        },
+        "joint_velocities": {
+          "primary": {
+            "$array_inline": [
+              -3.733746527978255e-14,
+              -1.548866211492812e-16,
+              6.548250600084248e-14,
+              -3.095193654141143e-17,
+              4.669726706240033e-13,
+              -1.0033976785203343e-16,
+              1.5084297898700964e-13
+            ],
+            "dtype": "float64",
+            "shape": [
+              7
+            ]
+          }
+        },
+        "timestamp_s": 0.0
+      },
+      "task_context": {
+        "$type": "TaskContext",
+        "family": "goal",
+        "language": "Put the wine bottle on the top of the drawer",
+        "metadata": {
+          "init_mode": "saved",
+          "init_state_count": 50,
+          "init_state_index": 0,
+          "task_ref": "libero_goal_swap:2"
+        },
+        "suite": "libero_goal_swap",
+        "task_id": 2,
+        "task_name": "put_the_wine_bottle_on_top_of_the_cabinet"
+      },
+      "timestamp_s": 0.0
+    },
+    "target_frame": "robot_base"
+  }
+}

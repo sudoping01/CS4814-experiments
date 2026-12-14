@@ -1,0 +1,71 @@
+{
+  "$type": "LocalizationResult",
+  "diagnostics": {},
+  "error": null,
+  "geometry": {
+    "$type": "ObjectGeometry",
+    "extents": {
+      "$array_inline": [
+        0.14119439148347457,
+        0.06669918897609856,
+        0.056423492291777136
+      ],
+      "dtype": "float64",
+      "shape": [
+        3
+      ]
+    },
+    "point_count": 3114,
+    "pose": {
+      "$type": "Pose",
+      "frame": "robot_base",
+      "position": {
+        "$array_inline": [
+          0.7098305028045901,
+          -0.1974443519922935,
+          0.07035255277784133
+        ],
+        "dtype": "float64",
+        "shape": [
+          3
+        ]
+      },
+      "quaternion_wxyz": {
+        "$array_inline": [
+          0.6519014273664481,
+          0.12231823935493656,
+          -0.7376493395623271,
+          0.12623877836052858
+        ],
+        "dtype": "float64",
+        "shape": [
+          4
+        ]
+      }
+    }
+  },
+  "ok": true,
+  "point_cloud": {
+    "$type": "PointCloud",
+    "frame": "robot_base",
+    "has_colors": true,
+    "point_count": 3114
+  },
+  "segmentation": {
+    "$type": "Segmentation",
+    "box_xyxy": [
+      252.358154296875,
+      262.4627685546875,
+      295.798095703125,
+      345.80743408203125
+    ],
+    "camera_name": "agentview",
+    "frame": "camera/agentview",
+    "label": "milk carton",
+    "mask_shape": [
+      512,
+      800
+    ],
+    "score": 0.62109375
+  }
+}

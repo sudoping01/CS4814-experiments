@@ -1,0 +1,2 @@
+{"category": "program", "event": "span_start", "event_index": 1, "name": "open_gripper", "parent_id": null, "simulator_time_s": 0.0, "span_id": "span-000001", "timestamp": "2026-12-11T23:05:14.969735Z"}
+{"category": "program", "duration_s": 0.005549539000639925, "event": "span_end", "event_index": 2, "name": "open_gripper", "ok": true, "parent_id": null, "simulator_time_s": 0.0, "span_id": "span-000001", "timestamp": "2026-12-11T23:05:14.975434Z"}

@@ -1,0 +1,6 @@
+{
+  "$type": "PointCloud",
+  "frame": "robot_base",
+  "has_colors": true,
+  "point_count": 1632
+}

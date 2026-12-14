@@ -1,0 +1,28 @@
+{
+  "$type": "SegmentationSet",
+  "diagnostics": {
+    "provider": "vlm_region",
+    "query": "microwave door"
+  },
+  "error": null,
+  "ok": true,
+  "segmentations": [
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        433.0,
+        191.0,
+        539.0,
+        247.0
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "microwave door",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.5
+    }
+  ]
+}

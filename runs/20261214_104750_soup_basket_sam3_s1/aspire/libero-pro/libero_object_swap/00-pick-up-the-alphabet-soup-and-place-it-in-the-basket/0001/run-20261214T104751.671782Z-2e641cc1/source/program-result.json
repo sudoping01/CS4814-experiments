@@ -1,0 +1,14 @@
+{
+  "$type": "ProgramExecutionResult",
+  "calls": [],
+  "error": {
+    "$type": "ApiError",
+    "code": "invalid_request",
+    "details": {},
+    "message": "program rejected: private and dunder names are not allowed",
+    "recoverable": true
+  },
+  "ok": false,
+  "result": null,
+  "stdout": ""
+}

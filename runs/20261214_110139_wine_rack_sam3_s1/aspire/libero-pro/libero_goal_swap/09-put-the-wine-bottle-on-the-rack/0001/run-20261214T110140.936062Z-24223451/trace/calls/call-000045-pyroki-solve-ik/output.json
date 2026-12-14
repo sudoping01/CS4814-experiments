@@ -1,0 +1,21 @@
+{
+  "$type": "IKResult",
+  "arm": "primary",
+  "diagnostics": {},
+  "embodiment": "libero",
+  "error": {
+    "$type": "ApiError",
+    "code": "ik_failed",
+    "details": {
+      "max_orientation_error_rad": 0.15,
+      "max_position_error_m": 0.02,
+      "orientation_error_rad": 0.17438980318694175,
+      "position_error_m": 0.05201631685611773,
+      "provider": "pyroki"
+    },
+    "message": "PyRoki solution exceeds the public pose residual limits",
+    "recoverable": true
+  },
+  "joint_positions": null,
+  "ok": false
+}

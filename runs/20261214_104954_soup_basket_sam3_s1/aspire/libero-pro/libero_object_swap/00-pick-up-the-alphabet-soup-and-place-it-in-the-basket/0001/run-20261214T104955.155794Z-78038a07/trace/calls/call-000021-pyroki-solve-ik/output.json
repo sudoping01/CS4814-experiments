@@ -1,0 +1,29 @@
+{
+  "$type": "IKResult",
+  "arm": "primary",
+  "diagnostics": {
+    "orientation_error_rad": 0.0007463728380210654,
+    "position_error_m": 6.320060412983012e-08,
+    "provider": "pyroki",
+    "provider_target_link": "panda_hand",
+    "target_frame": "robot_base"
+  },
+  "embodiment": "libero",
+  "error": null,
+  "joint_positions": {
+    "$array_inline": [
+      -0.18061956763267517,
+      0.8111452460289001,
+      -0.13486362993717194,
+      -1.0517849922180176,
+      0.08441141247749329,
+      1.802700161933899,
+      0.4867410957813263
+    ],
+    "dtype": "float64",
+    "shape": [
+      7
+    ]
+  },
+  "ok": true
+}

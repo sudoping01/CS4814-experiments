@@ -1,0 +1,226 @@
+{
+  "args": [
+    "agentview",
+    "microwave door",
+    {
+      "$type": "Observation",
+      "cameras": {
+        "agentview": {
+          "$type": "CameraObservation",
+          "camera_pose": {
+            "$type": "Pose",
+            "frame": "robot_base",
+            "position": {
+              "$array_inline": [
+                1.318613174683477,
+                0.0,
+                0.6983500240372423
+              ],
+              "dtype": "float64",
+              "shape": [
+                3
+              ]
+            },
+            "quaternion_wxyz": {
+              "$array_inline": [
+                -0.304849718806489,
+                0.6380177212293419,
+                0.6380177212293417,
+                -0.30484983801576876
+              ],
+              "dtype": "float64",
+              "shape": [
+                4
+              ]
+            }
+          },
+          "depth_shape": [
+            512,
+            800
+          ],
+          "frame": "camera/agentview",
+          "intrinsics": [
+            [
+              618.0386719675123,
+              0.0,
+              400.0
+            ],
+            [
+              0.0,
+              618.0386719675123,
+              256.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "rgb_shape": [
+            512,
+            800,
+            3
+          ],
+          "timestamp_s": 0.0
+        },
+        "robot0_eye_in_hand": {
+          "$type": "CameraObservation",
+          "camera_pose": {
+            "$type": "Pose",
+            "frame": "robot_base",
+            "position": {
+              "$array_inline": [
+                0.519864610939071,
+                0.0025490277635327944,
+                0.3753666980867606
+              ],
+              "dtype": "float64",
+              "shape": [
+                3
+              ]
+            },
+            "quaternion_wxyz": {
+              "$array_inline": [
+                0.006736508341780462,
+                -0.7062119404752066,
+                0.7079616967026664,
+                0.0030904024796544636
+              ],
+              "dtype": "float64",
+              "shape": [
+                4
+              ]
+            }
+          },
+          "depth_shape": [
+            512,
+            800
+          ],
+          "frame": "camera/robot0_eye_in_hand",
+          "intrinsics": [
+            [
+              333.6256954473487,
+              0.0,
+              400.0
+            ],
+            [
+              0.0,
+              333.6256954473487,
+              256.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "rgb_shape": [
+            512,
+            800,
+            3
+          ],
+          "timestamp_s": 0.0
+        }
+      },
+      "robot_state": {
+        "$type": "RobotState",
+        "base_frame": "robot_base",
+        "embodiment": "libero",
+        "end_effector_poses": {
+          "primary": {
+            "$type": "Pose",
+            "frame": "robot_base",
+            "position": {
+              "$array_inline": [
+                0.47036725061004925,
+                0.004021928324774284,
+                0.2781204031218846
+              ],
+              "dtype": "float64",
+              "shape": [
+                3
+              ]
+            },
+            "quaternion_wxyz": {
+              "$array_inline": [
+                -0.006948675280021652,
+                0.9999717686237177,
+                -0.0012372644939497056,
+                0.0025781861800320246
+              ],
+              "dtype": "float64",
+              "shape": [
+                4
+              ]
+            }
+          }
+        },
+        "gripper_positions": {
+          "primary": 0.9684455964590761
+        },
+        "joint_names": {
+          "primary": [
+            "robot0_joint1",
+            "robot0_joint2",
+            "robot0_joint3",
+            "robot0_joint4",
+            "robot0_joint5",
+            "robot0_joint6",
+            "robot0_joint7"
+          ]
+        },
+        "joint_positions": {
+          "primary": {
+            "$array_inline": [
+              0.007102504098987492,
+              -0.16123425808554326,
+              -0.0024029048492717636,
+              -2.4111415147233086,
+              0.017397506164430882,
+              2.2550731596158022,
+              0.7821326041652634
+            ],
+            "dtype": "float64",
+            "shape": [
+              7
+            ]
+          }
+        },
+        "joint_velocities": {
+          "primary": {
+            "$array_inline": [
+              9.212065433118945e-12,
+              -2.045564960450211e-13,
+              -9.861585373047878e-12,
+              -3.954365941157447e-13,
+              -9.177191145252038e-11,
+              1.234011558360773e-12,
+              -3.217190596753343e-11
+            ],
+            "dtype": "float64",
+            "shape": [
+              7
+            ]
+          }
+        },
+        "timestamp_s": 0.0
+      },
+      "task_context": {
+        "$type": "TaskContext",
+        "family": "90",
+        "language": "close the microwave",
+        "metadata": {
+          "init_mode": "saved",
+          "init_state_count": 50,
+          "init_state_index": 0,
+          "task_ref": "libero_90:33"
+        },
+        "suite": "libero_90",
+        "task_id": 33,
+        "task_name": "KITCHEN_SCENE6_close_the_microwave"
+      },
+      "timestamp_s": 0.0
+    }
+  ],
+  "kwargs": {}
+}

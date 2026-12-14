@@ -1,0 +1,96 @@
+{
+  "$type": "SegmentationSet",
+  "diagnostics": {
+    "provider": "sam3",
+    "query": "middle drawer handle"
+  },
+  "error": null,
+  "ok": true,
+  "segmentations": [
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        297.27252197265625,
+        176.55540466308594,
+        321.7605895996094,
+        216.3543243408203
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "middle drawer handle",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.0703125
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        292.2457580566406,
+        140.01158142089844,
+        317.88531494140625,
+        175.8886260986328
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "middle drawer handle",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.0693359375
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        301.13153076171875,
+        209.4006805419922,
+        324.0499572753906,
+        243.6324920654297
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "middle drawer handle",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.051513671875
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        320.74810791015625,
+        115.86729431152344,
+        478.42974853515625,
+        172.0203399658203
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "middle drawer handle",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.0208740234375
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        293.59185791015625,
+        140.91983032226562,
+        323.6314392089844,
+        243.51898193359375
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "middle drawer handle",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.0184326171875
+    }
+  ]
+}

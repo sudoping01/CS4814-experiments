@@ -1,0 +1,125 @@
+{
+ "id": "sim-bowl_drawer-nosam-s1-20261214_110643",
+ "platform": "sim",
+ "brain": "gemini",
+ "task": "bowl_drawer",
+ "instruction": "put the black bowl in the bottom drawer of the cabinet and close it",
+ "perception": "nosam",
+ "backend": "vlm_region",
+ "preprocessing": "none",
+ "seed": 1,
+ "started": "2026-12-14 11:06:43",
+ "status": "finished",
+ "success": false,
+ "judge": "auto: LIBERO goal check",
+ "failure": "motion / task not achieved: program_completed",
+ "duration_s": 108.8,
+ "program_error": null,
+ "perception_calls": [
+  {
+   "i": 0,
+   "call": "text",
+   "query": "black bowl",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 709,
+   "error": null,
+   "t_pre_s": 0.0005,
+   "t_seg_s": 3.7075,
+   "img": {
+    "mean": 126.12052734375,
+    "contrast": 71.55277731110685,
+    "sharpness": 452.5634220712425
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1317,
+   "vlm_point": [
+    424.8,
+    268.3
+   ]
+  },
+  {
+   "i": 1,
+   "call": "text",
+   "query": "bottom drawer",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 4671,
+   "error": null,
+   "t_pre_s": 0.0001,
+   "t_seg_s": 6.7053,
+   "img": {
+    "mean": 127.7915625,
+    "contrast": 71.05709842391386,
+    "sharpness": 464.7175324580907
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1783,
+   "vlm_point": [
+    300.0,
+    281.6
+   ]
+  },
+  {
+   "i": 2,
+   "call": "text",
+   "query": "cabinet",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 14990,
+   "error": null,
+   "t_pre_s": 0.0001,
+   "t_seg_s": 7.3064,
+   "img": {
+    "mean": 127.87163818359375,
+    "contrast": 70.3017020549169,
+    "sharpness": 469.48134354665274
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1801,
+   "vlm_point": [
+    184.0,
+    248.3
+   ]
+  },
+  {
+   "i": 3,
+   "call": "text",
+   "query": "bottom drawer handle",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 514,
+   "error": null,
+   "t_pre_s": 0.0003,
+   "t_seg_s": 5.6678,
+   "img": {
+    "mean": 127.87163818359375,
+    "contrast": 70.3017020549169,
+    "sharpness": 469.48134354665274
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1814,
+   "vlm_point": [
+    369.6,
+    284.2
+   ]
+  }
+ ],
+ "llm_s": 55.6,
+ "llm_tokens": 17321,
+ "termination_reason": "program_completed",
+ "sim_steps": 809,
+ "run": "20261214_110454_bowl_drawer_nosam_s1"
+}

@@ -1,0 +1,9 @@
+localize door: True None
+close gripper: True None
+move approach: True None
+move lower: False timeout: final trajectory waypoint did not converge
+move contact: False timeout: final trajectory waypoint did not converge
+push sweep 1: False timeout: final trajectory waypoint did not converge
+push sweep 2: False ik_failed: PyRoki solution exceeds the public pose residual limits
+push sweep 3: False ik_failed: PyRoki solution exceeds the public pose residual limits
+retreat: False ik_failed: PyRoki solution exceeds the public pose residual limits

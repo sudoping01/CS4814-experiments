@@ -1,0 +1,71 @@
+{
+  "$type": "LocalizationResult",
+  "diagnostics": {},
+  "error": null,
+  "geometry": {
+    "$type": "ObjectGeometry",
+    "extents": {
+      "$array_inline": [
+        0.16182516981543274,
+        0.18080841272653786,
+        0.05152120466979257
+      ],
+      "dtype": "float64",
+      "shape": [
+        3
+      ]
+    },
+    "point_count": 1632,
+    "pose": {
+      "$type": "Pose",
+      "frame": "robot_base",
+      "position": {
+        "$array_inline": [
+          0.5170430699056776,
+          -0.006016272648093733,
+          0.06716007655586302
+        ],
+        "dtype": "float64",
+        "shape": [
+          3
+        ]
+      },
+      "quaternion_wxyz": {
+        "$array_inline": [
+          0.5317875329733024,
+          -0.49221366052378296,
+          -0.5178065330468469,
+          -0.45475721709715794
+        ],
+        "dtype": "float64",
+        "shape": [
+          4
+        ]
+      }
+    }
+  },
+  "ok": true,
+  "point_cloud": {
+    "$type": "PointCloud",
+    "frame": "robot_base",
+    "has_colors": true,
+    "point_count": 1632
+  },
+  "segmentation": {
+    "$type": "Segmentation",
+    "box_xyxy": [
+      384.0,
+      237.0,
+      410.0,
+      319.0
+    ],
+    "camera_name": "agentview",
+    "frame": "camera/agentview",
+    "label": "wine bottle",
+    "mask_shape": [
+      512,
+      800
+    ],
+    "score": 0.5
+  }
+}

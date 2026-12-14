@@ -1,0 +1,96 @@
+{
+  "$type": "SegmentationSet",
+  "diagnostics": {
+    "provider": "sam3",
+    "query": "blue soup can"
+  },
+  "error": null,
+  "ok": true,
+  "segmentations": [
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        342.1949768066406,
+        201.037841796875,
+        377.7340087890625,
+        250.8426513671875
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "blue soup can",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.7890625
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        397.51678466796875,
+        302.169677734375,
+        442.6990966796875,
+        369.3101806640625
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "blue soup can",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.267578125
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        420.0982971191406,
+        238.35997009277344,
+        443.09893798828125,
+        266.8529357910156
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "blue soup can",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.259765625
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        266.2937927246094,
+        246.01455688476562,
+        290.6984558105469,
+        266.4738464355469
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "blue soup can",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.0810546875
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        249.26300048828125,
+        264.07940673828125,
+        293.6036682128906,
+        344.19903564453125
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "blue soup can",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.0791015625
+    }
+  ]
+}

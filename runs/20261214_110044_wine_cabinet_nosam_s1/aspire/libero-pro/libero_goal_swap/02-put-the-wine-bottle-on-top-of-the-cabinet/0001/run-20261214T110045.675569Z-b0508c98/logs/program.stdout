@@ -1,0 +1,11 @@
+open gripper: True None
+localize wine bottle: True None
+pre_grasp: True None
+grasp: False timeout: final trajectory waypoint did not converge
+close gripper: True None
+lift: True None
+localize drawer: True None
+above_drawer: True None
+place_pose: True None
+open gripper release: False terminated: episode ended before the gripper reached its target
+retreat: False terminated: episode ended before trajectory execution completed

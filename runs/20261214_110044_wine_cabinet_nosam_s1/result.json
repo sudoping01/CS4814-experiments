@@ -1,0 +1,85 @@
+{
+ "run_id": "20261214_110044_wine_cabinet_nosam_s1",
+ "task": "wine_cabinet",
+ "suite": "libero_goal_swap",
+ "task_id": 2,
+ "seed": 1,
+ "mode": "llm",
+ "backend": "vlm_region",
+ "pre": "none",
+ "llm_image": "raw",
+ "instruction": "Put the wine bottle on the top of the drawer",
+ "task_language": "Put the wine bottle on the top of the drawer",
+ "llm_s": 23.1,
+ "llm_tokens": 11242,
+ "llm_repaired": null,
+ "llm_prompt": "Task: \"Put the wine bottle on the top of the drawer\".\nThis is the agentview camera image of the scene at the start.\nWrite the program.",
+ "marks": null,
+ "task_success": true,
+ "program_ok": true,
+ "termination_reason": "task_succeeded",
+ "aspire_run": "aspire/libero-pro/libero_goal_swap/02-put-the-wine-bottle-on-top-of-the-cabinet/0001/run-20261214T110045.675569Z-b0508c98",
+ "steps": 389,
+ "sim_s": 19.45,
+ "program_error": null,
+ "stdout": "open gripper: True None\nlocalize wine bottle: True None\npre_grasp: True None\ngrasp: False timeout: final trajectory waypoint did not converge\nclose gripper: True None\nlift: True None\nlocalize drawer: True None\nabove_drawer: True None\nplace_pose: True None\nopen gripper release: False terminated: episode ended before the gripper reached its target\nretreat: False terminated: episode ended before trajectory execution completed\n",
+ "perception_calls": 2,
+ "perception_failed": 0,
+ "perception_s": 10.486,
+ "first_score": 0.5,
+ "psnr_db": null,
+ "calls": [
+  {
+   "i": 0,
+   "call": "text",
+   "query": "wine bottle",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 1632,
+   "error": null,
+   "t_pre_s": 0.0004,
+   "t_seg_s": 4.5448,
+   "img": {
+    "mean": 126.4554736328125,
+    "contrast": 43.70242831966477,
+    "sharpness": 236.80388716196418
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1292,
+   "vlm_point": [
+    397.6,
+    273.9
+   ]
+  },
+  {
+   "i": 1,
+   "call": "text",
+   "query": "drawer",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 571,
+   "error": null,
+   "t_pre_s": 0.0004,
+   "t_seg_s": 5.9414,
+   "img": {
+    "mean": 126.77204345703124,
+    "contrast": 43.826844524232364,
+    "sharpness": 251.80837642764453
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1685,
+   "vlm_point": [
+    288.0,
+    194.6
+   ]
+  }
+ ],
+ "wall_s": 54.4,
+ "episode": "sim-wine_cabinet-nosam-s1-20261214_110138"
+}

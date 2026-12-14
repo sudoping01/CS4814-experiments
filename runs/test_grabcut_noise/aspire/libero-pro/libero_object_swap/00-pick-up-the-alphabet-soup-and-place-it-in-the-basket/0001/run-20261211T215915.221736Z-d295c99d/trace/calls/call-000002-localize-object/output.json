@@ -1,0 +1,15 @@
+{
+  "$type": "LocalizationResult",
+  "diagnostics": {},
+  "error": {
+    "$type": "ApiError",
+    "code": "perception_failed",
+    "details": {},
+    "message": "vlm_grabcut: AttributeError: 'list' object has no attribute 'get'",
+    "recoverable": true
+  },
+  "geometry": null,
+  "ok": false,
+  "point_cloud": null,
+  "segmentation": null
+}

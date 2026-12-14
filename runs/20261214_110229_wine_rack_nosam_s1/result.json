@@ -1,0 +1,85 @@
+{
+ "run_id": "20261214_110229_wine_rack_nosam_s1",
+ "task": "wine_rack",
+ "suite": "libero_goal_swap",
+ "task_id": 9,
+ "seed": 1,
+ "mode": "llm",
+ "backend": "vlm_region",
+ "pre": "none",
+ "llm_image": "raw",
+ "instruction": "Put the wine bottle on the rack",
+ "task_language": "Put the wine bottle on the rack",
+ "llm_s": 40.1,
+ "llm_tokens": 23111,
+ "llm_repaired": "ValueError: private and dunder names are not allowed",
+ "llm_prompt": "Task: \"Put the wine bottle on the rack\".\nThis is the agentview camera image of the scene at the start.\nWrite the program.",
+ "marks": null,
+ "task_success": false,
+ "program_ok": true,
+ "termination_reason": "program_completed",
+ "aspire_run": "aspire/libero-pro/libero_goal_swap/09-put-the-wine-bottle-on-the-rack/0001/run-20261214T110230.477645Z-057696c7",
+ "steps": 523,
+ "sim_s": 26.15,
+ "program_error": null,
+ "stdout": "open_gripper: True None\nlocalize bottle: True None\nmove_to_pregrasp: True None\nmove_to_grasp: True None\nclose_gripper: True None\nlift_step: True None\nlift_step: True None\nlift_step: True None\nlift_step: True None\nlocalize rack: True None\nmove_above_rack: False timeout: final trajectory waypoint did not converge\nmove_to_place: True None\nopen_gripper_release: True None\nretreat: True None\n",
+ "perception_calls": 2,
+ "perception_failed": 0,
+ "perception_s": 8.707,
+ "first_score": 0.5,
+ "psnr_db": null,
+ "calls": [
+  {
+   "i": 0,
+   "call": "text",
+   "query": "wine bottle",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 1630,
+   "error": null,
+   "t_pre_s": 0.0005,
+   "t_seg_s": 3.6248,
+   "img": {
+    "mean": 126.40565673828125,
+    "contrast": 43.716732728358345,
+    "sharpness": 242.77690962290163
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1316,
+   "vlm_point": [
+    397.6,
+    277.5
+   ]
+  },
+  {
+   "i": 1,
+   "call": "text",
+   "query": "wooden rack",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 1667,
+   "error": null,
+   "t_pre_s": 0.0001,
+   "t_seg_s": 5.0819,
+   "img": {
+    "mean": 126.47003173828125,
+    "contrast": 43.66960588189287,
+    "sharpness": 242.04288177297124
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1414,
+   "vlm_point": [
+    220.8,
+    260.1
+   ]
+  }
+ ],
+ "wall_s": 72.0,
+ "episode": "sim-wine_rack-nosam-s1-20261214_110341"
+}

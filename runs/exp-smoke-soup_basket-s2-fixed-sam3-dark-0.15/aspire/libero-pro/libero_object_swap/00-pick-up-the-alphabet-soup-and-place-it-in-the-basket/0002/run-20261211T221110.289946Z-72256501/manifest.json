@@ -1,0 +1,270 @@
+{
+  "files": [
+    {
+      "path": "episode/reset.json",
+      "sha256": "cafae78447fec604abafb309a7c893149e0efe8fa87ce1d2aab1ccd72f582fb2",
+      "size_bytes": 5572
+    },
+    {
+      "path": "episode/steps.jsonl",
+      "sha256": "5e7c3ffc58537230f562c2f0fd020dec4f7dc5232701b1ea01f866166e432c9c",
+      "size_bytes": 242341
+    },
+    {
+      "path": "logs/program.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "logs/program.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "media/keyframes/000001-before-open-gripper/agentview-depth.npy",
+      "sha256": "8e07b26b5482aec55fddee069a4f1b84343d70807bd7912dd328fe95feb69b64",
+      "size_bytes": 3276928
+    },
+    {
+      "path": "media/keyframes/000001-before-open-gripper/agentview.png",
+      "sha256": "f4653e6be6b1cb6b91b330c68755710b439dc7f1bb7dfb3102054907bebe380c",
+      "size_bytes": 491313
+    },
+    {
+      "path": "media/keyframes/000001-before-open-gripper/metadata.json",
+      "sha256": "82c6222d5edc0097a42540ec66cc7b43ec51406fec7bf291e74b84f47ae48d11",
+      "size_bytes": 320
+    },
+    {
+      "path": "media/keyframes/000001-before-open-gripper/robot0_eye_in_hand.png",
+      "sha256": "561162cbee6bf9cb187f728b1129ae6ec87f08faaa9927995f59a4ee0dd24757",
+      "size_bytes": 369632
+    },
+    {
+      "path": "media/keyframes/000002-after-open-gripper/agentview.png",
+      "sha256": "f4653e6be6b1cb6b91b330c68755710b439dc7f1bb7dfb3102054907bebe380c",
+      "size_bytes": 491313
+    },
+    {
+      "path": "media/keyframes/000002-after-open-gripper/metadata.json",
+      "sha256": "939ca9fe0e704abc3e204c61e0a85eff26f22e29971fa46fc1da38c55ea189ad",
+      "size_bytes": 281
+    },
+    {
+      "path": "media/keyframes/000002-after-open-gripper/robot0_eye_in_hand.png",
+      "sha256": "561162cbee6bf9cb187f728b1129ae6ec87f08faaa9927995f59a4ee0dd24757",
+      "size_bytes": 369632
+    },
+    {
+      "path": "media/keyframes/000003-before-move-to-pose/agentview.png",
+      "sha256": "f4653e6be6b1cb6b91b330c68755710b439dc7f1bb7dfb3102054907bebe380c",
+      "size_bytes": 491313
+    },
+    {
+      "path": "media/keyframes/000003-before-move-to-pose/metadata.json",
+      "sha256": "58c3ecc0b065c25713ab25839a5b37eef0262e04128f3c9f486beb80f7b29f5d",
+      "size_bytes": 282
+    },
+    {
+      "path": "media/keyframes/000003-before-move-to-pose/robot0_eye_in_hand.png",
+      "sha256": "561162cbee6bf9cb187f728b1129ae6ec87f08faaa9927995f59a4ee0dd24757",
+      "size_bytes": 369632
+    },
+    {
+      "path": "media/keyframes/000004-after-move-to-pose/agentview.png",
+      "sha256": "1ec1ba1e7d1fba07822a5e613fd8b2c65826b0e4178f9c90c1dc752e1948a880",
+      "size_bytes": 490361
+    },
+    {
+      "path": "media/keyframes/000004-after-move-to-pose/metadata.json",
+      "sha256": "cf7b40c0a7de041bc5849188a0f597a0700666ae298191e6c17c96d0d432157b",
+      "size_bytes": 283
+    },
+    {
+      "path": "media/keyframes/000004-after-move-to-pose/robot0_eye_in_hand.png",
+      "sha256": "93ca643cb115903d25712eec07d03fa4258607ea3b3682f8eb493ff60694a1d1",
+      "size_bytes": 353456
+    },
+    {
+      "path": "media/overlays/sam3-000001-camera-agentview.json",
+      "sha256": "7f21a0864d4de50de27794b9a27801f558d226c5cbc5f7ebbf8e5c13ecb43184",
+      "size_bytes": 1125
+    },
+    {
+      "path": "media/overlays/sam3-000001-camera-agentview.png",
+      "sha256": "892ef395b210e6d5384137af9d52716d8054298d0259d93af42c7b7d34eda672",
+      "size_bytes": 408452
+    },
+    {
+      "path": "media/video-index.json",
+      "sha256": "57a55914740eb098918334d3deb18ffbac9a017df92c2805e32b2f4e8811e177",
+      "size_bytes": 89
+    },
+    {
+      "path": "media/videos/agentview.mp4",
+      "sha256": "88090a220e5c561f19982c7b042a48708427a7859defffec7092fb1dcad9a518",
+      "size_bytes": 165266
+    },
+    {
+      "path": "media/videos/robot0_eye_in_hand.mp4",
+      "sha256": "0b0034f80320c4f59a18f508302e1de93f02333bf1ace706eaabd320b86000a0",
+      "size_bytes": 471622
+    },
+    {
+      "path": "outcome.json",
+      "sha256": "c28fb7a42e4061bee32033a44c609670acf0fe3cb106259df05f42ce3f47ca3d",
+      "size_bytes": 1504
+    },
+    {
+      "path": "payloads/9f4147a2d130b864f24c865931657d6af2639a11e397b311bafd42819e2ff6cd.npy",
+      "sha256": "43dd56f02a1ec66fe8158a00c63d437bd275e882f38c702af8f37e6c0bbb8d81",
+      "size_bytes": 1752
+    },
+    {
+      "path": "run.json",
+      "sha256": "b78e7728ca0cf96dbfa3a20bcad1e0cae82a2713702ea20299466bead3269274",
+      "size_bytes": 864
+    },
+    {
+      "path": "source/dependency-lock.json",
+      "sha256": "05b40506c2622cb0e875b14b77d2f9e684ca0243cda4b2e92bc78bc23323fc5d",
+      "size_bytes": 2101
+    },
+    {
+      "path": "source/program-result.json",
+      "sha256": "e68c5d35327a096be5775c740ea456fd1b1ef4b6bc4e38b7c6ce07794e74185e",
+      "size_bytes": 3224
+    },
+    {
+      "path": "source/program.py",
+      "sha256": "f7178dbade715105825e92cffb1c85d4cf8c0f21f881fefd355ad9001aed41f6",
+      "size_bytes": 4009
+    },
+    {
+      "path": "source/provenance.json",
+      "sha256": "dc7bac1b63a744dec5fef41dde8c478d7f99dc9a8785f37e768fca01c6190d68",
+      "size_bytes": 425
+    },
+    {
+      "path": "trace/calls/call-000001-open-gripper/input.json",
+      "sha256": "b8b4a376559533979f540061846f9c2cb4840cbf8004d2de3108777e85f5915e",
+      "size_bytes": 33
+    },
+    {
+      "path": "trace/calls/call-000001-open-gripper/output.json",
+      "sha256": "fc52533cb3273d988209c6fa9b6c0b70db175660976057bd3a4bcde06d150673",
+      "size_bytes": 5382
+    },
+    {
+      "path": "trace/calls/call-000002-localize-object/input.json",
+      "sha256": "fb41219db68107f24f9c94eb2d051ceef1a583aa510799377dac72bb654f8f38",
+      "size_bytes": 90
+    },
+    {
+      "path": "trace/calls/call-000002-localize-object/output.json",
+      "sha256": "20d1eabb14eb50d6295ba24b0f18bae9530baa488d542b2b87bee96c56938e33",
+      "size_bytes": 1406
+    },
+    {
+      "path": "trace/calls/call-000003-segment-text/input.json",
+      "sha256": "65d43165be20ed80cdab360bca9d3b9af8c1d63334609a6b69ffd357b81e7ad1",
+      "size_bytes": 5579
+    },
+    {
+      "path": "trace/calls/call-000003-segment-text/output.json",
+      "sha256": "045c5fb6924bd4d5196b39f9d7083b5d2c7d53f735d5705a1443cbf90d80470a",
+      "size_bytes": 1987
+    },
+    {
+      "path": "trace/calls/call-000004-sam3-segment-text/input.json",
+      "sha256": "5f29b78249862f63caffa30414c3c7ba918f3f5f13eb25398995b0ac47dacfd9",
+      "size_bytes": 1158
+    },
+    {
+      "path": "trace/calls/call-000004-sam3-segment-text/output.json",
+      "sha256": "bad14c6746ec8fbe2057020b655e9f58fd53beefafe80daf08e0ab7274e12022",
+      "size_bytes": 2022
+    },
+    {
+      "path": "trace/calls/call-000005-mask-to-point-cloud/input.json",
+      "sha256": "752315c9a604e032d741cfced85092af80a056ae229aa5a5d8bf4bd361bb3fb3",
+      "size_bytes": 5986
+    },
+    {
+      "path": "trace/calls/call-000005-mask-to-point-cloud/output.json",
+      "sha256": "393299c2b332f8614c5d1743db3abba3f27c7f10652256c8bbb8e6b08a465ad8",
+      "size_bytes": 98
+    },
+    {
+      "path": "trace/calls/call-000006-estimate-geometry/input.json",
+      "sha256": "93d20feb3b5b124dc4aaaf4090c536609c1195d50659100a72f3ac2e36d6bbbe",
+      "size_bytes": 158
+    },
+    {
+      "path": "trace/calls/call-000006-estimate-geometry/output.json",
+      "sha256": "557878bc6b57bd1167322f06997e996aa5263ce4a322d81baeafeb03362a15be",
+      "size_bytes": 751
+    },
+    {
+      "path": "trace/calls/call-000007-get-robot-state/input.json",
+      "sha256": "b8b4a376559533979f540061846f9c2cb4840cbf8004d2de3108777e85f5915e",
+      "size_bytes": 33
+    },
+    {
+      "path": "trace/calls/call-000007-get-robot-state/output.json",
+      "sha256": "dc0ade37c3c81ec00284060c6a440ce5799b077affc6a147394816af0f0d9a14",
+      "size_bytes": 1688
+    },
+    {
+      "path": "trace/calls/call-000008-move-to-pose/input.json",
+      "sha256": "f6807924501288162a4f9924065ee1242fcef1a2b624e84cdcb1db5a117f672a",
+      "size_bytes": 648
+    },
+    {
+      "path": "trace/calls/call-000008-move-to-pose/output.json",
+      "sha256": "92907c67d5582c56eec522f70cbf0a5246f31ffea5152020b39abc1db23e2f6b",
+      "size_bytes": 5576
+    },
+    {
+      "path": "trace/calls/call-000009-plan-motion/input.json",
+      "sha256": "6c68bc603a399382bcd6c0f0db4e6ea20469d790dc4daf11b3d26398a0fe3cea",
+      "size_bytes": 646
+    },
+    {
+      "path": "trace/calls/call-000009-plan-motion/output.json",
+      "sha256": "8cadcd7ed5f86789c1d5f3b30d7377cfea1907280f15d4167bd967647bf3b469",
+      "size_bytes": 3396
+    },
+    {
+      "path": "trace/calls/call-000010-pyroki-solve-ik/input.json",
+      "sha256": "aefd2abcdad7c32c6969243a6c2b2e8d317e0de97b5bc9045dc1b30f78126bef",
+      "size_bytes": 2645
+    },
+    {
+      "path": "trace/calls/call-000010-pyroki-solve-ik/output.json",
+      "sha256": "df3c7b136474c132634b47f2e675eedd51278d422b3782b671487010c3aea756",
+      "size_bytes": 627
+    },
+    {
+      "path": "trace/calls/call-000011-execute-trajectory/input.json",
+      "sha256": "061ba1abcc529395aa39ef972081edcb765ec50ab162cf31f98b190377b9daf7",
+      "size_bytes": 3524
+    },
+    {
+      "path": "trace/calls/call-000011-execute-trajectory/output.json",
+      "sha256": "92907c67d5582c56eec522f70cbf0a5246f31ffea5152020b39abc1db23e2f6b",
+      "size_bytes": 5576
+    },
+    {
+      "path": "trace/events.jsonl",
+      "sha256": "b58e01b3201b83c9a9b3de77e91e7d31b531c6bcb1f606cb185fdb2d1aee443c",
+      "size_bytes": 5132
+    },
+    {
+      "path": "trace/model/turns.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    }
+  ],
+  "schema_version": "1.0"
+}

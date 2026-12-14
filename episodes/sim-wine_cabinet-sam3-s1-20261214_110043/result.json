@@ -1,0 +1,65 @@
+{
+ "id": "sim-wine_cabinet-sam3-s1-20261214_110043",
+ "platform": "sim",
+ "brain": "gemini",
+ "task": "wine_cabinet",
+ "instruction": "Put the wine bottle on the top of the drawer",
+ "perception": "sam3",
+ "backend": "sam3",
+ "preprocessing": "none",
+ "seed": 1,
+ "started": "2026-12-14 11:00:43",
+ "status": "finished",
+ "success": true,
+ "judge": "auto: LIBERO goal check",
+ "failure": null,
+ "duration_s": 45.4,
+ "program_error": null,
+ "perception_calls": [
+  {
+   "i": 0,
+   "call": "text",
+   "query": "wine bottle",
+   "backend": "sam3",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 5,
+   "score": 0.921875,
+   "area_px": 1624,
+   "error": null,
+   "t_pre_s": 0.0004,
+   "t_seg_s": 1.0188,
+   "img": {
+    "mean": 126.4554736328125,
+    "contrast": 43.70242831966477,
+    "sharpness": 236.80388716196418
+   },
+   "psnr_db": null
+  },
+  {
+   "i": 1,
+   "call": "text",
+   "query": "drawer",
+   "backend": "sam3",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 5,
+   "score": 0.08740234375,
+   "area_px": 7870,
+   "error": null,
+   "t_pre_s": 0.0003,
+   "t_seg_s": 2.4437,
+   "img": {
+    "mean": 126.78263427734375,
+    "contrast": 43.882989175294576,
+    "sharpness": 239.98930075585835
+   },
+   "psnr_db": null
+  }
+ ],
+ "llm_s": 21.1,
+ "llm_tokens": 10660,
+ "termination_reason": "task_succeeded",
+ "sim_steps": 414,
+ "run": "20261214_105957_wine_cabinet_sam3_s1"
+}

@@ -1,0 +1,7 @@
+[   0.0s] start, perception = sam3
+[   0.0s] reference (SAM 3, judge only): object <'orange coffee capsule' via sam3: pos (0.508, 0.029, 0.992) top 17.1 cm, size 2.6 x 2.6 cm, score 0.07>, zone <'square of masking tape on the table' via sam3: pos (0.607, 0.201, 0.991) top 0.0 cm, size 19.9 x 21.0 cm, score 0.93>
+[   1.6s] find 'orange coffee capsule': <'orange coffee capsule' via sam3: pos (0.507, 0.029, 0.992) top 17.1 cm, size 2.5 x 2.6 cm, score 0.03>
+[   5.1s] find 'square of masking tape on the table': <'square of masking tape on the table' via sam3: pos (0.607, 0.201, 0.990) top 0.0 cm, size 19.9 x 21.0 cm, score 0.91>
+[   5.1s] goal (0.538, 0.201) inside the square
+[   5.1s] DRY RUN: would post step: move object-36 to (0.538, 0.201)
+[   7.1s] verdict: FAILURE (object object-36 at [0.515, 0.011, 0.987], zone [0.6069320030179397, 0.20149474108933874, 0.9906170911939954])

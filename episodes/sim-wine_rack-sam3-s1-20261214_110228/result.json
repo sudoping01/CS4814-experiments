@@ -1,0 +1,65 @@
+{
+ "id": "sim-wine_rack-sam3-s1-20261214_110228",
+ "platform": "sim",
+ "brain": "gemini",
+ "task": "wine_rack",
+ "instruction": "Put the wine bottle on the rack",
+ "perception": "sam3",
+ "backend": "sam3",
+ "preprocessing": "none",
+ "seed": 1,
+ "started": "2026-12-14 11:02:28",
+ "status": "finished",
+ "success": false,
+ "judge": "auto: LIBERO goal check",
+ "failure": "motion / task not achieved: program_completed",
+ "duration_s": 48.0,
+ "program_error": null,
+ "perception_calls": [
+  {
+   "i": 0,
+   "call": "text",
+   "query": "wine bottle",
+   "backend": "sam3",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 5,
+   "score": 0.9296875,
+   "area_px": 1603,
+   "error": null,
+   "t_pre_s": 0.0002,
+   "t_seg_s": 0.9829,
+   "img": {
+    "mean": 126.40565673828125,
+    "contrast": 43.716732728358345,
+    "sharpness": 242.77690962290163
+   },
+   "psnr_db": null
+  },
+  {
+   "i": 1,
+   "call": "text",
+   "query": "wooden rack",
+   "backend": "sam3",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 5,
+   "score": 0.60546875,
+   "area_px": 29185,
+   "error": null,
+   "t_pre_s": 0.0001,
+   "t_seg_s": 2.6459,
+   "img": {
+    "mean": 126.87874755859374,
+    "contrast": 43.82366022817664,
+    "sharpness": 250.86205566320427
+   },
+   "psnr_db": null
+  }
+ ],
+ "llm_s": 22.8,
+ "llm_tokens": 11165,
+ "termination_reason": "program_completed",
+ "sim_steps": 441,
+ "run": "20261214_110139_wine_rack_sam3_s1"
+}

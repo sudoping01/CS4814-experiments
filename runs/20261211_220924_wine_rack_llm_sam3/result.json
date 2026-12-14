@@ -1,0 +1,53 @@
+{
+ "run_id": "20261211_220924_wine_rack_llm_sam3",
+ "task": "wine_rack",
+ "suite": "libero_goal_swap",
+ "task_id": 9,
+ "seed": 1,
+ "mode": "llm",
+ "backend": "sam3",
+ "pre": "none",
+ "llm_image": "raw",
+ "instruction": "Put the wine bottle on the rack",
+ "task_language": "Put the wine bottle on the rack",
+ "llm_s": 20.8,
+ "llm_tokens": 10835,
+ "llm_prompt": "Task: \"Put the wine bottle on the rack\".\nThis is the agentview camera image of the scene at the start.\nWrite the program.",
+ "marks": null,
+ "task_success": false,
+ "program_ok": true,
+ "termination_reason": "program_completed",
+ "aspire_run": "aspire/libero-pro/libero_goal_swap/09-put-the-wine-bottle-on-the-rack/0001/run-20261211T220925.116196Z-975ff7a7",
+ "steps": 187,
+ "sim_s": 9.35,
+ "program_error": null,
+ "stdout": "",
+ "perception_calls": 1,
+ "perception_failed": 0,
+ "perception_s": 1.359,
+ "first_score": 0.9296875,
+ "psnr_db": null,
+ "calls": [
+  {
+   "i": 0,
+   "call": "text",
+   "query": "wine bottle",
+   "backend": "sam3",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 5,
+   "score": 0.9296875,
+   "area_px": 1603,
+   "error": null,
+   "t_pre_s": 0.0002,
+   "t_seg_s": 1.3587,
+   "img": {
+    "mean": 126.40565673828125,
+    "contrast": 43.716732728358345,
+    "sharpness": 242.77690962290163
+   },
+   "psnr_db": null
+  }
+ ],
+ "wall_s": 35.9
+}

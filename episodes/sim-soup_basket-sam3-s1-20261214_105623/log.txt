@@ -1,0 +1,13 @@
+open gripper: True None
+localize soup: True
+approach: False timeout: final trajectory waypoint did not converge
+contact: True None
+close: True None
+lift step: True
+lift step: True
+lift step: True
+localize basket: True
+above basket: True
+lowered: True
+release: True None
+retract: True None

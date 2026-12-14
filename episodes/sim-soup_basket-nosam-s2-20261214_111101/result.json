@@ -1,0 +1,75 @@
+{
+ "id": "sim-soup_basket-nosam-s2-20261214_111101",
+ "platform": "sim",
+ "brain": "gemini",
+ "task": "soup_basket",
+ "instruction": "Pick the alphabet soup and place it in the basket",
+ "perception": "nosam",
+ "backend": "vlm_region",
+ "preprocessing": "none",
+ "seed": 2,
+ "started": "2026-12-14 11:11:01",
+ "status": "finished",
+ "success": false,
+ "judge": "auto: LIBERO goal check",
+ "failure": "motion / task not achieved: program_completed",
+ "duration_s": 58.8,
+ "program_error": null,
+ "perception_calls": [
+  {
+   "i": 0,
+   "call": "text",
+   "query": "alphabet soup can",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 1717,
+   "error": null,
+   "t_pre_s": 0.0005,
+   "t_seg_s": 7.9429,
+   "img": {
+    "mean": 138.36867431640624,
+    "contrast": 37.26528962965425,
+    "sharpness": 291.3122498748243
+   },
+   "psnr_db": null,
+   "vlm_tokens": 2045,
+   "vlm_point": [
+    420.0,
+    335.4
+   ]
+  },
+  {
+   "i": 1,
+   "call": "text",
+   "query": "basket",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 1395,
+   "error": null,
+   "t_pre_s": 0.0001,
+   "t_seg_s": 3.8857,
+   "img": {
+    "mean": 137.58045654296876,
+    "contrast": 38.68653013205961,
+    "sharpness": 331.53711369314186
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1304,
+   "vlm_point": [
+    553.6,
+    265.2
+   ]
+  }
+ ],
+ "llm_s": 24.2,
+ "llm_tokens": 12570,
+ "termination_reason": "program_completed",
+ "sim_steps": 508,
+ "run": "20261214_111002_soup_basket_nosam_s2"
+}

@@ -1,0 +1,85 @@
+{
+ "run_id": "20261214_111002_soup_basket_nosam_s2",
+ "task": "soup_basket",
+ "suite": "libero_object_swap",
+ "task_id": 0,
+ "seed": 2,
+ "mode": "llm",
+ "backend": "vlm_region",
+ "pre": "none",
+ "llm_image": "raw",
+ "instruction": "Pick the alphabet soup and place it in the basket",
+ "task_language": "Pick the alphabet soup and place it in the basket",
+ "llm_s": 24.2,
+ "llm_tokens": 12570,
+ "llm_repaired": null,
+ "llm_prompt": "Task: \"Pick the alphabet soup and place it in the basket\".\nThis is the agentview camera image of the scene at the start.\nWrite the program.",
+ "marks": null,
+ "task_success": false,
+ "program_ok": true,
+ "termination_reason": "program_completed",
+ "aspire_run": "aspire/libero-pro/libero_object_swap/00-pick-up-the-alphabet-soup-and-place-it-in-the-basket/0002/run-20261214T111003.173155Z-ade11e78",
+ "steps": 508,
+ "sim_s": 25.4,
+ "program_error": null,
+ "stdout": "open_gripper: True None\nfound soup with query 'alphabet soup can'\napproach_soup: False timeout: final trajectory waypoint did not converge\ncontact_soup: True None\nclose_gripper: True None\nlift_step: True None\nlift_step: True None\nlift_step: True None\nfound basket with query 'basket'\nabove_basket: True None\nlower_into_basket: True None\nrelease: True None\nretreat: True None\n",
+ "perception_calls": 2,
+ "perception_failed": 0,
+ "perception_s": 11.829,
+ "first_score": 0.5,
+ "psnr_db": null,
+ "calls": [
+  {
+   "i": 0,
+   "call": "text",
+   "query": "alphabet soup can",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 1717,
+   "error": null,
+   "t_pre_s": 0.0005,
+   "t_seg_s": 7.9429,
+   "img": {
+    "mean": 138.36867431640624,
+    "contrast": 37.26528962965425,
+    "sharpness": 291.3122498748243
+   },
+   "psnr_db": null,
+   "vlm_tokens": 2045,
+   "vlm_point": [
+    420.0,
+    335.4
+   ]
+  },
+  {
+   "i": 1,
+   "call": "text",
+   "query": "basket",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 1395,
+   "error": null,
+   "t_pre_s": 0.0001,
+   "t_seg_s": 3.8857,
+   "img": {
+    "mean": 137.58045654296876,
+    "contrast": 38.68653013205961,
+    "sharpness": 331.53711369314186
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1304,
+   "vlm_point": [
+    553.6,
+    265.2
+   ]
+  }
+ ],
+ "wall_s": 58.8,
+ "episode": "sim-soup_basket-nosam-s2-20261214_111101"
+}

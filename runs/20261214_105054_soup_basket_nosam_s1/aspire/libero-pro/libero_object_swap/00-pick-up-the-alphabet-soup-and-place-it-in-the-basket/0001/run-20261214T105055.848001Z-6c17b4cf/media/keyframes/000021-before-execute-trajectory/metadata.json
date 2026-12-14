@@ -1,0 +1,14 @@
+{
+  "cameras": {
+    "agentview": {
+      "frame": "camera/agentview",
+      "rgb": "agentview.png"
+    },
+    "robot0_eye_in_hand": {
+      "frame": "camera/robot0_eye_in_hand",
+      "rgb": "robot0_eye_in_hand.png"
+    }
+  },
+  "label": "before-execute_trajectory",
+  "step_index": 197
+}

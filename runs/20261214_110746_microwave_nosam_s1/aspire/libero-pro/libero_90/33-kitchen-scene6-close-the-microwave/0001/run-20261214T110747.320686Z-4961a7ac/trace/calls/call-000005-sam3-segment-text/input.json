@@ -1,0 +1,64 @@
+{
+  "args": [
+    {
+      "$type": "CameraObservation",
+      "camera_pose": {
+        "$type": "Pose",
+        "frame": "robot_base",
+        "position": {
+          "$array_inline": [
+            1.318613174683477,
+            0.0,
+            0.6983500240372423
+          ],
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "quaternion_wxyz": {
+          "$array_inline": [
+            -0.304849718806489,
+            0.6380177212293419,
+            0.6380177212293417,
+            -0.30484983801576876
+          ],
+          "dtype": "float64",
+          "shape": [
+            4
+          ]
+        }
+      },
+      "depth_shape": [
+        512,
+        800
+      ],
+      "frame": "camera/agentview",
+      "intrinsics": [
+        [
+          618.0386719675123,
+          0.0,
+          400.0
+        ],
+        [
+          0.0,
+          618.0386719675123,
+          256.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "rgb_shape": [
+        512,
+        800,
+        3
+      ],
+      "timestamp_s": 0.65
+    },
+    "microwave door"
+  ],
+  "kwargs": {}
+}

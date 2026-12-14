@@ -1,0 +1,73 @@
+{
+ "run_id": "20261211_232440_soup_basket_llm_sam3",
+ "task": "soup_basket",
+ "suite": "libero_object_swap",
+ "task_id": 0,
+ "seed": 1,
+ "mode": "llm",
+ "backend": "sam3",
+ "pre": "none",
+ "llm_image": "raw",
+ "instruction": "Pick the alphabet soup and place it in the basket",
+ "task_language": "Pick the alphabet soup and place it in the basket",
+ "llm_s": 18.2,
+ "llm_tokens": 10777,
+ "llm_prompt": "Task: \"Pick the alphabet soup and place it in the basket\".\nThis is the agentview camera image of the scene at the start.\nWrite the program.",
+ "marks": null,
+ "task_success": false,
+ "program_ok": true,
+ "termination_reason": "program_completed",
+ "aspire_run": "aspire/libero-pro/libero_object_swap/00-pick-up-the-alphabet-soup-and-place-it-in-the-basket/0001/run-20261211T232441.927350Z-731fb500",
+ "steps": 523,
+ "sim_s": 26.15,
+ "program_error": null,
+ "stdout": "open_gripper: True None\nlocalize alphabet soup: True None\npre_grasp move: False timeout: final trajectory waypoint did not converge\ngrasp move: True None\nclose_gripper: True None\nlift move: True None\nlocalize basket: True None\nabove_basket move: True None\nlower_basket move: False timeout: final trajectory waypoint did not converge\nopen_gripper release: True None\nretreat move: True None\n",
+ "perception_calls": 2,
+ "perception_failed": 0,
+ "perception_s": 3.829,
+ "first_score": 0.11328125,
+ "psnr_db": null,
+ "calls": [
+  {
+   "i": 0,
+   "call": "text",
+   "query": "alphabet soup",
+   "backend": "sam3",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 5,
+   "score": 0.11328125,
+   "area_px": 3046,
+   "error": null,
+   "t_pre_s": 0.0002,
+   "t_seg_s": 1.4753,
+   "img": {
+    "mean": 138.3304833984375,
+    "contrast": 37.29834058521715,
+    "sharpness": 293.64578014826185
+   },
+   "psnr_db": null
+  },
+  {
+   "i": 1,
+   "call": "text",
+   "query": "basket",
+   "backend": "sam3",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 5,
+   "score": 0.8671875,
+   "area_px": 11985,
+   "error": null,
+   "t_pre_s": 0.0001,
+   "t_seg_s": 2.3533,
+   "img": {
+    "mean": 138.168662109375,
+    "contrast": 38.7213633521687,
+    "sharpness": 322.7787891004979
+   },
+   "psnr_db": null
+  }
+ ],
+ "wall_s": 44.8
+}

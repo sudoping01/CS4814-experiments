@@ -1,0 +1,8 @@
+{
+  "args": [
+    "open drawer"
+  ],
+  "kwargs": {
+    "camera_name": "agentview"
+  }
+}

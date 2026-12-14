@@ -1,0 +1,244 @@
+{
+  "args": [
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        272.0,
+        181.0,
+        291.0,
+        231.0
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "drawer",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.5
+    }
+  ],
+  "kwargs": {
+    "camera_name": "agentview",
+    "observation": {
+      "$type": "Observation",
+      "cameras": {
+        "agentview": {
+          "$type": "CameraObservation",
+          "camera_pose": {
+            "$type": "Pose",
+            "frame": "robot_base",
+            "position": {
+              "$array_inline": [
+                1.318613174683477,
+                0.0,
+                0.6983500240372423
+              ],
+              "dtype": "float64",
+              "shape": [
+                3
+              ]
+            },
+            "quaternion_wxyz": {
+              "$array_inline": [
+                -0.304849718806489,
+                0.6380177212293419,
+                0.6380177212293417,
+                -0.30484983801576876
+              ],
+              "dtype": "float64",
+              "shape": [
+                4
+              ]
+            }
+          },
+          "depth_shape": [
+            512,
+            800
+          ],
+          "frame": "camera/agentview",
+          "intrinsics": [
+            [
+              618.0386719675123,
+              0.0,
+              400.0
+            ],
+            [
+              0.0,
+              618.0386719675123,
+              256.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "rgb_shape": [
+            512,
+            800,
+            3
+          ],
+          "timestamp_s": 13.950000000000001
+        },
+        "robot0_eye_in_hand": {
+          "$type": "CameraObservation",
+          "camera_pose": {
+            "$type": "Pose",
+            "frame": "robot_base",
+            "position": {
+              "$array_inline": [
+                0.6525536788532138,
+                -0.004384175687719678,
+                0.42285927212116003
+              ],
+              "dtype": "float64",
+              "shape": [
+                3
+              ]
+            },
+            "quaternion_wxyz": {
+              "$array_inline": [
+                0.01692956710084383,
+                0.7069925932739586,
+                -0.7068029093744402,
+                -0.017450218146719196
+              ],
+              "dtype": "float64",
+              "shape": [
+                4
+              ]
+            }
+          },
+          "depth_shape": [
+            512,
+            800
+          ],
+          "frame": "camera/robot0_eye_in_hand",
+          "intrinsics": [
+            [
+              333.6256954473487,
+              0.0,
+              400.0
+            ],
+            [
+              0.0,
+              333.6256954473487,
+              256.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "rgb_shape": [
+            512,
+            800,
+            3
+          ],
+          "timestamp_s": 13.950000000000001
+        }
+      },
+      "robot_state": {
+        "$type": "RobotState",
+        "base_frame": "robot_base",
+        "embodiment": "libero",
+        "end_effector_poses": {
+          "primary": {
+            "$type": "Pose",
+            "frame": "robot_base",
+            "position": {
+              "$array_inline": [
+                0.5979138545184196,
+                -0.004327794035915216,
+                0.3284101944263119
+              ],
+              "dtype": "float64",
+              "shape": [
+                3
+              ]
+            },
+            "quaternion_wxyz": {
+              "$array_inline": [
+                -0.00036789426305353025,
+                0.9997053157282251,
+                0.00013408695277233038,
+                -0.024271966941929367
+              ],
+              "dtype": "float64",
+              "shape": [
+                4
+              ]
+            }
+          }
+        },
+        "gripper_positions": {
+          "primary": 0.18364321207729067
+        },
+        "joint_names": {
+          "primary": [
+            "robot0_joint1",
+            "robot0_joint2",
+            "robot0_joint3",
+            "robot0_joint4",
+            "robot0_joint5",
+            "robot0_joint6",
+            "robot0_joint7"
+          ]
+        },
+        "joint_positions": {
+          "primary": {
+            "$array_inline": [
+              -0.004364492592410547,
+              0.1818848955928176,
+              -0.0031828889024777007,
+              -1.8393927893330952,
+              0.0010217002551306728,
+              1.9726472227458223,
+              0.7776910970480178
+            ],
+            "dtype": "float64",
+            "shape": [
+              7
+            ]
+          }
+        },
+        "joint_velocities": {
+          "primary": {
+            "$array_inline": [
+              1.0273864337610236e-05,
+              -4.8746273840865745e-06,
+              -3.663476182958721e-05,
+              1.078030068721767e-05,
+              -4.567476368029142e-05,
+              -0.03824018410390821,
+              -4.039297226956541e-05
+            ],
+            "dtype": "float64",
+            "shape": [
+              7
+            ]
+          }
+        },
+        "timestamp_s": 13.950000000000001
+      },
+      "task_context": {
+        "$type": "TaskContext",
+        "family": "goal",
+        "language": "Put the wine bottle on the top of the drawer",
+        "metadata": {
+          "init_mode": "saved",
+          "init_state_count": 50,
+          "init_state_index": 0,
+          "task_ref": "libero_goal_swap:2"
+        },
+        "suite": "libero_goal_swap",
+        "task_id": 2,
+        "task_name": "put_the_wine_bottle_on_top_of_the_cabinet"
+      },
+      "timestamp_s": 13.950000000000001
+    },
+    "target_frame": "robot_base"
+  }
+}

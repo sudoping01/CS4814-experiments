@@ -1,0 +1,13 @@
+open_gripper: True None
+found_soup: True
+approach_soup: True None
+contact_soup: True None
+close_gripper: True None
+lift_step: True None
+lift_step: True None
+lift_step: True None
+found_basket: True
+move_above_basket: True None
+lower_into_basket: True None
+release_soup: True None
+retreat: True None

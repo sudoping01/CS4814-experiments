@@ -1,0 +1,71 @@
+{
+  "$type": "LocalizationResult",
+  "diagnostics": {},
+  "error": null,
+  "geometry": {
+    "$type": "ObjectGeometry",
+    "extents": {
+      "$array_inline": [
+        0.630304886554884,
+        0.1719850072744991,
+        0.023929617371718705
+      ],
+      "dtype": "float64",
+      "shape": [
+        3
+      ]
+    },
+    "point_count": 1667,
+    "pose": {
+      "$type": "Pose",
+      "frame": "robot_base",
+      "position": {
+        "$array_inline": [
+          0.5738075314309745,
+          -0.403514663813094,
+          0.1513720608556569
+        ],
+        "dtype": "float64",
+        "shape": [
+          3
+        ]
+      },
+      "quaternion_wxyz": {
+        "$array_inline": [
+          0.8699732465698722,
+          -0.3003878305765156,
+          -0.2937755642565533,
+          0.25808839443096787
+        ],
+        "dtype": "float64",
+        "shape": [
+          4
+        ]
+      }
+    }
+  },
+  "ok": true,
+  "point_cloud": {
+    "$type": "PointCloud",
+    "frame": "robot_base",
+    "has_colors": true,
+    "point_count": 1667
+  },
+  "segmentation": {
+    "$type": "Segmentation",
+    "box_xyxy": [
+      122.0,
+      219.0,
+      254.0,
+      280.0
+    ],
+    "camera_name": "agentview",
+    "frame": "camera/agentview",
+    "label": "wooden rack",
+    "mask_shape": [
+      512,
+      800
+    ],
+    "score": 0.5
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "camera_frame": "camera/agentview",
+  "camera_name": "camera/agentview",
+  "candidates": [
+    {
+      "box_xyxy": [
+        412,
+        242,
+        450,
+        272
+      ],
+      "index": 0,
+      "label": "black bowl",
+      "mask_pixels": 709,
+      "score": 0.5
+    }
+  ],
+  "image_shape": [
+    512,
+    800
+  ]
+}

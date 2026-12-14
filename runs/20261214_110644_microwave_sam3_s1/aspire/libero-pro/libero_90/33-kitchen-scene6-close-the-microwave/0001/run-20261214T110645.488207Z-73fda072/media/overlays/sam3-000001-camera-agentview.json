@@ -1,0 +1,70 @@
+{
+  "camera_frame": "camera/agentview",
+  "camera_name": "camera/agentview",
+  "candidates": [
+    {
+      "box_xyxy": [
+        578,
+        285,
+        642,
+        433
+      ],
+      "index": 0,
+      "label": "microwave door",
+      "mask_pixels": 5571,
+      "score": 0.10986328125
+    },
+    {
+      "box_xyxy": [
+        580,
+        0,
+        775,
+        41
+      ],
+      "index": 1,
+      "label": "microwave door",
+      "mask_pixels": 7662,
+      "score": 0.055419921875
+    },
+    {
+      "box_xyxy": [
+        408,
+        170,
+        799,
+        433
+      ],
+      "index": 2,
+      "label": "microwave door",
+      "mask_pixels": 65122,
+      "score": 0.052978515625
+    },
+    {
+      "box_xyxy": [
+        407,
+        168,
+        573,
+        270
+      ],
+      "index": 3,
+      "label": "microwave door",
+      "mask_pixels": 15081,
+      "score": 0.05224609375
+    },
+    {
+      "box_xyxy": [
+        570,
+        174,
+        799,
+        434
+      ],
+      "index": 4,
+      "label": "microwave door",
+      "mask_pixels": 42917,
+      "score": 0.046142578125
+    }
+  ],
+  "image_shape": [
+    512,
+    800
+  ]
+}

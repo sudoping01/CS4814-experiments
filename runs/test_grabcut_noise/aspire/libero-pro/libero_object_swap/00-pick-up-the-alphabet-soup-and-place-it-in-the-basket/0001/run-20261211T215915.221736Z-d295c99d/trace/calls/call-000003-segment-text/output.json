@@ -1,0 +1,13 @@
+{
+  "$type": "SegmentationSet",
+  "diagnostics": {},
+  "error": {
+    "$type": "ApiError",
+    "code": "perception_failed",
+    "details": {},
+    "message": "vlm_grabcut: AttributeError: 'list' object has no attribute 'get'",
+    "recoverable": true
+  },
+  "ok": false,
+  "segmentations": []
+}

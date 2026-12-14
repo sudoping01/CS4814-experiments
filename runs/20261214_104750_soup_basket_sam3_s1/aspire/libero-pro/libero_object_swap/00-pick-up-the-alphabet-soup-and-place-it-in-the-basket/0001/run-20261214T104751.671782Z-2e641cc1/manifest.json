@@ -1,0 +1,80 @@
+{
+  "files": [
+    {
+      "path": "episode/reset.json",
+      "sha256": "c8813f88d1a407c0ee45b0e7429f5a0cffe540148ce1c88522ada923f5db8ed5",
+      "size_bytes": 5576
+    },
+    {
+      "path": "episode/steps.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "logs/program.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "logs/program.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "media/video-index.json",
+      "sha256": "b2111f89c758a313f1c366ee18461cce5b3c187082950ccc8a6de785fc0f2ab8",
+      "size_bytes": 85
+    },
+    {
+      "path": "media/videos/agentview.mp4",
+      "sha256": "1b7decda9d4967e615b97c6dd83715dfc556e45fa4327582f6d78486b272a261",
+      "size_bytes": 17833
+    },
+    {
+      "path": "media/videos/robot0_eye_in_hand.mp4",
+      "sha256": "24a6d36f146c1006b4e738fea3c6d5700ab7ccae30d8e59606162aa9ae0bac72",
+      "size_bytes": 15663
+    },
+    {
+      "path": "outcome.json",
+      "sha256": "e09f3228afdfd1340d356ff8f04844b625893b177efd62b8936ceaffc68b49ae",
+      "size_bytes": 1120
+    },
+    {
+      "path": "run.json",
+      "sha256": "526814a4609c536416a3ae7d58822e5a88b3954d2c887e11e645bb32b1a233f0",
+      "size_bytes": 864
+    },
+    {
+      "path": "source/dependency-lock.json",
+      "sha256": "05b40506c2622cb0e875b14b77d2f9e684ca0243cda4b2e92bc78bc23323fc5d",
+      "size_bytes": 2101
+    },
+    {
+      "path": "source/program-result.json",
+      "sha256": "b34562581dc5fcbe375a6258990447eed8e05a319fc926cebb71a9b66767b901",
+      "size_bytes": 298
+    },
+    {
+      "path": "source/program.py",
+      "sha256": "a06cc56467dfb48903e305e919e5ff12a46b9e84ae442a68efb477425617b8d8",
+      "size_bytes": 52
+    },
+    {
+      "path": "source/provenance.json",
+      "sha256": "ec7893d743636a263da7702dcc780b7ba89335647a59c219ca4aa19ad541ec94",
+      "size_bytes": 415
+    },
+    {
+      "path": "trace/events.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "trace/model/turns.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    }
+  ],
+  "schema_version": "1.0"
+}

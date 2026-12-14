@@ -1,0 +1,28 @@
+{
+  "$type": "SegmentationSet",
+  "diagnostics": {
+    "provider": "vlm_grabcut",
+    "query": "blue soup can"
+  },
+  "error": null,
+  "ok": true,
+  "segmentations": [
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        342.0,
+        200.0,
+        378.0,
+        251.0
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "blue soup can",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 1.0
+    }
+  ]
+}

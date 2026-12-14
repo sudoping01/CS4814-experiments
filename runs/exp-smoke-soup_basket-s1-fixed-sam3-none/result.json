@@ -1,0 +1,69 @@
+{
+ "run_id": "exp-smoke-soup_basket-s1-fixed-sam3-none",
+ "task": "soup_basket",
+ "suite": "libero_object_swap",
+ "task_id": 0,
+ "seed": 1,
+ "mode": "fixed",
+ "backend": "sam3",
+ "pre": "none",
+ "llm_image": null,
+ "instruction": "Pick the alphabet soup and place it in the basket",
+ "task_language": "Pick the alphabet soup and place it in the basket",
+ "task_success": true,
+ "program_ok": true,
+ "termination_reason": "task_succeeded",
+ "aspire_run": "aspire/libero-pro/libero_object_swap/00-pick-up-the-alphabet-soup-and-place-it-in-the-basket/0001/run-20261211T221041.930589Z-8a43bc8c",
+ "steps": 394,
+ "sim_s": 19.7,
+ "program_error": null,
+ "stdout": "",
+ "perception_calls": 2,
+ "perception_failed": 0,
+ "perception_s": 4.724,
+ "first_score": 0.7578125,
+ "psnr_db": null,
+ "calls": [
+  {
+   "i": 0,
+   "call": "text",
+   "query": "blue soup can",
+   "backend": "sam3",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 5,
+   "score": 0.7578125,
+   "area_px": 1470,
+   "error": null,
+   "t_pre_s": 0.0002,
+   "t_seg_s": 2.2476,
+   "img": {
+    "mean": 138.3304833984375,
+    "contrast": 37.29834058521715,
+    "sharpness": 293.64578014826185
+   },
+   "psnr_db": null
+  },
+  {
+   "i": 1,
+   "call": "text",
+   "query": "the basket",
+   "backend": "sam3",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 5,
+   "score": 0.90234375,
+   "area_px": 11988,
+   "error": null,
+   "t_pre_s": 0.0004,
+   "t_seg_s": 2.4763,
+   "img": {
+    "mean": 138.72731201171874,
+    "contrast": 37.308674743084424,
+    "sharpness": 292.05447545013425
+   },
+   "psnr_db": null
+  }
+ ],
+ "wall_s": 26.8
+}

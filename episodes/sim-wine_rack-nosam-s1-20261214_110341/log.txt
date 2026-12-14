@@ -1,0 +1,14 @@
+open_gripper: True None
+localize bottle: True None
+move_to_pregrasp: True None
+move_to_grasp: True None
+close_gripper: True None
+lift_step: True None
+lift_step: True None
+lift_step: True None
+lift_step: True None
+localize rack: True None
+move_above_rack: False timeout: final trajectory waypoint did not converge
+move_to_place: True None
+open_gripper_release: True None
+retreat: True None

@@ -1,0 +1,39 @@
+{
+  "benchmark": "libero-pro",
+  "capture": {
+    "camera_height": 512,
+    "camera_width": 800,
+    "max_steps": 1000,
+    "profile": "balanced_evidence",
+    "videos": true
+  },
+  "environment_sha256": null,
+  "finished_at": "2026-12-14T11:02:28.012878Z",
+  "init_mode": "saved",
+  "providers": {
+    "grasping": [
+      "contact-graspnet"
+    ],
+    "ik": [
+      "pyroki",
+      "curobo"
+    ],
+    "pose_planning": [
+      "composed",
+      "curobo-integrated"
+    ],
+    "segmentation": "sam3",
+    "trajectory_planning": [
+      "interpolation",
+      "curobo"
+    ]
+  },
+  "run_id": "run-20261214T110140.936062Z-24223451",
+  "schema_version": "1.0",
+  "seed": 1,
+  "started_at": "2026-12-14T11:01:40.936709Z",
+  "status": "finalized",
+  "suite": "libero_goal_swap",
+  "task_id": 9,
+  "task_name": "put_the_wine_bottle_on_the_rack"
+}

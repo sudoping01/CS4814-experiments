@@ -1,0 +1,68 @@
+{
+  "cumulative_reward": 1.0,
+  "environment_terminated": true,
+  "environment_truncated": false,
+  "error": null,
+  "finalization_errors": [],
+  "program_ok": true,
+  "protocol_success": null,
+  "schema_version": "1.0",
+  "simulator_duration_s": 31.7,
+  "steps_executed": 634,
+  "success_observed_step": null,
+  "task_success": true,
+  "termination_description": "The environment ended after benchmark success.",
+  "termination_reason": "task_succeeded",
+  "timing": {
+    "attributed_s": 30.535285,
+    "buckets": {
+      "adapter_step": {
+        "calls": 634,
+        "seconds": 10.748567
+      },
+      "finalize": {
+        "calls": 1,
+        "seconds": 0.001696
+      },
+      "keyframe": {
+        "calls": 14,
+        "seconds": 0.361897
+      },
+      "overlay": {
+        "calls": 2,
+        "seconds": 0.865362
+      },
+      "provider.pyroki": {
+        "calls": 6,
+        "seconds": 0.036092
+      },
+      "provider.sam3": {
+        "calls": 2,
+        "seconds": 8.223735
+      },
+      "record_step": {
+        "calls": 634,
+        "seconds": 0.209336
+      },
+      "reset": {
+        "calls": 1,
+        "seconds": 6.359526
+      },
+      "setup": {
+        "calls": 1,
+        "seconds": 0.000133
+      },
+      "trace_write": {
+        "calls": 144,
+        "seconds": 0.029496
+      },
+      "video_encode": {
+        "calls": 636,
+        "seconds": 3.699444
+      }
+    },
+    "unattributed_s": 53.646235,
+    "wall_s": 84.18152
+  },
+  "wall_duration_s": 84.1815198309996
+}

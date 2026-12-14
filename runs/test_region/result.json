@@ -1,0 +1,79 @@
+{
+ "run_id": "test_region",
+ "task": "soup_basket",
+ "suite": "libero_object_swap",
+ "task_id": 0,
+ "seed": 1,
+ "mode": "fixed",
+ "backend": "vlm_region",
+ "pre": "none",
+ "llm_image": null,
+ "instruction": "Pick the alphabet soup and place it in the basket",
+ "task_language": "Pick the alphabet soup and place it in the basket",
+ "task_success": true,
+ "program_ok": true,
+ "termination_reason": "task_succeeded",
+ "aspire_run": "aspire/libero-pro/libero_object_swap/00-pick-up-the-alphabet-soup-and-place-it-in-the-basket/0001/run-20261211T220032.328855Z-a52f7278",
+ "steps": 412,
+ "sim_s": 20.6,
+ "program_error": null,
+ "stdout": "",
+ "perception_calls": 2,
+ "perception_failed": 0,
+ "perception_s": 7.509,
+ "first_score": 0.5,
+ "psnr_db": null,
+ "calls": [
+  {
+   "i": 0,
+   "call": "text",
+   "query": "blue soup can",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 1151,
+   "error": null,
+   "t_pre_s": 0.0001,
+   "t_seg_s": 4.5555,
+   "img": {
+    "mean": 138.3304833984375,
+    "contrast": 37.29834058521715,
+    "sharpness": 293.64578014826185
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1561,
+   "vlm_point": [
+    358.4,
+    225.8
+   ]
+  },
+  {
+   "i": 1,
+   "call": "text",
+   "query": "the basket",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 2823,
+   "error": null,
+   "t_pre_s": 0.0001,
+   "t_seg_s": 2.9537,
+   "img": {
+    "mean": 138.69408203125,
+    "contrast": 37.25192395064342,
+    "sharpness": 293.65638683184983
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1334,
+   "vlm_point": [
+    560.0,
+    267.3
+   ]
+  }
+ ],
+ "wall_s": 28.6
+}

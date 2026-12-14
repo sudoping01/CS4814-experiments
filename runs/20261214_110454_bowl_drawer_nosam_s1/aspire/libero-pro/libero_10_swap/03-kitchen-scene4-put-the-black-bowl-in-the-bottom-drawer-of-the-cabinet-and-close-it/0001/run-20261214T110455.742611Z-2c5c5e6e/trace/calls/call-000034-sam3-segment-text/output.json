@@ -1,0 +1,28 @@
+{
+  "$type": "SegmentationSet",
+  "diagnostics": {
+    "provider": "vlm_region",
+    "query": "bottom drawer"
+  },
+  "error": null,
+  "ok": true,
+  "segmentations": [
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        254.0,
+        251.0,
+        348.0,
+        309.0
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "bottom drawer",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.5
+    }
+  ]
+}

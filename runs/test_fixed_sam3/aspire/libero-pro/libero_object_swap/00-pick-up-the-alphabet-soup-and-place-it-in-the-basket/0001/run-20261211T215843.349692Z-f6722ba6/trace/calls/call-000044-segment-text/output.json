@@ -1,0 +1,96 @@
+{
+  "$type": "SegmentationSet",
+  "diagnostics": {
+    "provider": "sam3",
+    "query": "the basket"
+  },
+  "error": null,
+  "ok": true,
+  "segmentations": [
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        499.96746826171875,
+        210.1024932861328,
+        620.5927734375,
+        324.64215087890625
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "the basket",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.90234375
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        499.9263916015625,
+        244.00254821777344,
+        617.2550048828125,
+        324.065673828125
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "the basket",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.1416015625
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        332.6604919433594,
+        106.38621520996094,
+        369.484619140625,
+        156.05372619628906
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "the basket",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.09521484375
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        416.9925231933594,
+        237.9950714111328,
+        440.5475158691406,
+        266.9007568359375
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "the basket",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.07373046875
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        500.1712341308594,
+        210.3642578125,
+        619.6435546875,
+        324.5107421875
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "the basket",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.07275390625
+    }
+  ]
+}

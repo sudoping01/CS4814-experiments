@@ -1,0 +1,3 @@
+open_gripper: True None
+localize_soup: True None
+pre_grasp: False timeout: final trajectory waypoint did not converge

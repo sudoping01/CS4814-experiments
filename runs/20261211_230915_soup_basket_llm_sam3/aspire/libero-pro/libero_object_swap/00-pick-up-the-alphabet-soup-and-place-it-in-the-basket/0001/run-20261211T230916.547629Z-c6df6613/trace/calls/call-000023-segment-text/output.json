@@ -1,0 +1,96 @@
+{
+  "$type": "SegmentationSet",
+  "diagnostics": {
+    "provider": "sam3",
+    "query": "basket"
+  },
+  "error": null,
+  "ok": true,
+  "segmentations": [
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        499.9716796875,
+        210.1869659423828,
+        620.5590209960938,
+        324.755615234375
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "basket",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.8671875
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        342.4214782714844,
+        200.90728759765625,
+        377.3587341308594,
+        250.70565795898438
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "basket",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.1328125
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        417.3487243652344,
+        237.81507873535156,
+        440.53741455078125,
+        266.7499694824219
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "basket",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.111328125
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        500.16192626953125,
+        243.79283142089844,
+        617.580810546875,
+        324.1485900878906
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "basket",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.10595703125
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        265.0274658203125,
+        244.9761962890625,
+        291.70648193359375,
+        273.41278076171875
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "basket",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.10498046875
+    }
+  ]
+}

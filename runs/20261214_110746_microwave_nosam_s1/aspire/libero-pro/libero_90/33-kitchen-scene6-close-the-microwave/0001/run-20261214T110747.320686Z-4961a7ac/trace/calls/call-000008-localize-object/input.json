@@ -1,0 +1,8 @@
+{
+  "args": [
+    "microwave"
+  ],
+  "kwargs": {
+    "camera_name": "agentview"
+  }
+}

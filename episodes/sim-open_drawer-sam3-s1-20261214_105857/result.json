@@ -1,0 +1,45 @@
+{
+ "id": "sim-open_drawer-sam3-s1-20261214_105857",
+ "platform": "sim",
+ "brain": "gemini",
+ "task": "open_drawer",
+ "instruction": "Open the middle layer of the drawer",
+ "perception": "sam3",
+ "backend": "sam3",
+ "preprocessing": "none",
+ "seed": 1,
+ "started": "2026-12-14 10:58:57",
+ "status": "finished",
+ "success": false,
+ "judge": "auto: LIBERO goal check",
+ "failure": "motion / task not achieved: program_completed",
+ "duration_s": 69.2,
+ "program_error": null,
+ "perception_calls": [
+  {
+   "i": 0,
+   "call": "text",
+   "query": "middle drawer handle",
+   "backend": "sam3",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 5,
+   "score": 0.0703125,
+   "area_px": 404,
+   "error": null,
+   "t_pre_s": 0.0004,
+   "t_seg_s": 2.3367,
+   "img": {
+    "mean": 126.46515869140624,
+    "contrast": 43.644856098028214,
+    "sharpness": 247.16181196665173
+   },
+   "psnr_db": null
+  }
+ ],
+ "llm_s": 53.2,
+ "llm_tokens": 15680,
+ "termination_reason": "program_completed",
+ "sim_steps": 169,
+ "run": "20261214_105747_open_drawer_sam3_s1"
+}

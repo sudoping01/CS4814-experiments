@@ -1,0 +1,19 @@
+{
+ "state": "done",
+ "task": "microwave",
+ "suite": "libero_90",
+ "task_id": 33,
+ "seed": 1,
+ "mode": "llm",
+ "backend": "vlm_region",
+ "pre": "none",
+ "llm_image": "raw",
+ "started": 1797246466.231901,
+ "updated": 1797246551.5384173,
+ "instruction": "close the microwave",
+ "task_language": "close the microwave",
+ "step": 630,
+ "success": true,
+ "reason": "task_succeeded",
+ "error": null
+}

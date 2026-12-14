@@ -1,0 +1,39 @@
+{
+  "benchmark": "libero-pro",
+  "capture": {
+    "camera_height": 512,
+    "camera_width": 800,
+    "max_steps": 1000,
+    "profile": "balanced_evidence",
+    "videos": true
+  },
+  "environment_sha256": null,
+  "finished_at": "2026-12-14T11:07:44.841128Z",
+  "init_mode": "saved",
+  "providers": {
+    "grasping": [
+      "contact-graspnet"
+    ],
+    "ik": [
+      "pyroki",
+      "curobo"
+    ],
+    "pose_planning": [
+      "composed",
+      "curobo-integrated"
+    ],
+    "segmentation": "sam3",
+    "trajectory_planning": [
+      "interpolation",
+      "curobo"
+    ]
+  },
+  "run_id": "run-20261214T110645.488207Z-73fda072",
+  "schema_version": "1.0",
+  "seed": 1,
+  "started_at": "2026-12-14T11:06:45.488979Z",
+  "status": "finalized",
+  "suite": "libero_90",
+  "task_id": 33,
+  "task_name": "KITCHEN_SCENE6_close_the_microwave"
+}

@@ -1,0 +1,19 @@
+{
+ "state": "done",
+ "task": "soup_basket",
+ "suite": "libero_object_swap",
+ "task_id": 0,
+ "seed": 1,
+ "mode": "fixed",
+ "backend": "vlm_region",
+ "pre": "none",
+ "llm_image": null,
+ "started": 1797026431.5032606,
+ "updated": 1797026460.109606,
+ "instruction": "Pick the alphabet soup and place it in the basket",
+ "task_language": "Pick the alphabet soup and place it in the basket",
+ "step": 410,
+ "success": true,
+ "reason": "task_succeeded",
+ "error": null
+}

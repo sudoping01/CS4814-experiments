@@ -1,0 +1,96 @@
+{
+  "$type": "SegmentationSet",
+  "diagnostics": {
+    "provider": "sam3",
+    "query": "the basket"
+  },
+  "error": null,
+  "ok": true,
+  "segmentations": [
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        494.3204345703125,
+        208.55845642089844,
+        612.6095581054688,
+        322.3934631347656
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "the basket",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.921875
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        494.3233642578125,
+        246.075927734375,
+        610.3616943359375,
+        321.76031494140625
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "the basket",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.1484375
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        332.9414367675781,
+        106.52249908447266,
+        369.58026123046875,
+        156.0908660888672
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "the basket",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.09033203125
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        494.5455017089844,
+        208.7906494140625,
+        611.9439697265625,
+        322.2918701171875
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "the basket",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.08203125
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        419.6274719238281,
+        238.15447998046875,
+        443.25238037109375,
+        267.0069580078125
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "the basket",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.07666015625
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "$type": "PlanResult",
+  "diagnostics": {
+    "ik_solver": "pyroki",
+    "max_joint_delta_rad": 0.05,
+    "trajectory_planner": "interpolation"
+  },
+  "error": null,
+  "ok": true,
+  "trajectory": {
+    "$type": "Trajectory",
+    "arm": "primary",
+    "collision_aware": false,
+    "dt_s": 0.05,
+    "embodiment": "libero",
+    "expected_start": {
+      "$type": "RobotState",
+      "base_frame": "robot_base",
+      "embodiment": "libero",
+      "end_effector_poses": {
+        "primary": {
+          "$type": "Pose",
+          "frame": "robot_base",
+          "position": {
+            "$array_inline": [
+              0.7734555166671393,
+              0.02692619934164611,
+              0.1846093388572635
+            ],
+            "dtype": "float64",
+            "shape": [
+              3
+            ]
+          },
+          "quaternion_wxyz": {
+            "$array_inline": [
+              0.00013918396265964498,
+              0.9996520572778952,
+              0.0011073563542582706,
+              -0.026353724021494156
+            ],
+            "dtype": "float64",
+            "shape": [
+              4
+            ]
+          }
+        }
+      },
+      "gripper_positions": {
+        "primary": 0.012509407573783474
+      },
+      "joint_names": {
+        "primary": [
+          "robot0_joint1",
+          "robot0_joint2",
+          "robot0_joint3",
+          "robot0_joint4",
+          "robot0_joint5",
+          "robot0_joint6",
+          "robot0_joint7"
+        ]
+      },
+      "joint_positions": {
+        "primary": {
+          "$array_inline": [
+            0.026502638026119133,
+            0.970301753469471,
+            0.014877874698601499,
+            -0.9424325131114641,
+            -0.011221577868181558,
+            1.8599372513200976,
+            0.8223923061973768
+          ],
+          "dtype": "float64",
+          "shape": [
+            7
+          ]
+        }
+      },
+      "joint_velocities": {
+        "primary": {
+          "$array_inline": [
+            5.622711669716488e-06,
+            -0.013773136250949567,
+            1.3079663718965716e-05,
+            0.00462406972497184,
+            3.012648944831638e-05,
+            -0.034560021437494357,
+            6.662288108132696e-05
+          ],
+          "dtype": "float64",
+          "shape": [
+            7
+          ]
+        }
+      },
+      "timestamp_s": 11.950000000000001
+    },
+    "gripper_positions": {
+      "$array_inline": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "dtype": "float64",
+      "shape": [
+        4
+      ]
+    },
+    "joint_names": [
+      "robot0_joint1",
+      "robot0_joint2",
+      "robot0_joint3",
+      "robot0_joint4",
+      "robot0_joint5",
+      "robot0_joint6",
+      "robot0_joint7"
+    ],
+    "joint_positions": {
+      "$array_inline": [
+        [
+          0.02680080725926225,
+          0.9645109818787604,
+          0.014959950919346762,
+          -0.9001896457922697,
+          -0.010989143388582834,
+          1.810894832544486,
+          0.8225639026378779
+        ],
+        [
+          0.027098976492405363,
+          0.9587202102880497,
+          0.015042027140092023,
+          -0.8579467784730752,
+          -0.01075670890898411,
+          1.7618524137688745,
+          0.822735499078379
+        ],
+        [
+          0.02739714572554848,
+          0.952929438697339,
+          0.015124103360837284,
+          -0.8157039111538807,
+          -0.010524274429385387,
+          1.712809994993263,
+          0.82290709551888
+        ],
+        [
+          0.027695314958691597,
+          0.9471386671066284,
+          0.015206179581582546,
+          -0.7734610438346863,
+          -0.010291839949786663,
+          1.6637675762176514,
+          0.8230786919593811
+        ]
+      ],
+      "dtype": "float64",
+      "shape": [
+        4,
+        7
+      ]
+    },
+    "planner": "pyroki+joint_interpolation"
+  }
+}

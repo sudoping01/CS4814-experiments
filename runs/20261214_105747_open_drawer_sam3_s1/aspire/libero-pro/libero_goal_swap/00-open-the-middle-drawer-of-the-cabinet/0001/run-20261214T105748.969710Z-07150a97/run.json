@@ -1,0 +1,39 @@
+{
+  "benchmark": "libero-pro",
+  "capture": {
+    "camera_height": 512,
+    "camera_width": 800,
+    "max_steps": 1000,
+    "profile": "balanced_evidence",
+    "videos": true
+  },
+  "environment_sha256": null,
+  "finished_at": "2026-12-14T10:58:57.169952Z",
+  "init_mode": "saved",
+  "providers": {
+    "grasping": [
+      "contact-graspnet"
+    ],
+    "ik": [
+      "pyroki",
+      "curobo"
+    ],
+    "pose_planning": [
+      "composed",
+      "curobo-integrated"
+    ],
+    "segmentation": "sam3",
+    "trajectory_planning": [
+      "interpolation",
+      "curobo"
+    ]
+  },
+  "run_id": "run-20261214T105748.969710Z-07150a97",
+  "schema_version": "1.0",
+  "seed": 1,
+  "started_at": "2026-12-14T10:57:48.970564Z",
+  "status": "finalized",
+  "suite": "libero_goal_swap",
+  "task_id": 0,
+  "task_name": "open_the_middle_drawer_of_the_cabinet"
+}

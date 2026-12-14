@@ -1,0 +1,84 @@
+{
+ "run_id": "20261214_104816_soup_basket_nosam_s1",
+ "task": "soup_basket",
+ "suite": "libero_object_swap",
+ "task_id": 0,
+ "seed": 1,
+ "mode": "llm",
+ "backend": "vlm_region",
+ "pre": "none",
+ "llm_image": "raw",
+ "instruction": "Pick the alphabet soup and place it in the basket",
+ "task_language": "Pick the alphabet soup and place it in the basket",
+ "llm_s": 23.2,
+ "llm_tokens": 13890,
+ "llm_prompt": "Task: \"Pick the alphabet soup and place it in the basket\".\nThis is the agentview camera image of the scene at the start.\nWrite the program.",
+ "marks": null,
+ "task_success": false,
+ "program_ok": true,
+ "termination_reason": "program_completed",
+ "aspire_run": "aspire/libero-pro/libero_object_swap/00-pick-up-the-alphabet-soup-and-place-it-in-the-basket/0001/run-20261214T104817.628819Z-19716fd5",
+ "steps": 463,
+ "sim_s": 23.15,
+ "program_error": null,
+ "stdout": "open_gripper: True None\nsoup_found: True\nbasket_found: True\napproach: True None\nmove_to_grasp: True None\nclose_gripper: True None\nlift: True\nlift: True\nlift: True\nmove_above_basket: True\nmove_to_drop: True\nopen_gripper: True None\nretreat: True None\n",
+ "perception_calls": 2,
+ "perception_failed": 0,
+ "perception_s": 12.043,
+ "first_score": 0.5,
+ "psnr_db": null,
+ "calls": [
+  {
+   "i": 0,
+   "call": "text",
+   "query": "alphabet soup",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 1151,
+   "error": null,
+   "t_pre_s": 0.0001,
+   "t_seg_s": 9.2696,
+   "img": {
+    "mean": 138.3304833984375,
+    "contrast": 37.29834058521715,
+    "sharpness": 293.64578014826185
+   },
+   "psnr_db": null,
+   "vlm_tokens": 2542,
+   "vlm_point": [
+    360.0,
+    225.8
+   ]
+  },
+  {
+   "i": 1,
+   "call": "text",
+   "query": "basket",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 2823,
+   "error": null,
+   "t_pre_s": 0.0001,
+   "t_seg_s": 2.7734,
+   "img": {
+    "mean": 138.3304833984375,
+    "contrast": 37.29834058521715,
+    "sharpness": 293.64578014826185
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1328,
+   "vlm_point": [
+    560.0,
+    267.3
+   ]
+  }
+ ],
+ "wall_s": 56.6,
+ "episode": "sim-soup_basket-nosam-s1-20261214_104913"
+}

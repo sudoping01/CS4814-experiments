@@ -1,0 +1,19 @@
+{
+ "state": "done",
+ "task": "bowl_drawer",
+ "suite": "libero_10_swap",
+ "task_id": 3,
+ "seed": 1,
+ "mode": "llm",
+ "backend": "vlm_region",
+ "pre": "none",
+ "llm_image": "raw",
+ "started": 1797246294.6949265,
+ "updated": 1797246403.5061634,
+ "instruction": "put the black bowl in the bottom drawer of the cabinet and close it",
+ "task_language": "put the black bowl in the bottom drawer of the cabinet and close it",
+ "step": 800,
+ "success": false,
+ "reason": "program_completed",
+ "error": null
+}

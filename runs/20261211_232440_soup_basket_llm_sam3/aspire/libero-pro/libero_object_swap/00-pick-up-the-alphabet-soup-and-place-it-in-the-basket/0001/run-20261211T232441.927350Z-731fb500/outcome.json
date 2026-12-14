@@ -1,0 +1,68 @@
+{
+  "cumulative_reward": 0.0,
+  "environment_terminated": false,
+  "environment_truncated": false,
+  "error": null,
+  "finalization_errors": [],
+  "program_ok": true,
+  "protocol_success": null,
+  "schema_version": "1.0",
+  "simulator_duration_s": 26.15,
+  "steps_executed": 523,
+  "success_observed_step": null,
+  "task_success": false,
+  "termination_description": "The generated Python program returned normally.",
+  "termination_reason": "program_completed",
+  "timing": {
+    "attributed_s": 25.26353,
+    "buckets": {
+      "adapter_step": {
+        "calls": 523,
+        "seconds": 10.436923
+      },
+      "finalize": {
+        "calls": 1,
+        "seconds": 0.001001
+      },
+      "keyframe": {
+        "calls": 18,
+        "seconds": 0.652105
+      },
+      "overlay": {
+        "calls": 2,
+        "seconds": 1.324295
+      },
+      "provider.pyroki": {
+        "calls": 6,
+        "seconds": 0.029559
+      },
+      "provider.sam3": {
+        "calls": 2,
+        "seconds": 3.847098
+      },
+      "record_step": {
+        "calls": 523,
+        "seconds": 0.169219
+      },
+      "reset": {
+        "calls": 1,
+        "seconds": 6.052897
+      },
+      "setup": {
+        "calls": 1,
+        "seconds": 6.3e-05
+      },
+      "trace_write": {
+        "calls": 152,
+        "seconds": 0.033299
+      },
+      "video_encode": {
+        "calls": 525,
+        "seconds": 2.717071
+      }
+    },
+    "unattributed_s": 18.653183,
+    "wall_s": 43.916712
+  },
+  "wall_duration_s": 43.91671237399987
+}

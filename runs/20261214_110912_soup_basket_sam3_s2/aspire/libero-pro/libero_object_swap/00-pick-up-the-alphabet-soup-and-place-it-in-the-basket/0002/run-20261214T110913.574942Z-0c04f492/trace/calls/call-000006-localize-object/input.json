@@ -1,0 +1,8 @@
+{
+  "args": [
+    "basket"
+  ],
+  "kwargs": {
+    "camera_name": "agentview"
+  }
+}

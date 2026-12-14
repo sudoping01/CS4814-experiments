@@ -1,0 +1,8 @@
+{
+  "args": [
+    "cabinet"
+  ],
+  "kwargs": {
+    "camera_name": "agentview"
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "message": "Live.event() got multiple values for argument 'kind'",
+  "type": "TypeError"
+}

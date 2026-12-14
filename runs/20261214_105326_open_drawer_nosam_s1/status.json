@@ -1,0 +1,19 @@
+{
+ "state": "done",
+ "task": "open_drawer",
+ "suite": "libero_goal_swap",
+ "task_id": 0,
+ "seed": 1,
+ "mode": "llm",
+ "backend": "vlm_region",
+ "pre": "none",
+ "llm_image": "raw",
+ "started": 1797245606.8120492,
+ "updated": 1797245670.0018737,
+ "instruction": "Open the middle layer of the drawer",
+ "task_language": "Open the middle layer of the drawer",
+ "step": 160,
+ "success": false,
+ "reason": "program_completed",
+ "error": null
+}

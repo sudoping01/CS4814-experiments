@@ -1,0 +1,50 @@
+{
+ "id": "sim-open_drawer-nosam-s1-20261214_105956",
+ "platform": "sim",
+ "brain": "gemini",
+ "task": "open_drawer",
+ "instruction": "Open the middle layer of the drawer",
+ "perception": "nosam",
+ "backend": "vlm_region",
+ "preprocessing": "none",
+ "seed": 1,
+ "started": "2026-12-14 10:59:56",
+ "status": "finished",
+ "success": false,
+ "judge": "auto: LIBERO goal check",
+ "failure": "motion / task not achieved: program_completed",
+ "duration_s": 58.3,
+ "program_error": null,
+ "perception_calls": [
+  {
+   "i": 0,
+   "call": "text",
+   "query": "middle drawer handle",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 419,
+   "error": null,
+   "t_pre_s": 0.0002,
+   "t_seg_s": 6.2228,
+   "img": {
+    "mean": 126.46515869140624,
+    "contrast": 43.644856098028214,
+    "sharpness": 247.16181196665173
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1600,
+   "vlm_point": [
+    307.2,
+    179.2
+   ]
+  }
+ ],
+ "llm_s": 39.0,
+ "llm_tokens": 13388,
+ "termination_reason": "program_completed",
+ "sim_steps": 171,
+ "run": "20261214_105858_open_drawer_nosam_s1"
+}

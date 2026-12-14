@@ -1,0 +1,14 @@
+{
+ "conditions": [
+  "fixed/sam3/none",
+  "fixed/sam3/dark:0.15"
+ ],
+ "tasks": [
+  "soup_basket"
+ ],
+ "seeds": [
+  1,
+  2
+ ],
+ "started": "2026-12-11 22:10:40"
+}

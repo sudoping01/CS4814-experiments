@@ -1,0 +1,22 @@
+{
+  "camera_frame": "camera/agentview",
+  "camera_name": "camera/agentview",
+  "candidates": [
+    {
+      "box_xyxy": [
+        499,
+        210,
+        620,
+        324
+      ],
+      "index": 0,
+      "label": "the basket",
+      "mask_pixels": 6470,
+      "score": 0.7690445121067131
+    }
+  ],
+  "image_shape": [
+    512,
+    800
+  ]
+}

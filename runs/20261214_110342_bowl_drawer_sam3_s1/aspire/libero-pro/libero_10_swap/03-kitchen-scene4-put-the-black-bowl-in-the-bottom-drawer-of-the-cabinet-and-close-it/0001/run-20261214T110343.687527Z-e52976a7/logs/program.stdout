@@ -1,0 +1,17 @@
+open_gripper: True None
+localize bowl: True None
+pre_grasp bowl: True None
+grasp bowl: False timeout: final trajectory waypoint did not converge
+close gripper: True None
+lift bowl step 0: True None
+lift bowl step 1: True None
+lift bowl step 2: True None
+localize drawer: True None
+above drawer: True None
+inside drawer: False timeout: final trajectory waypoint did not converge
+release bowl: True None
+lift out of drawer: True None
+close gripper for push: True None
+localize handle: True None
+push pre-pose: False ik_failed: PyRoki solution exceeds the public pose residual limits
+push drawer closed: False ik_failed: PyRoki solution exceeds the public pose residual limits

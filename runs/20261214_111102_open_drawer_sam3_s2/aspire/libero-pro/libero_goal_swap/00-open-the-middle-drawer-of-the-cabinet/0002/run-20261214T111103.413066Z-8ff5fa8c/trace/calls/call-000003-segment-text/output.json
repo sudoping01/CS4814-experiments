@@ -1,0 +1,96 @@
+{
+  "$type": "SegmentationSet",
+  "diagnostics": {
+    "provider": "sam3",
+    "query": "middle drawer handle"
+  },
+  "error": null,
+  "ok": true,
+  "segmentations": [
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        282.77215576171875,
+        138.1907958984375,
+        308.8584899902344,
+        173.65640258789062
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "middle drawer handle",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.162109375
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        287.7377624511719,
+        175.0322265625,
+        312.7676086425781,
+        210.77008056640625
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "middle drawer handle",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.15625
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        292.9337158203125,
+        206.17437744140625,
+        315.2445983886719,
+        242.51181030273438
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "middle drawer handle",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.11083984375
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        321.52978515625,
+        115.95875549316406,
+        477.96527099609375,
+        171.8341522216797
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "middle drawer handle",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.0439453125
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        287.5865173339844,
+        141.50112915039062,
+        300.3219299316406,
+        149.27688598632812
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "middle drawer handle",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.0439453125
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "$type": "SegmentationSet",
+  "diagnostics": {
+    "provider": "sam3",
+    "query": "blue soup can"
+  },
+  "error": null,
+  "ok": true,
+  "segmentations": [
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        342.2032165527344,
+        200.9635467529297,
+        377.78173828125,
+        250.85899353027344
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "blue soup can",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.7578125
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        397.46826171875,
+        302.1283874511719,
+        442.7159729003906,
+        369.3182067871094
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "blue soup can",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.2734375
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        417.6289978027344,
+        237.88372802734375,
+        440.4737854003906,
+        266.6675109863281
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "blue soup can",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.232421875
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        266.4795837402344,
+        245.017822265625,
+        291.8331298828125,
+        265.49737548828125
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "blue soup can",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.0859375
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        252.5168914794922,
+        264.8082275390625,
+        295.9122314453125,
+        346.10333251953125
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "blue soup can",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.080078125
+    }
+  ]
+}

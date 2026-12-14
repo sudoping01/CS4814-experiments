@@ -1,0 +1,70 @@
+{
+  "camera_frame": "camera/agentview",
+  "camera_name": "camera/agentview",
+  "candidates": [
+    {
+      "box_xyxy": [
+        110,
+        129,
+        318,
+        381
+      ],
+      "index": 0,
+      "label": "wooden rack",
+      "mask_pixels": 29185,
+      "score": 0.60546875
+    },
+    {
+      "box_xyxy": [
+        173,
+        290,
+        301,
+        379
+      ],
+      "index": 1,
+      "label": "wooden rack",
+      "mask_pixels": 6774,
+      "score": 0.171875
+    },
+    {
+      "box_xyxy": [
+        129,
+        300,
+        333,
+        394
+      ],
+      "index": 2,
+      "label": "wooden rack",
+      "mask_pixels": 7860,
+      "score": 0.1318359375
+    },
+    {
+      "box_xyxy": [
+        181,
+        103,
+        317,
+        245
+      ],
+      "index": 3,
+      "label": "wooden rack",
+      "mask_pixels": 8377,
+      "score": 0.1171875
+    },
+    {
+      "box_xyxy": [
+        167,
+        132,
+        281,
+        216
+      ],
+      "index": 4,
+      "label": "wooden rack",
+      "mask_pixels": 5409,
+      "score": 0.1171875
+    }
+  ],
+  "image_shape": [
+    512,
+    800
+  ]
+}

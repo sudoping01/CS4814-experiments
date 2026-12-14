@@ -1,0 +1,9 @@
+close gripper: True 
+localize door: True 
+localize microwave: True 
+move pre_push: False timeout: final trajectory waypoint did not converge
+move push_start: True 
+push w1: True 
+push w2: False timeout: final trajectory waypoint did not converge
+push w3: False timeout: final trajectory waypoint did not converge
+retreat: False terminated: episode ended before trajectory execution completed

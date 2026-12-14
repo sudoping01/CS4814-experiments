@@ -1,0 +1,22 @@
+{
+  "camera_frame": "camera/agentview",
+  "camera_name": "camera/agentview",
+  "candidates": [
+    {
+      "box_xyxy": [
+        384,
+        237,
+        410,
+        319
+      ],
+      "index": 0,
+      "label": "wine bottle",
+      "mask_pixels": 1632,
+      "score": 0.5
+    }
+  ],
+  "image_shape": [
+    512,
+    800
+  ]
+}

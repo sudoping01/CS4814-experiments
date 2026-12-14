@@ -1,0 +1,5 @@
+run_id,task,seed,mode,backend,pre,llm_image,condition,task_success,program_ok,termination_reason,steps,sim_s,wall_s,perception_calls,perception_failed,perception_s,first_score,psnr_db,llm_s,llm_tokens,error
+exp-smoke-soup_basket-s1-fixed-sam3-dark-0.15,soup_basket,1,fixed,sam3,dark:0.15,,fixed/sam3/dark:0.15,True,True,task_succeeded,394,19.7,25.7,2,0,4.636,0.333984375,6.44,,,
+exp-smoke-soup_basket-s2-fixed-sam3-dark-0.15,soup_basket,2,fixed,sam3,dark:0.15,,fixed/sam3/dark:0.15,False,True,program_completed,148,7.4,15.8,1,0,2.55,0.3671875,6.44,,,
+exp-smoke-soup_basket-s1-fixed-sam3-none,soup_basket,1,fixed,sam3,none,,fixed/sam3/none,True,True,task_succeeded,394,19.7,26.8,2,0,4.724,0.7578125,,,,
+exp-smoke-soup_basket-s2-fixed-sam3-none,soup_basket,2,fixed,sam3,none,,fixed/sam3/none,True,True,task_succeeded,390,19.5,27.5,2,0,5.735,0.7890625,,,,

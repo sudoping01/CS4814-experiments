@@ -1,0 +1,135 @@
+{
+ "run_id": "20261214_110454_bowl_drawer_nosam_s1",
+ "task": "bowl_drawer",
+ "suite": "libero_10_swap",
+ "task_id": 3,
+ "seed": 1,
+ "mode": "llm",
+ "backend": "vlm_region",
+ "pre": "none",
+ "llm_image": "raw",
+ "instruction": "put the black bowl in the bottom drawer of the cabinet and close it",
+ "task_language": "put the black bowl in the bottom drawer of the cabinet and close it",
+ "llm_s": 55.6,
+ "llm_tokens": 17321,
+ "llm_repaired": null,
+ "llm_prompt": "Task: \"put the black bowl in the bottom drawer of the cabinet and close it\".\nThis is the agentview camera image of the scene at the start.\nWrite the program.",
+ "marks": null,
+ "task_success": false,
+ "program_ok": true,
+ "termination_reason": "program_completed",
+ "aspire_run": "aspire/libero-pro/libero_10_swap/03-kitchen-scene4-put-the-black-bowl-in-the-bottom-drawer-of-the-cabinet-and-close-it/0001/run-20261214T110455.742611Z-2c5c5e6e",
+ "steps": 809,
+ "sim_s": 40.45,
+ "program_error": null,
+ "stdout": "open_gripper: True\nlocalize_bowl: True\npre_grasp: True\nmove_to_grasp: True\nclose_gripper: True\nlift_step: True\nlift_step: True\nlift_step: True\nlocalize_drawer: True\nabove_drawer: False\nin_drawer: False\nopen_gripper_release: True\nretreat: True\nclose_gripper_push: True\nlocalize_handle: True\npre_push: True\ncontact_push: True\npush_drawer_closed: False\n",
+ "perception_calls": 4,
+ "perception_failed": 0,
+ "perception_s": 23.387,
+ "first_score": 0.5,
+ "psnr_db": null,
+ "calls": [
+  {
+   "i": 0,
+   "call": "text",
+   "query": "black bowl",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 709,
+   "error": null,
+   "t_pre_s": 0.0005,
+   "t_seg_s": 3.7075,
+   "img": {
+    "mean": 126.12052734375,
+    "contrast": 71.55277731110685,
+    "sharpness": 452.5634220712425
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1317,
+   "vlm_point": [
+    424.8,
+    268.3
+   ]
+  },
+  {
+   "i": 1,
+   "call": "text",
+   "query": "bottom drawer",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 4671,
+   "error": null,
+   "t_pre_s": 0.0001,
+   "t_seg_s": 6.7053,
+   "img": {
+    "mean": 127.7915625,
+    "contrast": 71.05709842391386,
+    "sharpness": 464.7175324580907
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1783,
+   "vlm_point": [
+    300.0,
+    281.6
+   ]
+  },
+  {
+   "i": 2,
+   "call": "text",
+   "query": "cabinet",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 14990,
+   "error": null,
+   "t_pre_s": 0.0001,
+   "t_seg_s": 7.3064,
+   "img": {
+    "mean": 127.87163818359375,
+    "contrast": 70.3017020549169,
+    "sharpness": 469.48134354665274
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1801,
+   "vlm_point": [
+    184.0,
+    248.3
+   ]
+  },
+  {
+   "i": 3,
+   "call": "text",
+   "query": "bottom drawer handle",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 514,
+   "error": null,
+   "t_pre_s": 0.0003,
+   "t_seg_s": 5.6678,
+   "img": {
+    "mean": 127.87163818359375,
+    "contrast": 70.3017020549169,
+    "sharpness": 469.48134354665274
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1814,
+   "vlm_point": [
+    369.6,
+    284.2
+   ]
+  }
+ ],
+ "wall_s": 108.8,
+ "episode": "sim-bowl_drawer-nosam-s1-20261214_110643"
+}

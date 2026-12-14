@@ -1,0 +1,13 @@
+open_gripper: True None
+found soup with query 'alphabet soup can'
+approach_soup: False timeout: final trajectory waypoint did not converge
+contact_soup: True None
+close_gripper: True None
+lift_step: True None
+lift_step: True None
+lift_step: True None
+found basket with query 'basket'
+above_basket: True None
+lower_into_basket: True None
+release: True None
+retreat: True None

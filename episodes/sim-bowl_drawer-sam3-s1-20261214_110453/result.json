@@ -1,0 +1,85 @@
+{
+ "id": "sim-bowl_drawer-sam3-s1-20261214_110453",
+ "platform": "sim",
+ "brain": "gemini",
+ "task": "bowl_drawer",
+ "instruction": "put the black bowl in the bottom drawer of the cabinet and close it",
+ "perception": "sam3",
+ "backend": "sam3",
+ "preprocessing": "none",
+ "seed": 1,
+ "started": "2026-12-14 11:04:53",
+ "status": "finished",
+ "success": false,
+ "judge": "auto: LIBERO goal check",
+ "failure": "motion / task not achieved: program_completed",
+ "duration_s": 70.4,
+ "program_error": null,
+ "perception_calls": [
+  {
+   "i": 0,
+   "call": "text",
+   "query": "black bowl",
+   "backend": "sam3",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 5,
+   "score": 0.671875,
+   "area_px": 2434,
+   "error": null,
+   "t_pre_s": 0.0001,
+   "t_seg_s": 1.1536,
+   "img": {
+    "mean": 126.12052734375,
+    "contrast": 71.55277731110685,
+    "sharpness": 452.5634220712425
+   },
+   "psnr_db": null
+  },
+  {
+   "i": 1,
+   "call": "text",
+   "query": "open drawer",
+   "backend": "sam3",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 5,
+   "score": 0.66015625,
+   "area_px": 10856,
+   "error": null,
+   "t_pre_s": 0.0002,
+   "t_seg_s": 2.6679,
+   "img": {
+    "mean": 126.4684765625,
+    "contrast": 71.30085577057712,
+    "sharpness": 447.5549020522833
+   },
+   "psnr_db": null
+  },
+  {
+   "i": 2,
+   "call": "text",
+   "query": "drawer handle",
+   "backend": "sam3",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 5,
+   "score": 0.88671875,
+   "area_px": 367,
+   "error": null,
+   "t_pre_s": 0.0001,
+   "t_seg_s": 1.336,
+   "img": {
+    "mean": 126.84843017578125,
+    "contrast": 70.69866306864547,
+    "sharpness": 418.8603725342691
+   },
+   "psnr_db": null
+  }
+ ],
+ "llm_s": 41.5,
+ "llm_tokens": 14758,
+ "termination_reason": "program_completed",
+ "sim_steps": 546,
+ "run": "20261214_110342_bowl_drawer_sam3_s1"
+}

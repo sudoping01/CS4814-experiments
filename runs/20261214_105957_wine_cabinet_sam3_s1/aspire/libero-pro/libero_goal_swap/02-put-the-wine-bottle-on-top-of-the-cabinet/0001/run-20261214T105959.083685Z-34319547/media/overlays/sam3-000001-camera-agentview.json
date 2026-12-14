@@ -1,0 +1,70 @@
+{
+  "camera_frame": "camera/agentview",
+  "camera_name": "camera/agentview",
+  "candidates": [
+    {
+      "box_xyxy": [
+        384,
+        232,
+        412,
+        319
+      ],
+      "index": 0,
+      "label": "wine bottle",
+      "mask_pixels": 1624,
+      "score": 0.921875
+    },
+    {
+      "box_xyxy": [
+        476,
+        294,
+        508,
+        337
+      ],
+      "index": 1,
+      "label": "wine bottle",
+      "mask_pixels": 1136,
+      "score": 0.10107421875
+    },
+    {
+      "box_xyxy": [
+        384,
+        232,
+        412,
+        319
+      ],
+      "index": 2,
+      "label": "wine bottle",
+      "mask_pixels": 1615,
+      "score": 0.08544921875
+    },
+    {
+      "box_xyxy": [
+        475,
+        160,
+        521,
+        202
+      ],
+      "index": 3,
+      "label": "wine bottle",
+      "mask_pixels": 1266,
+      "score": 0.05126953125
+    },
+    {
+      "box_xyxy": [
+        341,
+        333,
+        433,
+        406
+      ],
+      "index": 4,
+      "label": "wine bottle",
+      "mask_pixels": 5335,
+      "score": 0.035400390625
+    }
+  ],
+  "image_shape": [
+    512,
+    800
+  ]
+}

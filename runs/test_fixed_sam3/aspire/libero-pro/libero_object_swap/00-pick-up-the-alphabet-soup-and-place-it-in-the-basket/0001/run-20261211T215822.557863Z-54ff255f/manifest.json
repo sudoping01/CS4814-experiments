@@ -1,0 +1,155 @@
+{
+  "files": [
+    {
+      "path": "episode/reset.json",
+      "sha256": "c8813f88d1a407c0ee45b0e7429f5a0cffe540148ce1c88522ada923f5db8ed5",
+      "size_bytes": 5576
+    },
+    {
+      "path": "episode/steps.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "logs/program.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "logs/program.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "path": "media/keyframes/000001-before-open-gripper/agentview-depth.npy",
+      "sha256": "dd179745f3d93c8a68b38e0cbe85ea44784675d13e8e739c55ec55622e01fc65",
+      "size_bytes": 3276928
+    },
+    {
+      "path": "media/keyframes/000001-before-open-gripper/agentview.png",
+      "sha256": "bfb509edddb8e6c5202cfb74b9a1e375268b08a1c2efed521b21f2ae2ee028a2",
+      "size_bytes": 491512
+    },
+    {
+      "path": "media/keyframes/000001-before-open-gripper/metadata.json",
+      "sha256": "82c6222d5edc0097a42540ec66cc7b43ec51406fec7bf291e74b84f47ae48d11",
+      "size_bytes": 320
+    },
+    {
+      "path": "media/keyframes/000001-before-open-gripper/robot0_eye_in_hand.png",
+      "sha256": "c986bf813b2e92065a8ec329ca5958f806688f8fbeaeab456a7bf5b24bcfe8fa",
+      "size_bytes": 368048
+    },
+    {
+      "path": "media/keyframes/000002-after-open-gripper/agentview.png",
+      "sha256": "bfb509edddb8e6c5202cfb74b9a1e375268b08a1c2efed521b21f2ae2ee028a2",
+      "size_bytes": 491512
+    },
+    {
+      "path": "media/keyframes/000002-after-open-gripper/metadata.json",
+      "sha256": "939ca9fe0e704abc3e204c61e0a85eff26f22e29971fa46fc1da38c55ea189ad",
+      "size_bytes": 281
+    },
+    {
+      "path": "media/keyframes/000002-after-open-gripper/robot0_eye_in_hand.png",
+      "sha256": "c986bf813b2e92065a8ec329ca5958f806688f8fbeaeab456a7bf5b24bcfe8fa",
+      "size_bytes": 368048
+    },
+    {
+      "path": "media/video-index.json",
+      "sha256": "b2111f89c758a313f1c366ee18461cce5b3c187082950ccc8a6de785fc0f2ab8",
+      "size_bytes": 85
+    },
+    {
+      "path": "media/videos/agentview.mp4",
+      "sha256": "1b7decda9d4967e615b97c6dd83715dfc556e45fa4327582f6d78486b272a261",
+      "size_bytes": 17833
+    },
+    {
+      "path": "media/videos/robot0_eye_in_hand.mp4",
+      "sha256": "24a6d36f146c1006b4e738fea3c6d5700ab7ccae30d8e59606162aa9ae0bac72",
+      "size_bytes": 15663
+    },
+    {
+      "path": "outcome.json",
+      "sha256": "f4a5d697416744a33497052d7851c87162e81907f8ea64ab4978585b74eccbff",
+      "size_bytes": 1431
+    },
+    {
+      "path": "run.json",
+      "sha256": "2d22439b3f09d7a23150edd24f9a96543f34bff0e5bb071473026a516493eeca",
+      "size_bytes": 864
+    },
+    {
+      "path": "source/dependency-lock.json",
+      "sha256": "05b40506c2622cb0e875b14b77d2f9e684ca0243cda4b2e92bc78bc23323fc5d",
+      "size_bytes": 2101
+    },
+    {
+      "path": "source/program-result.json",
+      "sha256": "b1857a8f875d04e29f231440704a223c9d8c288b83a56c330148466dfe1afbd4",
+      "size_bytes": 1808
+    },
+    {
+      "path": "source/program.py",
+      "sha256": "f7178dbade715105825e92cffb1c85d4cf8c0f21f881fefd355ad9001aed41f6",
+      "size_bytes": 4009
+    },
+    {
+      "path": "source/provenance.json",
+      "sha256": "e45bb91db0b332fb91255b657bf0d84f9f95fa2837677eac25af11841ee2f9b2",
+      "size_bytes": 395
+    },
+    {
+      "path": "trace/calls/call-000001-open-gripper/input.json",
+      "sha256": "b8b4a376559533979f540061846f9c2cb4840cbf8004d2de3108777e85f5915e",
+      "size_bytes": 33
+    },
+    {
+      "path": "trace/calls/call-000001-open-gripper/output.json",
+      "sha256": "f4af190003ec63a9806af579acd1fee8ed7fb34a67242f596ecc75a2f678804f",
+      "size_bytes": 5386
+    },
+    {
+      "path": "trace/calls/call-000002-localize-object/error.json",
+      "sha256": "32fbbd0e23a8411f22a3315c62f5fe17f6d8a42d3a68e96099ae7bb33465c411",
+      "size_bytes": 95
+    },
+    {
+      "path": "trace/calls/call-000002-localize-object/input.json",
+      "sha256": "fb41219db68107f24f9c94eb2d051ceef1a583aa510799377dac72bb654f8f38",
+      "size_bytes": 90
+    },
+    {
+      "path": "trace/calls/call-000003-segment-text/error.json",
+      "sha256": "32fbbd0e23a8411f22a3315c62f5fe17f6d8a42d3a68e96099ae7bb33465c411",
+      "size_bytes": 95
+    },
+    {
+      "path": "trace/calls/call-000003-segment-text/input.json",
+      "sha256": "51dcc381848b5e881b3be118fb2b81443d9868506470f1acaf238b6476fa1391",
+      "size_bytes": 5583
+    },
+    {
+      "path": "trace/calls/call-000004-sam3-segment-text/error.json",
+      "sha256": "32fbbd0e23a8411f22a3315c62f5fe17f6d8a42d3a68e96099ae7bb33465c411",
+      "size_bytes": 95
+    },
+    {
+      "path": "trace/calls/call-000004-sam3-segment-text/input.json",
+      "sha256": "5f29b78249862f63caffa30414c3c7ba918f3f5f13eb25398995b0ac47dacfd9",
+      "size_bytes": 1158
+    },
+    {
+      "path": "trace/events.jsonl",
+      "sha256": "2e5af22072669c7d44ed67556836532b30d3a5ad32feab683808680e8471399c",
+      "size_bytes": 1847
+    },
+    {
+      "path": "trace/model/turns.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    }
+  ],
+  "schema_version": "1.0"
+}

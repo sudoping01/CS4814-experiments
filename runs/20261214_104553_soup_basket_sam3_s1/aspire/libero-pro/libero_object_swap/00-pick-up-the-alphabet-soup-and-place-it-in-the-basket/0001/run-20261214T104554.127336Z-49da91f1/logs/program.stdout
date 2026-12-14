@@ -1,0 +1,11 @@
+open_gripper: True None
+localize soup: True None
+move_to_pre_grasp: False timeout: final trajectory waypoint did not converge
+move_to_grasp: False timeout: final trajectory waypoint did not converge
+close_gripper: True None
+lift_object: True None
+localize basket: True None
+move_above_basket: True None
+lower_into_basket: False timeout: final trajectory waypoint did not converge
+open_gripper_release: True None
+retreat: True None

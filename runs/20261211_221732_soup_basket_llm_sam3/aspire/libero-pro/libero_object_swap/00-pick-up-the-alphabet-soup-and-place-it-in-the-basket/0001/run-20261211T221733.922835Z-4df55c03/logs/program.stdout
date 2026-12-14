@@ -1,0 +1,11 @@
+open_gripper: True None
+soup_loc: True None
+pregrasp: True None
+grasp_move: True None
+close_gripper: True None
+lift: True None
+basket_loc: True None
+above_basket: True None
+place_move: True None
+release: True None
+retreat: True None

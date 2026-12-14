@@ -1,0 +1,8 @@
+{
+  "args": [
+    "black bowl"
+  ],
+  "kwargs": {
+    "camera_name": "agentview"
+  }
+}

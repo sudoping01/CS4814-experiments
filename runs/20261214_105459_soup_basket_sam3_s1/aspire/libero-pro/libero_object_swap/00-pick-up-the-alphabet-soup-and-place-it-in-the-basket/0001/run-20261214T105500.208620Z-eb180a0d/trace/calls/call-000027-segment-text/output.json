@@ -1,0 +1,96 @@
+{
+  "$type": "SegmentationSet",
+  "diagnostics": {
+    "provider": "sam3",
+    "query": "basket"
+  },
+  "error": null,
+  "ok": true,
+  "segmentations": [
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        499.92877197265625,
+        210.22207641601562,
+        620.6307373046875,
+        324.6111755371094
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "basket",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.8515625
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        342.46441650390625,
+        201.22821044921875,
+        377.196044921875,
+        250.85296630859375
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "basket",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.1279296875
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        499.83416748046875,
+        248.53469848632812,
+        617.5262451171875,
+        324.0951843261719
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "basket",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.11181640625
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        396.624267578125,
+        336.19207763671875,
+        445.2027282714844,
+        407.17974853515625
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "basket",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.10498046875
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        417.4063720703125,
+        237.7247314453125,
+        440.5478515625,
+        266.8455505371094
+      ],
+      "camera_name": "agentview",
+      "frame": "camera/agentview",
+      "label": "basket",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.1044921875
+    }
+  ]
+}

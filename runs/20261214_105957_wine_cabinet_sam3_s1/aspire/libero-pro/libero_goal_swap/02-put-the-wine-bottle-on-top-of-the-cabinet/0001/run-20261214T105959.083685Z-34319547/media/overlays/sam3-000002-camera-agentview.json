@@ -1,0 +1,70 @@
+{
+  "camera_frame": "camera/agentview",
+  "camera_name": "camera/agentview",
+  "candidates": [
+    {
+      "box_xyxy": [
+        182,
+        102,
+        314,
+        238
+      ],
+      "index": 0,
+      "label": "drawer",
+      "mask_pixels": 7870,
+      "score": 0.08740234375
+    },
+    {
+      "box_xyxy": [
+        114,
+        104,
+        324,
+        381
+      ],
+      "index": 1,
+      "label": "drawer",
+      "mask_pixels": 38623,
+      "score": 0.07177734375
+    },
+    {
+      "box_xyxy": [
+        174,
+        291,
+        301,
+        380
+      ],
+      "index": 2,
+      "label": "drawer",
+      "mask_pixels": 6793,
+      "score": 0.04052734375
+    },
+    {
+      "box_xyxy": [
+        277,
+        103,
+        315,
+        238
+      ],
+      "index": 3,
+      "label": "drawer",
+      "mask_pixels": 2344,
+      "score": 0.035888671875
+    },
+    {
+      "box_xyxy": [
+        120,
+        128,
+        288,
+        308
+      ],
+      "index": 4,
+      "label": "drawer",
+      "mask_pixels": 18212,
+      "score": 0.03515625
+    }
+  ],
+  "image_shape": [
+    512,
+    800
+  ]
+}

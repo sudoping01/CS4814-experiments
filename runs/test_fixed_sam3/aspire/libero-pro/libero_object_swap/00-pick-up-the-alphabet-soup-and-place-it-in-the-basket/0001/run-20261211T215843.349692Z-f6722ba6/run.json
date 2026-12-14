@@ -1,0 +1,39 @@
+{
+  "benchmark": "libero-pro",
+  "capture": {
+    "camera_height": 512,
+    "camera_width": 800,
+    "max_steps": 1000,
+    "profile": "balanced_evidence",
+    "videos": true
+  },
+  "environment_sha256": null,
+  "finished_at": "2026-12-11T21:59:08.020633Z",
+  "init_mode": "saved",
+  "providers": {
+    "grasping": [
+      "contact-graspnet"
+    ],
+    "ik": [
+      "pyroki",
+      "curobo"
+    ],
+    "pose_planning": [
+      "composed",
+      "curobo-integrated"
+    ],
+    "segmentation": "sam3",
+    "trajectory_planning": [
+      "interpolation",
+      "curobo"
+    ]
+  },
+  "run_id": "run-20261211T215843.349692Z-f6722ba6",
+  "schema_version": "1.0",
+  "seed": 1,
+  "started_at": "2026-12-11T21:58:43.350170Z",
+  "status": "finalized",
+  "suite": "libero_object_swap",
+  "task_id": 0,
+  "task_name": "pick_up_the_alphabet_soup_and_place_it_in_the_basket"
+}

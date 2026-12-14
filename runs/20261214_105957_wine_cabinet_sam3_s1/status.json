@@ -1,0 +1,19 @@
+{
+ "state": "done",
+ "task": "wine_cabinet",
+ "suite": "libero_goal_swap",
+ "task_id": 2,
+ "seed": 1,
+ "mode": "llm",
+ "backend": "sam3",
+ "pre": "none",
+ "llm_image": "raw",
+ "started": 1797245998.007178,
+ "updated": 1797246043.4293714,
+ "instruction": "Put the wine bottle on the top of the drawer",
+ "task_language": "Put the wine bottle on the top of the drawer",
+ "step": 410,
+ "success": true,
+ "reason": "task_succeeded",
+ "error": null
+}

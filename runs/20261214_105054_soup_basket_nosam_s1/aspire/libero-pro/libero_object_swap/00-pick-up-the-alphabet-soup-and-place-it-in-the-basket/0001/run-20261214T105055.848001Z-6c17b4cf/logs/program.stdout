@@ -1,0 +1,13 @@
+open_gripper: True None
+localized_soup: True pos=(0.429, -0.082, 0.049)
+approach_soup: True None
+descend_soup: True None
+grasp_soup: True None
+lift_0.08m: True
+lift_0.16m: True
+lift_0.22m: True
+localized_basket: True pos=(0.675, 0.254, 0.133)
+above_basket: False
+lower_in_basket: True
+release_soup: True None
+retreat: True None

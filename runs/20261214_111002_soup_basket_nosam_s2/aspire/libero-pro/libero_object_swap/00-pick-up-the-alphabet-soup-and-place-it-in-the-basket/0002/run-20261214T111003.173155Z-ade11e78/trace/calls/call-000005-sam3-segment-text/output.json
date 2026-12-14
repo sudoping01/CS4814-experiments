@@ -1,0 +1,28 @@
+{
+  "$type": "SegmentationSet",
+  "diagnostics": {
+    "provider": "vlm_region",
+    "query": "alphabet soup can"
+  },
+  "error": null,
+  "ok": true,
+  "segmentations": [
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        397.0,
+        321.0,
+        438.0,
+        369.0
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "alphabet soup can",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.5
+    }
+  ]
+}

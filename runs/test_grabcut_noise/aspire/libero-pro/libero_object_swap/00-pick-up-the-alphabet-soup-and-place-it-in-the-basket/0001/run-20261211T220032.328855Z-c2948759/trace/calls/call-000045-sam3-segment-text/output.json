@@ -1,0 +1,28 @@
+{
+  "$type": "SegmentationSet",
+  "diagnostics": {
+    "provider": "vlm_grabcut",
+    "query": "the basket"
+  },
+  "error": null,
+  "ok": true,
+  "segmentations": [
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        499.0,
+        210.0,
+        620.0,
+        324.0
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "the basket",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.7690445121067131
+    }
+  ]
+}

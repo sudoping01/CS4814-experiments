@@ -1,0 +1,10 @@
+{
+  "dependency_lock_sha256": "05b40506c2622cb0e875b14b77d2f9e684ca0243cda4b2e92bc78bc23323fc5d",
+  "generation_source": "program_file",
+  "harness_git": {
+    "commit": "fa00f0ef2bc1d91d594b9aa502c22133c9f538f7",
+    "dirty": true
+  },
+  "input_path": "/home/caytu/final-project/runs/20261214_104750_soup_basket_sam3_s1/program.py",
+  "sha256": "a06cc56467dfb48903e305e919e5ff12a46b9e84ae442a68efb477425617b8d8"
+}

@@ -1,0 +1,96 @@
+{
+  "$type": "SegmentationSet",
+  "diagnostics": {
+    "provider": "sam3",
+    "query": "wooden rack"
+  },
+  "error": null,
+  "ok": true,
+  "segmentations": [
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        110.48065185546875,
+        129.42132568359375,
+        317.7973327636719,
+        380.671875
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "wooden rack",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.60546875
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        173.4083709716797,
+        289.6852722167969,
+        301.0778503417969,
+        378.8312683105469
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "wooden rack",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.171875
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        129.20277404785156,
+        299.8061218261719,
+        332.84051513671875,
+        393.9772033691406
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "wooden rack",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.1318359375
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        181.09133911132812,
+        102.70685577392578,
+        317.0496826171875,
+        244.7384033203125
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "wooden rack",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.1171875
+    },
+    {
+      "$type": "Segmentation",
+      "box_xyxy": [
+        167.276611328125,
+        131.50479125976562,
+        281.015625,
+        215.93679809570312
+      ],
+      "camera_name": "camera/agentview",
+      "frame": "camera/agentview",
+      "label": "wooden rack",
+      "mask_shape": [
+        512,
+        800
+      ],
+      "score": 0.1171875
+    }
+  ]
+}

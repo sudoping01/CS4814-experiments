@@ -1,0 +1,15 @@
+{
+  "cameras": {
+    "agentview": {
+      "depth": "agentview-depth.npy",
+      "frame": "camera/agentview",
+      "rgb": "agentview.png"
+    },
+    "robot0_eye_in_hand": {
+      "frame": "camera/robot0_eye_in_hand",
+      "rgb": "robot0_eye_in_hand.png"
+    }
+  },
+  "label": "before-open_gripper",
+  "step_index": 0
+}
