@@ -43,6 +43,7 @@ def main(argv=None) -> int:
     ap.add_argument("--llm-image", choices=("none", "raw", "marked"), default="raw")
     ap.add_argument("--prompt", default="", help="llm mode: the instruction (default: the task's own)")
     ap.add_argument("--max-steps", type=int, default=None)
+    ap.add_argument("--export", action="store_true", help="also copy the episode to episodes/ (video, program, result)")
     a = ap.parse_args(argv)
 
     run_dir = RUNS / a.run_id
@@ -61,6 +62,12 @@ def main(argv=None) -> int:
         result.update(error=f"{type(e).__name__}: {e}", traceback=traceback.format_exc()[-3000:], task_success=False)
         live.event("error", message=result["error"])
     result["wall_s"] = round(time.time() - t0, 1)
+    if a.export:
+        try:
+            from .export import export_sim
+            result["episode"] = export_sim(run_dir, result).name
+        except Exception as e:
+            result["export_error"] = f"{type(e).__name__}: {e}"
     atomic_json(run_dir / "result.json", result)
     live.event("done", success=result.get("task_success"), reason=result.get("termination_reason"),
                error=result.get("error"))
@@ -143,7 +150,8 @@ def _run(a, run_dir: Path, live: Live, suite: str, task_id: int, program_file: s
                 live.frame("perception", annotate.draw(img, items, title="set-of-mark image sent to the model"))
                 live.event("marks", objects=names, found=marks)
             t = time.time()
-            new_code, usage, prompt = llm.write_program(instruction, send, a.llm_image, marks)
+            example = "put_bowl_in_bottom_drawer.py" if program_file == "object_swap_seed1.py" else "object_swap_seed1.py"
+            new_code, usage, prompt = llm.write_program(instruction, send, a.llm_image, marks, example_file=example)
             out.update(llm_s=round(time.time() - t, 1), llm_tokens=usage.get("totalTokenCount"),
                        llm_prompt=prompt, marks=marks)
             program_path.write_text(new_code)

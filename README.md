@@ -1,19 +1,46 @@
-# Code as policy: the impact of perception and image preprocessing
+# Code as policy: does segmentation (SAM 3) help?
 
-Computer vision and image processing final project. A language model writes robot programs (code as policy,
-NVIDIA's [ASPIRE](https://research.nvidia.com/labs/gear/aspire/)), and they run on a simulated Franka arm in
-LIBERO-Pro. The project measures how the vision side changes task success:
+Computer vision and image processing final project. A program written by a model (code as policy) does a
+manipulation task; we measure task success **with SAM 3 segmentation and without it**, on two platforms:
 
-- **RQ1, preprocessing:** how image degradations (noise, blur, low light, JPEG, low resolution) and classical
-  enhancements (CLAHE, non-local means denoising, gamma, unsharp mask) change SAM 3 segmentation and task success.
-- **RQ2, SAM 3 or not:** SAM 3 text-prompted segmentation against two pipelines without SAM: the model draws a
-  box and GrabCut segments it, or the model points and region growing on depth and colour edges grows the mask.
-- **RQ3, what the model sees:** the model writes the program from the text only, from the camera image, or from
-  the image annotated by SAM 3 (numbered masks, set-of-mark prompting).
+| | Sim | Real arm |
+|---|---|---|
+| Robot | Franka in LIBERO-Pro (ASPIRE) | OpenArm (bimanual, torso ZED camera) |
+| Brain (writes the program) | Gemini | Claude (programs in `real/tasks/`) |
+| With SAM 3 | SAM 3 text-prompted masks | SAM 3 text-prompted masks + depth |
+| Without SAM | Gemini points, region growing on depth and colour edges | classic CV: HSV colour thresholds, height above the table, connected components; tape found with a top-hat and contour holes |
+| Judge | LIBERO's goal check | tracked object inside the tape square (SAM 3 reference before the run), a person can override |
 
-Everything runs in simulation. Nothing here talks to the real robot.
+Every episode lands in `episodes/<id>/`: `video.mp4`, `perception/*.jpg` (what the program saw), `program.py`,
+`log.txt`, `result.json`.
 
-## Run it
+## Benchmark page
+
+```bash
+~/workspace/aspire/local/start_services.sh   # SAM 3 :8114, PyRoki :8116
+./start.sh                                   # http://127.0.0.1:8300/   (./stop.sh to stop)
+```
+
+From a laptop: `ssh -N -L 8300:127.0.0.1:8300 <user>@<spark>` (run on the laptop), then open http://127.0.0.1:8300/.
+The page shows the success rate per platform and perception, runs sim episodes (one task or the whole benchmark,
+N seeds, SAM 3 / no SAM / both) with the camera and perception live, and lists every episode with its video.
+
+## Real arm
+
+```bash
+./py.sh -m real.run --task capsule_square --perception sam3      # or --perception classic
+./py.sh -m real.run --task capsule_square --perception sam3 --dry   # perceive + record, post no step
+```
+
+Needs the live server :8010 and the planner (`skill_runner --execute`) from `~/workspace/robot-guide-3d`. The program
+never drives the motors: `move()` posts a step to :8010, the planner plans it, and **a person approves it on the live
+page with the e-stop at hand**. The planner reaches x < 0.55 m only, so the goal is put inside the square's near part.
+
+---
+
+# Earlier studies (sim only, CLI)
+
+## Run it (detailed page: `./py.sh -m fp.server_full` on :8301)
 
 Needs ASPIRE's local build in `~/workspace/aspire` (its `.venv-libero`) and its services (SAM 3 on :8114,
 PyRoki on :8116): `~/workspace/aspire/local/start_services.sh`.

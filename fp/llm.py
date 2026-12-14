@@ -133,6 +133,9 @@ segmentation, then depth back-projection to a 3D point cloud in the robot base f
 unless the task needs otherwise, approach from above (pre-grasp ~0.15-0.2 m higher), close the gripper,
 lift before moving, and check each result's .ok before the next step. After each step print one short line
 with its outcome (e.g. print("grasp:", res.ok, res.error)) so a failure can be traced. Units: metres, quaternions wxyz.
+move_to_pose needs room to converge: max_steps 300-450 and tolerance 0.02-0.03 (fewer steps time out). Take grasp
+heights from the object's point cloud (e.g. near its top minus ~2.5 cm), not from its centre; lift in a few short
+steps. The scene's objects may look different from their names (other colours or textures): look at the image.
 Answer with ONE ```python code block and nothing else."""
 
 

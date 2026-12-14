@@ -1,316 +1,138 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Code as policy: perception study</title>
+<title>Code as policy: SAM 3 vs no SAM</title>
 <style>
-  :root { --bg: #f5f6f8; --card: #fff; --ink: #1b2330; --muted: #66707e; --line: #e2e5ea; --acc: #2563eb;
-          --ok: #15803d; --bad: #b91c1c; --warn: #b45309; }
-  * { box-sizing: border-box; }
-  [hidden] { display: none !important; }
-  body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
-  header { display: flex; align-items: center; gap: 14px; padding: 12px 20px; background: #111827; color: #fff; }
-  header h1 { margin: 0; font-size: 17px; font-weight: 600; }
-  header .sub { color: #9ca3af; font-size: 13px; }
-  header .spacer { flex: 1; }
-  .pill { color: #fff !important; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #374151; }
-  .pill.run { background: #1d4ed8; } .pill.ok { background: var(--ok); } .pill.bad { background: var(--bad); }
-  main { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 16px; padding: 16px 20px; align-items: start; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
-  .card h2 { margin: 0; font-size: 14px; padding: 10px 14px; border-bottom: 1px solid var(--line); display: flex; gap: 8px; align-items: baseline; }
-  .card h2 .hint { font-weight: 400; color: var(--muted); font-size: 12px; }
-  .body { padding: 12px 14px; display: grid; gap: 10px; }
-  label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); font-weight: 600; }
-  select, input, textarea { font: inherit; padding: 6px 8px; border: 1px solid #cfd4db; border-radius: 6px; background: #fff; color: var(--ink); width: 100%; }
-  textarea { resize: vertical; min-height: 64px; }
-  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  .row > label { flex: 1; }
-  button { font: inherit; padding: 7px 14px; border-radius: 6px; border: 1px solid #cfd4db; background: #fff; cursor: pointer; }
-  button.primary { background: var(--acc); color: #fff; border-color: var(--acc); font-weight: 600; }
-  button.danger { background: var(--bad); color: #fff; border-color: var(--bad); }
-  button:disabled { opacity: .45; cursor: default; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip { padding: 3px 9px; border-radius: 99px; border: 1px solid #cfd4db; font-size: 12px; cursor: pointer; background: #fff; }
-  .chip.on { background: #dbeafe; border-color: #93c5fd; color: #1e3a8a; }
-  .small { font-size: 12px; color: var(--muted); }
-  .views { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .view { background: #0b1220; border-radius: 8px; overflow: hidden; position: relative; aspect-ratio: 800 / 512; }
-  .view img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .view .cap { position: absolute; left: 8px; top: 8px; background: rgba(0,0,0,.6); color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 5px; }
-  .view.big { grid-column: 1 / -1; }
-  .view .empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center;
-                 color: #cbd5e1; font-size: 15px; padding: 40px; line-height: 1.6; pointer-events: none; }
-  .view .empty:empty { display: none; }
-  .status { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 10px 14px; border-bottom: 1px solid var(--line); }
-  .status b { font-size: 15px; }
-  pre { margin: 0; font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace; background: #0f172a; color: #e2e8f0; padding: 10px 12px; border-radius: 8px; overflow: auto; max-height: 420px; white-space: pre; }
-  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { color: var(--muted); font-weight: 600; }
-  tr.click { cursor: pointer; } tr.click:hover { background: #f1f5f9; }
-  .ok { color: var(--ok); font-weight: 600; } .bad { color: var(--bad); font-weight: 600; } .muted { color: var(--muted); }
-  .thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
-  .thumbs figure { margin: 0; } .thumbs img { width: 100%; border-radius: 6px; cursor: zoom-in; border: 1px solid var(--line); }
-  .thumbs figcaption { font-size: 11.5px; color: var(--muted); }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .tabs { display: flex; gap: 4px; padding: 6px 10px 0; border-bottom: 1px solid var(--line); }
-  .tabs button { border: none; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--muted); padding: 6px 10px; }
-  .tabs button.on { color: var(--acc); border-bottom-color: var(--acc); font-weight: 600; }
-  .note { background: #fff7ed; border: 1px solid #fed7aa; color: #7c2d12; padding: 8px 10px; border-radius: 6px; font-size: 12.5px; }
-  dialog { border: none; border-radius: 10px; padding: 0; max-width: 92vw; } dialog img { display: block; max-width: 92vw; max-height: 90vh; }
-  @media (max-width: 1100px) { main { grid-template-columns: 1fr; } .grid2 { grid-template-columns: 1fr; } }
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 0 auto; padding: 16px; max-width: 1200px; color: #222; background: #fafafa; }
+  h1 { font-size: 20px; margin: 0 0 4px; } h2 { font-size: 16px; margin: 22px 0 8px; }
+  .sub { color: #666; margin-bottom: 12px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; }
+  th, td { border-bottom: 1px solid #e3e3e3; padding: 5px 8px; text-align: left; vertical-align: top; }
+  th { background: #f0f0f0; font-weight: 600; }
+  .ok { color: #137333; font-weight: 600; } .bad { color: #b3261e; font-weight: 600; } .muted { color: #888; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .box { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 12px; }
+  select, input, button { font: inherit; padding: 4px 8px; }
+  button { cursor: pointer; }
+  .views { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .views div { background: #111; aspect-ratio: 800/512; display: flex; align-items: center; justify-content: center; color: #aaa; position: relative; }
+  .views img { max-width: 100%; max-height: 100%; }
+  .views span { position: absolute; top: 4px; left: 6px; color: #fff; font-size: 12px; background: #0008; padding: 1px 5px; }
+  #log { font: 12px ui-monospace, monospace; white-space: pre-wrap; margin-top: 8px; color: #333; }
+  video { width: 100%; max-height: 70vh; background: #000; }
+  #player { display: none; }
+  a { color: #0b57d0; }
 </style>
 </head>
 <body>
-<header>
-  <h1>Code as policy: perception study</h1>
-  <span class="sub">ASPIRE · LIBERO-Pro simulation · SAM 3 vs no SAM · image preprocessing</span>
-  <span class="spacer"></span>
-  <span class="pill" id="state">idle</span>
-</header>
+<h1>Code as policy: does segmentation (SAM 3) help?</h1>
+<div class="sub">Same tasks with SAM 3 and without it. <b>Sim</b>: Gemini writes the program (ASPIRE, LIBERO-Pro). <b>Real arm</b>: Claude writes the program (OpenArm, moves approved by a person). Every episode is recorded in <code>episodes/</code>.</div>
 
-<main>
-  <!-- ---------- controls ---------- -->
-  <div style="display: grid; gap: 16px">
-    <div class="card">
-      <h2>Run an episode <span class="hint">one at a time</span></h2>
-      <div class="body">
-        <label>Scene (LIBERO task)<select id="task"></select></label>
-        <label>Who writes the program
-          <select id="mode">
-            <option value="llm">The model, from the prompt below</option>
-            <option value="fixed">ASPIRE's hand-written program (only perception varies)</option>
-          </select></label>
-        <label id="promptBox">Prompt to the model<textarea id="prompt"></textarea>
-          <span class="small">Success is judged by the scene's own LIBERO goal, so keep the prompt about that goal.</span></label>
-        <label id="imgBox">What the model sees when writing code
-          <select id="llmImage">
-            <option value="none">Text only</option>
-            <option value="raw" selected>The camera image</option>
-            <option value="marked">The camera image annotated by SAM 3 (numbered masks)</option>
-          </select></label>
-        <label>Perception during execution
-          <select id="backend">
-            <option value="sam3">SAM 3 (text-prompted segmentation)</option>
-            <option value="vlm_grabcut">No SAM: model box + GrabCut</option>
-            <option value="vlm_region">No SAM: model point + depth/colour region growing</option>
-          </select></label>
-        <label>Image preprocessing before perception
-          <input id="pre" value="none" spellcheck="false">
-        </label>
-        <div class="chips" id="preChips"></div>
-        <div class="small" id="preHelp"></div>
-        <div class="row">
-          <label style="max-width: 110px">Seed (layout)<input id="seed" type="number" min="1" max="50" value="1"></label>
-          <span style="flex: 1"></span>
-          <button class="danger" id="stop" disabled>Stop</button>
-          <button class="primary" id="go">Run</button>
-        </div>
-        <div class="small" id="msg"></div>
-      </div>
-    </div>
+<h2>Success rate</h2>
+<table id="summary"><tr><th>Platform</th><th>Brain</th><th>Perception</th><th>Episodes</th><th>Successes</th><th>Rate</th></tr></table>
 
-    <div class="card">
-      <h2>Runs <span class="hint">click one to open it</span></h2>
-      <div class="body" style="padding: 0; max-height: 460px; overflow: auto">
-        <table><thead><tr><th>run</th><th>setup</th><th>result</th></tr></thead><tbody id="runs"></tbody></table>
-      </div>
-    </div>
+<h2>Run in simulation (Gemini)</h2>
+<div class="box">
+  <div class="row">
+    <label>Task <select id="task"></select></label>
+    <label>Perception <select id="perc"><option value="sam3">SAM 3</option><option value="nosam">No SAM</option><option value="both">Both</option></select></label>
+    <label>Seeds <input id="seeds" type="number" min="1" max="20" value="1" style="width:60px"></label>
+    <button id="run">Run</button>
+    <button id="runall" title="Every task, both perceptions, the number of seeds above">Run whole benchmark</button>
+    <button id="stop">Stop</button>
   </div>
-
-  <!-- ---------- live ---------- -->
-  <div style="display: grid; gap: 16px">
-    <div class="card">
-      <div class="status"><b id="title">No run yet</b><span class="small" id="sub"></span><span style="flex: 1"></span><span id="verdict"></span></div>
-      <div class="body">
-        <div class="views">
-          <div class="view big"><img id="v-perception" alt=""><span class="cap">Perception: what the robot's vision saw (after preprocessing)</span><div class="empty" id="percMsg"></div></div>
-          <div class="view"><img id="v-agentview" alt=""><span class="cap">Scene camera (agentview)</span></div>
-          <div class="view"><img id="v-wrist" alt=""><span class="cap">Wrist camera</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="tabs" id="tabs">
-        <button data-t="program" class="on">Program</button>
-        <button data-t="calls">Perception calls</button>
-        <button data-t="log">Log</button>
-        <button data-t="video">Videos</button>
-        <button data-t="exp">Experiments</button>
-      </div>
-      <div class="body" data-p="program"><pre id="code">(the program appears here)</pre></div>
-      <div class="body" data-p="calls" hidden>
-        <table><thead><tr><th>#</th><th>query</th><th>backend · preprocessing</th><th>masks</th><th>score</th><th>area px</th><th>time</th><th>PSNR</th></tr></thead><tbody id="calls"></tbody></table>
-        <div class="thumbs" id="thumbs"></div>
-      </div>
-      <div class="body" data-p="log" hidden><pre id="log"></pre></div>
-      <div class="body" data-p="video" hidden><div class="grid2" id="videos"></div></div>
-      <div class="body" data-p="exp" hidden><div id="exp" class="small" style="overflow-x: auto">No experiments yet. Run one with <code>./py.sh -m fp.experiment</code>.</div></div>
-    </div>
+  <div class="row" style="margin-top:8px"><input id="prompt" placeholder="Optional: your own instruction (default: the task's)" style="flex:1"></div>
+  <div id="state" style="margin-top:8px" class="muted">idle</div>
+  <div class="views">
+    <div><span>Camera</span><img id="cam" alt=""></div>
+    <div><span>Perception (what the program saw)</span><img id="perception" alt=""></div>
   </div>
-</main>
-<dialog id="zoom"><img id="zoomImg" alt=""></dialog>
+  <div id="log"></div>
+</div>
+
+<h2>Episodes</h2>
+<div id="player" class="box"><div class="row" style="justify-content:space-between"><b id="ptitle"></b><button onclick="closePlayer()">Close</button></div>
+  <video id="video" controls></video><div id="pimgs" class="row" style="margin-top:6px"></div></div>
+<table id="eps"><tr><th>When</th><th>Platform</th><th>Task</th><th>Perception</th><th>Result</th><th>Files</th></tr></table>
 
 <script>
-const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"})[c]);
-const sleep = ms => new Promise(r => setTimeout(r, ms));
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let meta = {sim_tasks: []}, lastRun = null;
+
 async function api(path, body) {
-  const r = await fetch(path, body === undefined ? {cache: "no-store"} : {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
-  return j;
+  const r = await fetch(path, body ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)} : {});
+  return r.json();
 }
-const V = {meta: null, run: null, next: 0, events: [], calls: [], running: false};
+function every(fn, ms) { (async function tick() { try { await fn(); } catch (e) {} setTimeout(tick, ms); })(); }
 
-// ---------- controls ----------
-const PRESETS = ["none", "noise:20", "noise:40", "blur:9", "dark:0.3", "jpeg:10", "downscale:4", "clahe", "noise:20+denoise", "dark:0.3+gamma:0.5", "dark:0.3+clahe", "blur:9+sharpen"];
 async function init() {
-  V.meta = await api("/api/meta");
-  $("#task").innerHTML = V.meta.tasks.map(t => `<option value="${t.key}">${esc(t.name)} (${t.suite} #${t.task_id})</option>`).join("");
-  $("#preChips").innerHTML = PRESETS.map(p => `<span class="chip" data-p="${p}">${p}</span>`).join("");
-  $$("#preChips .chip").forEach(c => c.onclick = () => { $("#pre").value = c.dataset.p; preChanged(); });
-  $("#pre").oninput = preChanged; preChanged();
-  $("#task").onchange = () => { const t = V.meta.tasks.find(t => t.key === $("#task").value); $("#prompt").value = t.language; };
-  $("#task").onchange();
-  $("#mode").onchange = () => { const llm = $("#mode").value === "llm"; $("#promptBox").hidden = !llm; $("#imgBox").hidden = !llm; };
-  $("#tabs").onclick = e => { const b = e.target.closest("button"); if (!b) return;
-    $$("#tabs button").forEach(x => x.classList.toggle("on", x === b));
-    $$("[data-p]").forEach(p => { if (p.closest("#preChips")) return; p.hidden = p.dataset.p !== b.dataset.t; });
-    if (b.dataset.t === "exp") loadExperiments(); };
-  $("#go").onclick = go; $("#stop").onclick = () => api("/api/stop", {}).then(() => msg("stop requested"));
-  $("#zoom").onclick = () => $("#zoom").close();
-  const r = await api("/api/runs"); drawRuns(r.runs);
-  if (r.current) open_(r.current); else if (r.runs.length) open_(r.runs[0].id);
-  loopStatus(); loopRuns();
-  for (const v of ["agentview", "wrist", "perception"]) loopImage(v);
+  meta = await api("/api/meta");
+  $("task").innerHTML = meta.sim_tasks.map(t => `<option value="${t.key}">${esc(t.text)}</option>`).join("");
+  every(state, 1000);
+  every(loadEpisodes, 4000);
 }
-function preChanged() {
-  const v = $("#pre").value.trim() || "none";
-  $$("#preChips .chip").forEach(c => c.classList.toggle("on", c.dataset.p === v));
-  const ops = v.split("+").map(s => s.split(":")[0]).filter(o => o && o !== "none");
-  $("#preHelp").textContent = ops.map(o => `${o}: ${V.meta.pre_ops[o] || "unknown op"}`).join(" · ") || V.meta.pre_ops.none;
-}
-const msg = (t, bad) => { $("#msg").textContent = t; $("#msg").className = "small" + (bad ? " bad" : ""); };
-async function go() {
-  const b = {task: $("#task").value, mode: $("#mode").value, prompt: $("#prompt").value, llm_image: $("#llmImage").value,
-             backend: $("#backend").value, pre: $("#pre").value.trim() || "none", seed: +$("#seed").value || 1};
-  try { const r = await api("/api/run", b); msg("started " + r.run_id); open_(r.run_id); }
-  catch (e) { msg(e.message, true); }
-}
+function percs() { const p = $("perc").value; return p === "both" ? ["sam3", "nosam"] : [p]; }
+$("run").onclick = () => api("/api/run", {tasks: [$("task").value], perceptions: percs(), seeds: +$("seeds").value, prompt: $("prompt").value});
+$("runall").onclick = () => { if (confirm(`Queue every task x SAM 3 / no SAM x ${$("seeds").value} seed(s)?`))
+  api("/api/run", {tasks: meta.sim_tasks.map(t => t.key), perceptions: ["sam3", "nosam"], seeds: +$("seeds").value}); };
+$("stop").onclick = () => api("/api/stop", {});
 
-// ---------- one run ----------
-function open_(id) {
-  V.run = id; V.next = 0; V.events = []; V.calls = []; V.code = null;
-  $("#code").textContent = "(the program appears here)"; $("#log").textContent = ""; $("#calls").innerHTML = ""; $("#thumbs").innerHTML = "";
-  $("#videos").innerHTML = ""; $("#verdict").innerHTML = "";
-  for (const v of ["agentview", "wrist", "perception"]) { $("#v-" + v).removeAttribute("src"); IMG[v] = null; }
-  $$("#runs tr").forEach(tr => tr.style.background = tr.dataset.id === id ? "#eef2ff" : "");
-}
-async function loopStatus() {
-  for (;;) {
-    if (V.run) {
-      try {
-        const id = V.run, r = await api(`/api/run/${encodeURIComponent(id)}?since=${V.next}`);
-        if (id === V.run) { V.next = r.next; for (const e of r.events) onEvent(e); drawStatus(r); }
-      } catch (e) { /* the server restarts: try again */ }
+async function state() {
+  const s = await api("/api/state");
+  const j = s.job || {};
+  let txt = "idle";
+  if (s.run_id) {
+    const st = s.status.state || "";
+    txt = `${s.running ? "running" : "last"}: ${j.task} | ${j.perception === "sam3" ? "SAM 3" : "no SAM"} | seed ${j.seed} | ${st}` +
+          (s.status.step ? ` | step ${s.status.step}` : "");
+    if (s.result) txt += s.result.success ? "  →  SUCCESS" : `  →  FAILURE ${s.result.error ? "(" + String(s.result.error).split("\n").filter(Boolean).pop() + ")" : ""}`;
+  }
+  if (s.queued) txt += `  (${s.queued} more queued)`;
+  $("state").textContent = txt;
+  $("state").className = s.result ? (s.result.success ? "ok" : "bad") : "muted";
+  $("log").textContent = s.log.join("\n");
+  if (s.run_id && (s.running || s.run_id !== lastRun)) {
+    const t = Date.now();
+    for (const [id, f] of [["cam", "agentview.jpg"], ["perception", "perception.jpg"]]) {
+      const img = new Image();
+      img.onload = () => { $(id).src = img.src; };
+      img.src = `/live/${f}?t=${t}`;
     }
-    await sleep(V.running ? 500 : 1500);
-  }
-}
-function onEvent(e) {
-  V.events.push(e);
-  const t = new Date(e.t * 1000).toLocaleTimeString();
-  let line = `${t}  ${e.kind}`;
-  if (e.kind === "start") line += `  ${e.task} seed ${e.seed} · ${e.mode} · ${e.backend} · ${e.pre}${e.llm_image ? " · model sees " + e.llm_image : ""}`;
-  if (e.kind === "program") { $("#code").textContent = e.code; line += e.source === "model" ? `  written by ${e.model} in ${e.llm_s} s (${e.tokens} tokens)` : `  ${e.file}`; }
-  if (e.kind === "marks") line += `  objects ${e.objects.join(", ")} → SAM 3 found ${e.found.join(", ") || "none"}`;
-  if (e.kind === "perception") {
-    V.calls.push(e);
-    line += `  #${e.i + 1} "${e.query}" ${e.ok ? `${e.n} mask(s), score ${e.score?.toFixed(2)}` : "FAILED " + (e.error || "")}`;
-    $("#calls").insertAdjacentHTML("beforeend", `<tr><td>${e.i + 1}</td><td>${esc(e.query)}</td><td>${esc(e.backend)} · ${esc(e.preprocessing)}</td>
-      <td class="${e.ok ? "" : "bad"}">${e.ok ? e.n : "failed"}</td><td>${e.score == null ? "–" : e.score.toFixed(2)}</td><td>${e.area_px}</td>
-      <td>${e.t_seg_s.toFixed(2)} s</td><td>${e.psnr_db == null ? "–" : e.psnr_db + " dB"}</td></tr>`);
-    $("#thumbs").insertAdjacentHTML("beforeend", `<figure><img src="/runs/${encodeURIComponent(V.run)}/perception/${e.image}" loading="lazy"><figcaption>#${e.i + 1} ${esc(e.query)}</figcaption></figure>`);
-    $$("#thumbs img").forEach(i => i.onclick = () => { $("#zoomImg").src = i.src; $("#zoom").showModal(); });
-  }
-  if (e.kind === "done") line += `  success=${e.success} (${e.reason || e.error || ""})`;
-  if (e.kind === "error") line += "  " + e.message;
-  $("#log").textContent += line + "\n";
-}
-function drawStatus(r) {
-  const st = r.status || {}, res = r.result;
-  V.running = r.running;
-  $("#title").textContent = `${st.task || "?"} · seed ${st.seed ?? "?"}`;
-  $("#sub").textContent = `${st.mode === "llm" ? "model-written, sees " + (st.llm_image || "?") : "ASPIRE's program"} · perception ${st.backend} · ${st.pre}` +
-    (st.instruction ? ` · "${st.instruction}"` : "");
-  const s = $("#state");
-  if (r.running) { s.className = "pill run"; s.textContent = `${st.state || "running"}${st.step ? " · step " + st.step : ""}`; }
-  else if (res) { s.className = "pill " + (res.task_success ? "ok" : "bad"); s.textContent = res.task_success ? "success" : "failed"; }
-  else { s.className = "pill"; s.textContent = st.state || "idle"; }
-  $("#go").disabled = r.running; $("#stop").disabled = !r.running;
-  const nPerc = V.events.filter(e => e.kind === "perception" || e.kind === "marks").length;
-  const pe = res && res.program_error ? (res.program_error.message || JSON.stringify(res.program_error)) : "";
-  $("#percMsg").textContent = nPerc ? "" : r.running
-    ? (st.state === "writing program" ? "The model is writing the program…\nThe first perception call will appear here."
-       : st.state === "loading simulator" || st.state === "starting" ? "Loading the simulator…" : "Waiting for the program's first perception call…")
-    : res ? (pe ? "No perception call: the program stopped before looking at the scene.\n" + pe
-                : "This run made no perception call.") : "";
-  $("#percMsg").style.whiteSpace = "pre-line";
-  if (res) {
-    $("#verdict").innerHTML = `<span class="${res.task_success ? "ok" : "bad"}">${res.task_success ? "Task succeeded" : "Task failed"}</span>
-      <span class="small"> · ${esc(res.termination_reason || res.error || "")}${res.program_error ? ' · <span class="bad">' + esc((res.program_error.message || "").replace("program execution failed: ", "")) + "</span>" : ""} · ${res.steps ?? "?"} steps · ${res.perception_calls ?? 0} perception calls (${res.perception_failed ?? 0} failed) · ${res.wall_s} s</span>`;
-    if (!$("#videos").children.length && r.videos.length)
-      $("#videos").innerHTML = r.videos.map(v => `<figure style="margin: 0"><video controls muted playsinline src="/runs/${encodeURIComponent(V.run)}/video/${v}.mp4" style="width: 100%; border-radius: 8px"></video><figcaption class="small">${v === "agentview" ? "scene camera" : v === "robot0_eye_in_hand" ? "wrist camera" : v}</figcaption></figure>`).join("");
-    if (res.program_error && !$("#log").dataset.err) { $("#log").dataset.err = 1; $("#log").textContent += "\nprogram error: " + JSON.stringify(res.program_error) + "\n"; }
-    if (res.stdout && !$("#log").dataset.out) { $("#log").dataset.out = 1; $("#log").textContent += "\nprogram output:\n" + res.stdout; }
-  } else { delete $("#log").dataset.err; delete $("#log").dataset.out; }
-  if (st.log_tail) $("#verdict").innerHTML = `<span class="bad">stopped</span>`;
-}
-
-// camera views: one request at a time per view; the server answers 304 when the picture has not changed
-const IMG = {};
-async function loopImage(v) {
-  for (;;) {
-    const id = V.run;
-    if (id) {
-      try {
-        const r = await fetch(`/live/${encodeURIComponent(id)}/${v}.jpg`, {cache: "no-cache"});
-        if (r.status === 200 && id === V.run) {
-          const url = URL.createObjectURL(await r.blob());
-          const img = $("#v-" + v), old = IMG[v]; img.src = url; IMG[v] = url; if (old) URL.revokeObjectURL(old);
-        }
-      } catch (e) { }
-    }
-    await sleep(V.running ? 150 : 2000);
+    if (s.run_id !== lastRun) { $("cam").removeAttribute("src"); $("perception").removeAttribute("src"); }
+    lastRun = s.run_id;
   }
 }
 
-// ---------- runs list ----------
-async function loopRuns() { for (;;) { try { drawRuns((await api("/api/runs")).runs); } catch (e) { } await sleep(4000); } }
-function drawRuns(runs) {
-  const sig = JSON.stringify(runs); if (sig === V.runsSig) return; V.runsSig = sig;
-  $("#runs").innerHTML = runs.map(r => `<tr class="click" data-id="${esc(r.id)}" style="${r.id === V.run ? "background: #eef2ff" : ""}">
-    <td>${esc(r.id.slice(0, 15).replace("_", " "))}<div class="small">${esc(r.task)} · seed ${r.seed ?? "?"}</div></td>
-    <td class="small">${r.mode === "llm" ? "model (" + esc(r.llm_image || "?") + ")" : "fixed"}<br>${esc(r.backend)} · ${esc(r.pre)}</td>
-    <td>${r.state !== "done" ? `<span class="muted">${esc(r.state || "?")}</span>` : r.success ? '<span class="ok">success</span>' : '<span class="bad">failed</span>'}</td></tr>`).join("");
-  $$("#runs tr").forEach(tr => tr.onclick = () => open_(tr.dataset.id));
+async function loadEpisodes() {
+  const d = await api("/api/episodes");
+  $("summary").innerHTML = "<tr><th>Platform</th><th>Brain</th><th>Perception</th><th>Episodes</th><th>Successes</th><th>Rate</th></tr>" +
+    (d.summary.length ? d.summary.map(r => `<tr><td>${esc(r.platform)}</td><td>${esc(r.brain)}</td><td>${r.perception === "sam3" ? "SAM 3" : "no SAM (" + (r.platform === "real" ? "classic CV" : "Gemini point + region growing") + ")"}</td>
+      <td>${r.n}</td><td>${r.success}</td><td><b>${(100 * r.rate).toFixed(0)}%</b></td></tr>`).join("")
+      : `<tr><td colspan="6" class="muted">no episodes yet</td></tr>`);
+  $("eps").innerHTML = "<tr><th>When</th><th>Platform</th><th>Task</th><th>Perception</th><th>Result</th><th>Files</th></tr>" +
+    d.episodes.map(e => {
+      const res = e.dry_run ? `<span class="muted">dry run</span>` : e.status !== "finished" ? `<span class="muted">${esc(e.status)}</span>` :
+        (e.success ? `<span class="ok">success</span>` : `<span class="bad">failure</span>`) + (e.overridden ? ` <span class="muted">(person)</span>` : "") +
+        (!e.success && e.failure ? `<div class="muted">${esc(e.failure)}</div>` : "");
+      const judge = e.platform === "real" && !e.dry_run ? ` <button onclick="verdict('${e.id}',true)">✓</button><button onclick="verdict('${e.id}',false)">✗</button>` : "";
+      return `<tr><td>${esc(e.started)}</td><td>${esc(e.platform)}<div class="muted">${esc(e.brain)}</div></td>
+        <td>${esc(e.instruction || e.task)}</td><td>${e.perception === "sam3" ? "SAM 3" : "no SAM"}</td><td>${res}${judge}</td>
+        <td>${e.video ? `<a href="#" onclick="play('${e.id}');return false">video</a> · ` : ""}${e.program ? `<a target="_blank" href="/episodes/${e.id}/program.py">program</a> · ` : ""}<a target="_blank" href="/episodes/${e.id}/log.txt">log</a></td></tr>`;
+    }).join("");
+  window._eps = Object.fromEntries(d.episodes.map(e => [e.id, e]));
 }
-
-// ---------- experiments ----------
-async function loadExperiments() {
-  const {experiments} = await api("/api/experiments");
-  if (!experiments.length) return;
-  $("#exp").innerHTML = experiments.map(x => {
-    const cols = x.summary.length ? Object.keys(x.summary[0]) : [];
-    const prog = x.progress ? `<span class="small"> · ${x.progress.done}/${x.progress.total} episodes${x.progress.done < x.progress.total ? " (running)" : ""}</span>` : "";
-    return `<h3 style="margin: 8px 0">${esc(x.name)}${prog}</h3>
-      ${cols.length ? `<table><thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${x.summary.map(r => `<tr>${cols.map(c => `<td>${esc(r[c])}</td>`).join("")}</tr>`).join("")}</tbody></table>` : ""}
-      <div class="grid2" style="margin-top: 10px">${x.plots.map(p => `<img src="/results/${encodeURIComponent(x.name)}/${p}" style="width: 100%; border: 1px solid var(--line); border-radius: 6px">`).join("")}</div>`;
-  }).join("<hr>");
+async function verdict(id, ok) { await api("/api/verdict", {id, success: ok}); loadEpisodes(); }
+function play(id) {
+  const e = window._eps[id];
+  $("player").style.display = "block";
+  $("ptitle").textContent = `${e.platform} · ${e.instruction || e.task} · ${e.perception === "sam3" ? "SAM 3" : "no SAM"} · ${e.success ? "success" : "failure"}`;
+  $("video").src = `/episodes/${id}/video.mp4`;
+  $("pimgs").innerHTML = e.perception_images.map(f => `<a target="_blank" href="/episodes/${id}/perception/${f}"><img src="/episodes/${id}/perception/${f}" style="height:90px"></a>`).join("");
+  $("player").scrollIntoView({behavior: "smooth"});
 }
+function closePlayer() { $("video").pause(); $("player").style.display = "none"; }
 init();
 </script>
 </body>
