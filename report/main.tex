@@ -6,6 +6,10 @@
 \usepackage{graphicx}
 \usepackage{authblk}
 \usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xurl}
+\setlength{\emergencystretch}{2em}
+\usepackage{array}
 \usepackage{multirow}
 \usepackage{xcolor}
 \usepackage{float}
@@ -91,7 +95,7 @@ Everything that is hard about the task hides inside \texttt{find}. The robot has
 \begin{itemize}
   \item build a benchmark that runs the same code-as-policy tasks with SAM 3 and without it, on a simulated arm (LIBERO-Pro~\cite{zhou2025liberopro} through ASPIRE~\cite{lu2026aspire}) and on a real bimanual OpenArm~\cite{openarm};
   \item implement classical perception pipelines without any segmentation model: model pointing plus region growing on depth and colour edges in simulation, and HSV thresholds, height above the table, morphology, connected components and a top-hat tape detector on the real robot;
-  \item run 36 simulated episodes with programs written by Gemini~\cite{gemini}, a control experiment with fixed hand-written programs, and real-robot episodes with programs written by Claude, where every motion is approved by a person;
+  \item run 36 simulated episodes with programs written by Gemini~\cite{gemini}, a control experiment with fixed hand-written programs, and 18 real-robot episodes with programs written by Claude, where every motion is planned and checked for collisions before it runs;
   \item record every episode (video, the images perception received with its masks, the program and the log) and release a small benchmark page to run and browse them.
 \end{itemize}
 
@@ -125,6 +129,7 @@ Figure~\ref{fig:overview} shows the system. The instruction goes to a language m
 
 \begin{figure}[H]
 \centering
+\resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[node distance=6mm and 9mm]
   \node[box] (instr) {Instruction\\\footnotesize ``Put the orange capsule\\\footnotesize inside the taped square''};
   \node[box, right=of instr, fill=llmcol!12, draw=llmcol] (llm) {LLM brain\\\footnotesize Gemini (sim)\\\footnotesize Claude (real)};
@@ -141,9 +146,9 @@ Figure~\ref{fig:overview} shows the system. The instruction goes to a language m
   \draw[arr, dashed] (prog) -- (cv);
   \draw[arr] (sam) -- (geo);
   \draw[arr] (cv) -- (geo);
-  \draw[arr] (geo.west) -| ++(-1.1,0) |- (prog.west);
+  \draw[arr] (geo.north) -- (prog.south);
   \draw[arr, greycol] (robot) |- (rec);
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{The benchmark. Only the perception pipeline changes between conditions (dashed arrows); the brain, the program API, the robot and the judge stay the same.}
 \label{fig:overview}
 \end{figure}
@@ -187,7 +192,7 @@ We use six LIBERO-Pro tasks for which ASPIRE ships a hand-written program (Table
 \begin{table}[H]
 \centering
 \small
-\begin{tabular}{lll}
+\begin{tabular}{ll>{\raggedright\arraybackslash}p{8.2cm}}
 \toprule
 Task & LIBERO-Pro suite (id) & Instruction \\
 \midrule
@@ -315,19 +320,17 @@ Figure~\ref{fig:simperc} shows the first perception call of the soup task. LIBER
 \begin{table}[H]
 \centering
 \small
-\begin{tabular}{lccl}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.9cm}cc>{\raggedright\arraybackslash}p{7.6cm}}
 \toprule
 Task (pairs) & Classical & SAM 3 & What happened \\
 \midrule
 Cup into square (2) & 0/2 & 2/2 & Classical never found the tape square (and once took the robot's hand for the cup). \\
 Capsule into dark cup (1) & 1/1 & 1/1 & Both succeeded. With SAM 3 the capsule rests in the lid's opening. \\
 Capsule into white mug (1) & 0/1 & 1/1 & Classical took another white object, 0.8~m away, for the mug. \\
-Capsule into mug, mug into square (2) & 0/2 & 0/2 & Classical: square not found. SAM 3: capsule into the mug 2/2, \\
- & & & \quad then the mug's grasp or two-arm handoff failed. \\
-Capsule into square (3) & 0/3 & 0/3 & Classical: square not found. SAM 3: out of reach; wrong object \\
- & & & \quad (bug in our matching code, fixed); result hidden under the hand. \\
+Capsule into mug, then mug into square (2) & 0/2 & 0/2 & Classical: square not found. SAM 3: capsule into the mug 2/2, then the mug's grasp or two-arm handoff failed. \\
+Capsule into square (3) & 0/3 & 0/3 & Classical: square not found. SAM 3: out of reach; wrong object (bug in our matching code, fixed); result hidden under the hand. \\
 \midrule
-Perception returned the intended objects & \realCvP/\realCvN & \realSamP/\realSamN & Fisher's $p = \realFisherPerc$ \\
+Found the intended objects & \realCvP/\realCvN & \realSamP/\realSamN & Fisher's $p = \realFisherPerc$ \\
 Task completed & \realCvK/\realCvN & \realSamK/\realSamN & Fisher's $p = \realFisherTask$ \\
 \bottomrule
 \end{tabular}
