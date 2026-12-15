@@ -1,115 +1,205 @@
-# Code as policy: does segmentation (SAM 3) help?
+<h1 align="center">
+    Giving Code-as-Policy Robots Better Eyes
+</h1>
+<p align="center">
+    <em>Does SAM 3 make a code-as-policy robot succeed more often than classical image processing?</em>
+</p>
+<p align="center">
+    <a href="#the-question">Question</a> •
+    <a href="#results">Results</a> •
+    <a href="#whats-in-the-repo">Repo</a> •
+    <a href="#episodes">Episodes</a> •
+    <a href="#running-it">Running it</a> •
+    <a href="#limitations">Limitations</a> •
+    <a href="#references">References</a>
+</p>
 
-Computer vision and image processing final project. A program written by a model (code as policy) does a
-manipulation task; we measure task success **with SAM 3 segmentation and without it**, on two platforms:
-
-| | Sim | Real arm |
-|---|---|---|
-| Robot | Franka in LIBERO-Pro (ASPIRE) | OpenArm (bimanual, torso ZED camera) |
-| Brain (writes the program) | Gemini | Claude (programs in `real/tasks/`) |
-| With SAM 3 | SAM 3 text-prompted masks | SAM 3 text-prompted masks + depth |
-| Without SAM | Gemini points, region growing on depth and colour edges | classic CV: HSV colour thresholds, height above the table, connected components; tape found with a top-hat and contour holes |
-| Judge | LIBERO's goal check | tracked object inside the tape square (SAM 3 reference before the run), a person can override |
-
-Every episode lands in `episodes/<id>/`: `video.mp4`, `perception/*.jpg` (what the program saw), `program.py`,
-`log.txt`, `result.json`.
-
-## Benchmark page
-
-```bash
-~/workspace/aspire/local/start_services.sh   # SAM 3 :8114, PyRoki :8116
-./start.sh                                   # http://127.0.0.1:8300/   (./stop.sh to stop)
-```
-
-From a laptop: `ssh -N -L 8300:127.0.0.1:8300 <user>@<spark>` (run on the laptop), then open http://127.0.0.1:8300/.
-The page shows the success rate per platform and perception, runs sim episodes (one task or the whole benchmark,
-N seeds, SAM 3 / no SAM / both) with the camera and perception live, and lists every episode with its video.
-
-## Real arm
-
-```bash
-./py.sh -m real.run --task capsule_square --perception sam3      # or --perception classic
-./py.sh -m real.run --task capsule_square --perception sam3 --dry   # perceive + record, post no step
-```
-
-Needs the live server :8010 and the planner (`skill_runner --execute`) from `~/workspace/robot-guide-3d`. The program
-never drives the motors: `move()` posts a step to :8010, the planner plans it, and **a person approves it on the live
-page with the e-stop at hand**. The planner reaches x < 0.55 m only, so the goal is put inside the square's near part.
+<p align="center">
+    Seydou DIALLO · Computer Vision and Image Processing, final project · DAUST · Professor: Dr. Guindo · December 2026
+</p>
 
 ---
 
-# Earlier studies (sim only, CLI)
+## The question
 
-## Run it (detailed page: `./py.sh -m fp.server_full` on :8301)
+In *code as policy*, a language model reads an instruction ("put the orange capsule inside the taped square"),
+writes a short program, and the robot runs it. The program calls functions like `find("orange capsule")`, and
+each of those calls hides a computer vision pipeline. If the robot sees the wrong thing, a correct program still fails.
 
-Needs ASPIRE's local build in `~/workspace/aspire` (its `.venv-libero`) and its services (SAM 3 on :8114,
-PyRoki on :8116): `~/workspace/aspire/local/start_services.sh`.
-The model is Gemini (`FP_MODEL`, default `gemini-3.5-flash`). Its key is read from
-`~/workspace/.secrets/gemini.env` (`GEMINI_API_KEY`) and never written to a run folder.
+So we kept the program side the same and changed only the eyes:
+
+| Pipeline | How it finds an object |
+|----------|------------------------|
+| **SAM 3** | Text prompt → instance masks with a score, then depth → 3D position |
+| **Classical CV** | Colour thresholds (HSV), height above the table, edges, region growing, morphology, connected components; the taped square with a top-hat and contour holes |
+
+We ran it on two robots:
+
+| | Simulation | Real robot |
+|---|---|---|
+| Robot | Franka in LIBERO-Pro, through NVIDIA's ASPIRE | OpenArm (two arms), ZED Mini camera on the torso |
+| Who writes the program | Gemini | Claude |
+| Pipeline without SAM | Gemini points at the object, region growing on depth and colour edges | Classical CV only, parameters written in the program |
+| Judge | The simulator's goal check | Is the object where it should be? (checked on the video too) |
+
+> [!NOTE]
+> On the real robot the program never drives the motors. `move()` sends a step to the robot's server, and a
+> motion planner turns it into a pick and place checked for collisions before it runs.
+
+---
+
+## Results
+
+The full write-up is in [`report/main.pdf`](report/main.pdf) and the slides in
+[`presentation/presentation.pptx`](presentation/presentation.pptx).
+
+### Simulation
+
+| | SAM 3 | Without SAM |
+|---|---|---|
+| Gemini writes the program (6 tasks × 3 seeds) | 3/18 | 2/18 |
+| ASPIRE's hand-written programs (only perception changes) | 6/18 | 6/18 |
+| Time per perception call | 1.8 s | 4.9 s |
+
+No perception call failed in either condition. Every failure happened during motion: unreachable poses, grasps
+closing next to the object. With hand-written programs, both pipelines had the same outcome on every task.
+In these simple scenes, the program decides success, not the eyes.
+
+### Real robot
+
+9 pairs of episodes on 5 tasks. In each pair the classical pipeline ran first, then SAM 3, on the same scene.
+
+| Task | Classical | SAM 3 |
+|------|-----------|-------|
+| Cup into square (2 pairs) | 0/2 | 2/2 |
+| Capsule into dark cup | 1/1 | 1/1 |
+| Capsule into white mug | 0/1 | 1/1 |
+| Capsule into mug, then mug into square (2 pairs) | 0/2 | 0/2 |
+| Capsule into square (3 pairs) | 0/3 | 0/3 |
+| **Found the right objects** | **1/9** | **9/9** (Fisher p = 0.0004) |
+| **Task completed** | **1/9** | **4/9** (Fisher p = 0.29) |
+
+The perception gap is clear. The classical pipeline lost the faint tape square under the room's light, and it
+can't tell one white object from another: asked for "the white mug", it picked another white object 0.8 m away.
+For saturated objects (the orange capsule, the dark cup) it was as precise as SAM 3.
+
+The task gap is not significant with 9 episodes. Every SAM 3 failure came after perception: an object out of
+reach, a grasp that missed, a two-arm handoff that dropped the mug.
+
+> [!TIP]
+> The short version: better eyes pay off when the scene is hard (similar objects, occlusion) **and** the
+> program can actually carry out the motion. In easy scenes any pipeline is enough.
+
+---
+
+## What's in the repo
+
+| Path | What it is |
+|------|------------|
+| `report/` | The report: `main.tex` (LaTeX, compiles on Overleaf), `main.pdf`, figures, bibliography |
+| `presentation/` | The slides (`presentation.pptx`, slide images, the two videos played on slide 12) |
+| `episodes/` | Every recorded episode, sim and real (see below) |
+| `fp/` | Simulation side: one episode, perception backends, image preprocessing, Gemini calls, experiments, the web page |
+| `real/` | Real-robot side: perception (`perceive.py`), the robot client (`robot.py`), the episode runner (`run.py`) |
+| `real/tasks/` | The programs Claude wrote for the real robot, one file per task |
+| `programs/` | ASPIRE's hand-written LIBERO programs (Apache-2.0, NVIDIA), used as the fixed-program baseline |
+| `results/` | Batch results for the fixed-program experiment (`fixed_sam_vs_nosam`) and an early smoke test |
+| `runs/` | Raw ASPIRE run folders behind the sim episodes (traces, keyframes, videos) |
+| `web/` | The benchmark page |
+
+---
+
+## Episodes
+
+Each episode has its own folder, `episodes/<platform>-<task>-<perception>-<date>/`:
+
+| File | Contents |
+|------|----------|
+| `video.mp4` | The camera during the episode (on the real robot, with the latest perception call in a corner) |
+| `perception/*.jpg` | Each perception call drawn over the image it received: masks, boxes, scores |
+| `program.py` | The program that ran |
+| `log.txt` | What happened, step by step |
+| `result.json` | Task, perception, success, failure reason, timings |
+
+Good ones to watch:
+- `sim-wine_cabinet-sam3-s1-*`: Gemini's program puts the wine bottle on the cabinet.
+- `real-capsule_mug-sam3-*`: the left arm drops the capsule into the white mug.
+- `real-capsule_mug-classic-*`: the classical pipeline picks the wrong white object.
+
+---
+
+## Running it
+
+> [!IMPORTANT]
+> This depends on things outside the repo: a local build of NVIDIA's ASPIRE with LIBERO-Pro and its SAM 3 and
+> PyRoki services for the simulation, and the lab's robot server and motion planner for the real arm.
+> The Gemini API key goes in `.env` as `GEMINI_API_KEY` (never commit it).
+
+### Benchmark page
 
 ```bash
-./start.sh                 # the live page on http://127.0.0.1:8300/ (./stop.sh to stop)
+./start.sh        # http://127.0.0.1:8300/    (./stop.sh to stop)
 ```
 
-From a laptop: `ssh -N -L 8300:127.0.0.1:8300 <user>@<spark>`, then open http://127.0.0.1:8300/.
+The page shows success rates per platform and pipeline, runs simulated episodes with the camera and perception
+live, and lists every episode with its video.
 
-On the page: pick a scene, write the prompt (or use ASPIRE's own program), choose what the model sees, the
-perception backend and the preprocessing chain, then **Run**. While it runs you see the scene and wrist cameras,
-and every perception call drawn over the image perception actually received: masks, boxes, labels, scores. The
-tabs show the program, each perception call (query, masks, score, time, PSNR), the log, the episode videos and
-the experiments.
-
-One episode from the command line:
+### One simulated episode
 
 ```bash
-./py.sh -m fp.episode --run-id try1 --task soup_basket --seed 1 --mode llm --llm-image marked --backend sam3 --pre noise:20
+./py.sh -m fp.episode --run-id try1 --task soup_basket --seed 1 --mode llm --backend sam3
 ```
 
-## Experiments
+`--mode fixed` runs ASPIRE's hand-written program instead of asking Gemini for one.
+
+### Batch experiments
 
 ```bash
-./py.sh -m fp.experiment --study preprocessing --seeds 1-5       # RQ1: 11 conditions x 6 tasks x 5 seeds
-./py.sh -m fp.experiment --study sam_vs_nosam  --seeds 1-5       # RQ2: 3 backends x {clean, noise:40}
-./py.sh -m fp.experiment --study llm_input     --seeds 1-3       # RQ3: model sees none / raw / marked
-./py.sh -m fp.experiment --name custom --conditions "fixed/sam3/none,fixed/sam3/dark:0.3+clahe" --tasks soup_basket --seeds 1-10
+./py.sh -m fp.experiment --study sam_vs_nosam --seeds 1-3
+./py.sh -m fp.analyze results/<name>      # summary table and plots
 ```
 
-A condition is `mode/backend/preprocessing[/llm_image]`. Episodes already done are skipped, so a stopped
-experiment resumes. Each episode takes about 15-40 s; `--workers 2` runs two at once (SAM 3 is shared).
-Output in `results/<name>/`:
+Episodes already done are skipped, so a stopped experiment picks up where it left off.
 
-- `runs.csv`: one row per episode;
-- `summary.csv`: success rate with a 95% Wilson interval, perception calls and failures per episode, first-call
-  mask score, segmentation time, PSNR of the processed image;
-- `by_task.csv`, `success_rate.png`, `by_task.png`, `score_vs_psnr.png`.
+### Real robot
 
-`./py.sh -m fp.analyze results/<name>` redoes the summary and plots.
+```bash
+./py.sh -m real.run --task capsule_mug --perception sam3        # or --perception classic
+./py.sh -m real.run --task capsule_mug --perception sam3 --dry  # perceive and record, no motion
+```
 
-## How it works
+Tasks: `capsule_square`, `cup_square`, `capsule_cup`, `capsule_mug`, `capsule_mug_square` (and a few more in
+`real/tasks/`). The arms only reach the near part of the table (about x < 0.55 m), so put objects within reach.
 
-| File | What it does |
-|---|---|
-| `fp/episode.py` | one episode: ASPIRE's `run_program` with three hooks (no change to ASPIRE's code): its SAM 3 client is replaced by the study's provider, its video writer also feeds the live view, and in model mode the program is written right after the scene is reset, from what the camera sees |
-| `fp/perception.py` | the study's provider: preprocess, segment (SAM 3, model box + GrabCut, model point + region growing), log and draw each call |
-| `fp/preprocess.py` | the image operations (OpenCV), chained with `+`, deterministic per seed; image statistics and PSNR |
-| `fp/annotate.py` | masks, contours, boxes, labels and numbered marks over an image |
-| `fp/llm.py` | Gemini: writing the program, pointing, boxes, listing the objects a task needs |
-| `fp/server.py`, `web/index.html` | the live page |
-| `fp/experiment.py`, `fp/analyze.py` | batch runs and statistics |
-| `programs/` | ASPIRE's hand-written LIBERO programs (Apache-2.0, NVIDIA), the fixed-program baseline |
-| `runs/<id>/` | per episode: `result.json`, `events.jsonl`, `program.py`, `perception/*.jpg`, ASPIRE's run folder (videos, trace) |
+---
 
-Only perception sees the processed image: the simulator, the robot and the recorded videos keep the raw render.
-Depth is not processed.
+## Limitations
 
-## Things to know for the report
+- **Few episodes.** 18 per condition in simulation, 9 per condition on the real robot. Only large differences show up.
+- **Easy simulated scenes.** One well-separated target, so both pipelines see well enough. Clutter and look-alike
+  objects are where the gap should appear.
+- **Different baselines.** In simulation, the pipeline without SAM still uses Gemini to point; on the real robot
+  it is classical processing only.
+- **Real-robot design.** One table, one lighting condition, classical always ran first, objects placed by hand.
+  Some early failures came from the setup or from our own code, not from the pipelines.
+- **Judge.** The real-robot check uses SAM 3 as its reference. It's applied the same way to both pipelines, and
+  we checked every verdict on the video.
 
-- The six tasks are the ones ASPIRE ships a program for. In fixed mode only perception changes, which isolates
-  RQ1 and RQ2. In model mode the program itself also varies from run to run.
-- The seed picks LIBERO's saved initial layout, so the same seed gives the same object positions. The `*_swap`
-  suites of LIBERO-Pro also vary object textures, and those can differ between runs of the same seed.
-- The no-SAM backends also use the model, as the detector, so RQ2 compares segmentation methods given a
-  language-grounded location, not "vision against no vision".
-- Model calls cost tokens: RQ3 and the no-SAM backends call Gemini for every episode or perception call.
-- Model-written programs run inside ASPIRE's restricted executor (an allowlist of API functions, no imports),
-  in simulation only.
+---
+
+## References
+
+- Liang et al., [Code as Policies](https://arxiv.org/abs/2209.07753) (2022)
+- Carion et al., [SAM 3: Segment Anything with Concepts](https://arxiv.org/abs/2511.16719) (2025)
+- Lu et al., [ASPIRE: Agentic Skills Discovery for Robotics](https://arxiv.org/abs/2607.00272) (2026)
+- Zhou et al., [LIBERO-PRO](https://arxiv.org/abs/2510.03827) (2025)
+- Enactic, [OpenArm](https://openarm.dev)
+- Gonzalez and Woods, *Digital Image Processing*, 4th ed. (2018)
+
+The full bibliography is in the report.
+
+---
+
+<p align="center">
+    DAUST · Computer Vision and Image Processing · 2026
+</p>
