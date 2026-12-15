@@ -1,0 +1,12 @@
+open_gripper: True None
+localize bottle: True None
+move pre_grasp: True None
+move grasp: True None
+close gripper: True None
+lift step: True None
+lift step: True None
+lift step: True None
+lift step: True None
+localize rack: True None
+move high wp: True None
+move above rack: False ik_failed: PyRoki solution exceeds the public pose residual limits

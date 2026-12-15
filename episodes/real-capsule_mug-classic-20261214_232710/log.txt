@@ -1,0 +1,10 @@
+[   0.0s] start, perception = classic
+[   0.0s] reference (SAM 3, judge only): object <'orange coffee capsule' via sam3: pos (0.494, -0.015, 0.994) top 2.0 cm, size 1.9 x 2.0 cm, score 0.20>, zone None
+[   0.1s] find 'orange coffee capsule': <'orange coffee capsule' via classic: pos (0.494, -0.015, 0.994) top 2.0 cm, size 1.4 x 1.6 cm, score 0.86>
+[   0.2s] find 'white mug': <'white mug' via classic: pos (0.743, -0.507, 0.984) top 9.0 cm, size 9.3 x 10.2 cm, score 1.00>
+[   0.2s] step 21 queued (capsule-brown-55, 0.2 cm from the program's estimate): waiting for plan and approval
+[   0.2s] step 21 queued
+[   0.5s] step 21 planning
+[   4.2s] step 21 refused: the left arm cannot put it down there with the hand tilted 35° from pointing down: it gets within 49 cm and 17°; the right arm cannot either: the right arm cannot put it down there with the hand tilted 20° from pointing down: it gets within 28 cm and 10°
+[  11.3s] judge: capsule seen 30 cm from the mug's centre
+[  11.3s] verdict: FAILURE (object capsule-brown-55 at [0.493, -0.016, 0.988], zone None)

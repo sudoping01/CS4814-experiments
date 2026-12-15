@@ -1,0 +1,75 @@
+{
+ "id": "sim-wine_rack-nosam-s2-20261214_111634",
+ "platform": "sim",
+ "brain": "gemini",
+ "task": "wine_rack",
+ "instruction": "Put the wine bottle on the rack",
+ "perception": "nosam",
+ "backend": "vlm_region",
+ "preprocessing": "none",
+ "seed": 2,
+ "started": "2026-12-14 11:16:34",
+ "status": "finished",
+ "success": false,
+ "judge": "auto: LIBERO goal check",
+ "failure": "motion / task not achieved: program_completed",
+ "duration_s": 76.4,
+ "program_error": null,
+ "perception_calls": [
+  {
+   "i": 0,
+   "call": "text",
+   "query": "wine bottle",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 1609,
+   "error": null,
+   "t_pre_s": 0.0001,
+   "t_seg_s": 3.8501,
+   "img": {
+    "mean": 126.5019580078125,
+    "contrast": 43.73893175924216,
+    "sharpness": 248.75061079477666
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1337,
+   "vlm_point": [
+    391.2,
+    270.3
+   ]
+  },
+  {
+   "i": 1,
+   "call": "text",
+   "query": "wooden rack",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 1711,
+   "error": null,
+   "t_pre_s": 0.0001,
+   "t_seg_s": 5.4782,
+   "img": {
+    "mean": 126.8224462890625,
+    "contrast": 43.89268499384374,
+    "sharpness": 253.62552734031692
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1591,
+   "vlm_point": [
+    215.2,
+    255.5
+   ]
+  }
+ ],
+ "llm_s": 49.8,
+ "llm_tokens": 25487,
+ "termination_reason": "program_completed",
+ "sim_steps": 278,
+ "run": "20261214_111517_wine_rack_nosam_s2"
+}

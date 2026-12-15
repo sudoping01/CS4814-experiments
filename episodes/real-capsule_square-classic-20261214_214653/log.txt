@@ -1,0 +1,6 @@
+[   0.0s] start, perception = classic
+[   0.0s] reference (SAM 3, judge only): object <'orange coffee capsule' via sam3: pos (0.465, -0.007, 0.996) top 1.8 cm, size 1.7 x 2.0 cm, score 0.10>, zone <'square of masking tape on the table' via sam3: pos (0.607, 0.199, 0.993) top 0.0 cm, size 19.5 x 20.8 cm, score 0.85>
+[   0.1s] find 'orange coffee capsule': <'orange coffee capsule' via classic: pos (0.464, -0.007, 0.996) top 1.8 cm, size 1.2 x 1.7 cm, score 0.78>
+[   0.2s] find 'square of masking tape on the table': not found 
+[   0.2s] cannot see the capsule or the square: stop
+[   2.2s] verdict: FAILURE (object capsule-brown-6 at [0.463, -0.008, 0.989], zone [0.6074001342166637, 0.19937581885304123, 0.9931703712026345])

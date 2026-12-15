@@ -1,0 +1,75 @@
+{
+ "id": "sim-microwave-nosam-s3-20261214_113256",
+ "platform": "sim",
+ "brain": "gemini",
+ "task": "microwave",
+ "instruction": "close the microwave",
+ "perception": "nosam",
+ "backend": "vlm_region",
+ "preprocessing": "none",
+ "seed": 3,
+ "started": "2026-12-14 11:32:56",
+ "status": "finished",
+ "success": false,
+ "judge": "auto: LIBERO goal check",
+ "failure": "motion / task not achieved: program_completed",
+ "duration_s": 71.9,
+ "program_error": null,
+ "perception_calls": [
+  {
+   "i": 0,
+   "call": "text",
+   "query": "microwave door",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 4500,
+   "error": null,
+   "t_pre_s": 0.0003,
+   "t_seg_s": 5.0736,
+   "img": {
+    "mean": 111.782587890625,
+    "contrast": 72.25571389834214,
+    "sharpness": 385.12814714664825
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1495,
+   "vlm_point": [
+    490.4,
+    197.6
+   ]
+  },
+  {
+   "i": 1,
+   "call": "text",
+   "query": "microwave",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 934,
+   "error": null,
+   "t_pre_s": 0.0003,
+   "t_seg_s": 3.2197,
+   "img": {
+    "mean": 111.782587890625,
+    "contrast": 72.25571389834214,
+    "sharpness": 385.12814714664825
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1406,
+   "vlm_point": [
+    604.0,
+    298.5
+   ]
+  }
+ ],
+ "llm_s": 54.0,
+ "llm_tokens": 15432,
+ "termination_reason": "program_completed",
+ "sim_steps": 12,
+ "run": "20261214_113144_microwave_nosam_s3"
+}

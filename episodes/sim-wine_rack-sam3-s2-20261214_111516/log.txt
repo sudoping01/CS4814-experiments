@@ -1,0 +1,11 @@
+open: True
+localize bottle: True
+pregrasp: True
+grasp move: False
+close: True
+lift: True
+localize rack: True
+above rack: False
+place: False
+release: True
+retreat: False

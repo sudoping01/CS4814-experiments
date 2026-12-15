@@ -1,0 +1,7 @@
+close gripper: True None
+localize door: True None
+move pre_push: False timeout: final trajectory waypoint did not converge
+move contact: True None
+move push1: True None
+move push2: True None
+move push3: True None

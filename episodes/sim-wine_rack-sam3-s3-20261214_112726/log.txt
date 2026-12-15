@@ -1,0 +1,4 @@
+open_gripper: True None
+localize_bottle: True None
+move_pregrasp: True None
+move_grasp: False timeout: final trajectory waypoint did not converge

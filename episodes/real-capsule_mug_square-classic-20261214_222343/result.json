@@ -1,0 +1,95 @@
+{
+ "id": "real-capsule_mug_square-classic-20261214_222343",
+ "platform": "real",
+ "brain": "claude",
+ "task": "capsule_mug_square",
+ "instruction": "Put the orange capsule in the white mug, then the mug inside the taped square",
+ "perception": "classic",
+ "dry_run": false,
+ "approved_by": "claude (auto, plan ok)",
+ "started": "2026-12-14 22:23:43",
+ "status": "finished",
+ "success": false,
+ "judge": "auto: tracked object inside the SAM 3 tape square",
+ "duration_s": 9.2,
+ "program_error": null,
+ "perception_calls": [
+  {
+   "i": 0,
+   "query": "orange coffee capsule",
+   "method": "classic",
+   "found": true,
+   "error": null,
+   "ms": 71,
+   "score": 0.1875,
+   "pos": [
+    0.46677482452522623,
+    0.01739279332237018,
+    0.9963118130449613
+   ],
+   "size": [
+    0.010485584219850963,
+    0.005270796184151516
+   ],
+   "top": 0.01297345372300805
+  },
+  {
+   "i": 1,
+   "query": "white mug",
+   "method": "classic",
+   "found": true,
+   "error": null,
+   "ms": 59,
+   "score": 1.0,
+   "pos": [
+    0.7432629927735648,
+    -0.5070211403938278,
+    0.9841070446763998
+   ],
+   "size": [
+    0.09301316682930227,
+    0.10555469004462509
+   ],
+   "top": 0.09020492288065175
+  },
+  {
+   "i": 2,
+   "query": "square of masking tape on the table",
+   "method": "classic",
+   "found": false,
+   "error": null,
+   "ms": 68,
+   "score": null,
+   "pos": null,
+   "size": null,
+   "top": null
+  }
+ ],
+ "steps": [],
+ "n_steps": 0,
+ "failure": "perception: not found",
+ "reference": {
+  "object": [
+   0.5263235134647528,
+   -0.05671951693826859,
+   0.9939158938432908
+  ],
+  "zone": {
+   "pos": [
+    0.6065644945780101,
+    0.20069868618694803,
+    0.993190952155916
+   ],
+   "size": [
+    0.19622868340652144,
+    0.21023353345703655
+   ]
+  },
+  "object_id": "object-43",
+  "final": [
+   0.5352,
+   -0.0555,
+   0.987
+  ]
+ }
+}

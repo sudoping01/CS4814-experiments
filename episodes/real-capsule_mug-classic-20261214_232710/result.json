@@ -1,0 +1,101 @@
+{
+ "id": "real-capsule_mug-classic-20261214_232710",
+ "platform": "real",
+ "brain": "claude",
+ "task": "capsule_mug",
+ "instruction": "Put the orange capsule in the white mug (standing in the taped square)",
+ "perception": "classic",
+ "dry_run": false,
+ "approved_by": "claude (auto, plan ok)",
+ "started": "2026-12-14 23:27:10",
+ "status": "finished",
+ "success": false,
+ "judge": "auto: task.judge (SAM 3)",
+ "duration_s": 16.8,
+ "program_error": null,
+ "perception_calls": [
+  {
+   "i": 0,
+   "query": "orange coffee capsule",
+   "method": "classic",
+   "found": true,
+   "error": null,
+   "ms": 55,
+   "score": 0.8625,
+   "pos": [
+    0.494288436372062,
+    -0.014520728002489911,
+    0.9940533787062326
+   ],
+   "size": [
+    0.013652481003233907,
+    0.016195536446083618
+   ],
+   "top": 0.020142714216015194
+  },
+  {
+   "i": 1,
+   "query": "white mug",
+   "method": "classic",
+   "found": true,
+   "error": null,
+   "ms": 47,
+   "score": 1.0,
+   "pos": [
+    0.7427779052196852,
+    -0.506706188859214,
+    0.9844913670644108
+   ],
+   "size": [
+    0.0926310038246545,
+    0.10206627344877606
+   ],
+   "top": 0.09016993362625747
+  }
+ ],
+ "steps": [
+  {
+   "id": 21,
+   "text": "Put the orange capsule in the white mug (standing in the taped square)",
+   "object": "capsule-brown-55",
+   "to": [
+    0.7842,
+    -0.5489,
+    0.9984
+   ],
+   "status": "refused",
+   "why": "the left arm cannot put it down there with the hand tilted 35\u00b0 from pointing down: it gets within 49 cm and 17\u00b0; the right arm cannot either: the right arm cannot put it down there with the hand tilted 20\u00b0 from pointing down: it gets within 28 cm and 10\u00b0",
+   "plan": {
+    "version": 24,
+    "skill": "reach_planner/1",
+    "kind": "planner",
+    "complete": true,
+    "ok": false,
+    "why": "the left arm cannot put it down there with the hand tilted 35\u00b0 from pointing down: it gets within 49 cm and 17\u00b0; the right arm cannot either: the right arm cannot put it down there with the hand tilted 20\u00b0 from pointing down: it gets within 28 cm and 10\u00b0",
+    "arm": "left",
+    "grasp": null,
+    "duration_s": 3.7,
+    "warnings": [],
+    "note": null,
+    "turn_deg": null,
+    "fail_i": 111
+   }
+  }
+ ],
+ "n_steps": 1,
+ "failure": "perception: wrong object. Classic colour threshold took another white thing at (0.74, -0.51) for the white mug (true mug at 0.57, 0.28); the planner refused to drop there, nothing moved",
+ "reference": {
+  "object": [
+   0.4942708200187961,
+   -0.015221607322620349,
+   0.994028349840709
+  ],
+  "zone": null,
+  "object_id": "capsule-brown-55",
+  "final": [
+   0.4933,
+   -0.0156,
+   0.9883
+  ]
+ }
+}

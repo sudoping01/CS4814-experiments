@@ -125,11 +125,16 @@ def sam3_masks(rgb, query, url=SAM3, timeout=60):
     return sorted(res, key=lambda r: -r[1])
 
 
+SAM3_MIN_SCORE = 0.01
+
+
 def find_sam3(fr: Frame, query, flat=False) -> Thing | None:
     t = time.time()
     masks = sam3_masks(fr.rgb, query)
     ms = (time.time() - t) * 1000
     for m, s in masks:
+        if s < SAM3_MIN_SCORE:   # near-zero masks are noise (absent object); a real capsule scored 0.02
+            continue
         th = to_thing(fr, m, query, "sam3", s, ms, flat)
         if th is not None:
             return th

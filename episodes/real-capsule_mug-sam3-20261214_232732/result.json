@@ -1,0 +1,100 @@
+{
+ "id": "real-capsule_mug-sam3-20261214_232732",
+ "platform": "real",
+ "brain": "claude",
+ "task": "capsule_mug",
+ "instruction": "Put the orange capsule in the white mug (standing in the taped square)",
+ "perception": "sam3",
+ "dry_run": false,
+ "approved_by": "claude (auto, plan ok)",
+ "started": "2026-12-14 23:27:32",
+ "status": "finished",
+ "success": true,
+ "judge": "auto: task.judge (SAM 3)",
+ "duration_s": 55.6,
+ "program_error": null,
+ "perception_calls": [
+  {
+   "i": 0,
+   "query": "orange coffee capsule",
+   "method": "sam3",
+   "found": true,
+   "error": null,
+   "ms": 3826,
+   "score": 0.25,
+   "pos": [
+    0.49434208249252826,
+    -0.015362492005282039,
+    0.9940573912652984
+   ],
+   "size": [
+    0.018380156760799404,
+    0.019525880201136114
+   ],
+   "top": 0.019832265787401455
+  },
+  {
+   "i": 1,
+   "query": "white mug",
+   "method": "sam3",
+   "found": true,
+   "error": null,
+   "ms": 1528,
+   "score": 0.8671875,
+   "pos": [
+    0.5654811186884623,
+    0.27217512805966965,
+    0.9932181694915293
+   ],
+   "size": [
+    0.07264733322216788,
+    0.06835623395147969
+   ],
+   "top": 0.08385990721367734
+  }
+ ],
+ "steps": [
+  {
+   "id": 22,
+   "text": "Put the orange capsule in the white mug (standing in the taped square)",
+   "object": "capsule-brown-55",
+   "to": [
+    0.5731,
+    0.2906,
+    1.0753
+   ],
+   "status": "finished",
+   "why": null,
+   "plan": {
+    "version": 25,
+    "skill": "reach_planner/1",
+    "kind": "planner",
+    "complete": true,
+    "ok": true,
+    "why": null,
+    "arm": "left",
+    "grasp": "top",
+    "duration_s": 25.4,
+    "warnings": [
+     "it is only 2 cm tall: the fingertips grip it just above the surface",
+     "carried 9 cm above the highest surface on the way"
+    ],
+    "note": null,
+    "turn_deg": 0,
+    "fail_i": null
+   }
+  }
+ ],
+ "n_steps": 1,
+ "failure": null,
+ "reference": {
+  "object": [
+   0.49440018904631877,
+   -0.015380472533170824,
+   0.9940456635349514
+  ],
+  "zone": null,
+  "object_id": "capsule-brown-55",
+  "final": null
+ }
+}

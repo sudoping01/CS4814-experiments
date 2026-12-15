@@ -1,0 +1,114 @@
+{
+ "id": "real-cup_square-sam3-20261214_231607",
+ "platform": "real",
+ "brain": "claude",
+ "task": "cup_square",
+ "instruction": "Put the black cup inside the taped square",
+ "perception": "sam3",
+ "dry_run": false,
+ "approved_by": "claude (auto, plan ok)",
+ "started": "2026-12-14 23:16:07",
+ "status": "finished",
+ "success": true,
+ "judge": "auto: tracked object inside the SAM 3 tape square",
+ "duration_s": 52.7,
+ "program_error": null,
+ "perception_calls": [
+  {
+   "i": 0,
+   "query": "black cup",
+   "method": "sam3",
+   "found": true,
+   "error": null,
+   "ms": 3833,
+   "score": 0.91796875,
+   "pos": [
+    0.4958476620761472,
+    -0.027298957792026873,
+    0.9954150693579862
+   ],
+   "size": [
+    0.06506796823372574,
+    0.06410727956187413
+   ],
+   "top": 0.14356245407002388
+  },
+  {
+   "i": 1,
+   "query": "square of masking tape on the table",
+   "method": "sam3",
+   "found": true,
+   "error": null,
+   "ms": 1504,
+   "score": 0.890625,
+   "pos": [
+    0.609008203023798,
+    0.20010938891670874,
+    0.9935773320364791
+   ],
+   "size": [
+    0.18982078065229357,
+    0.20392740256809166
+   ],
+   "top": 0.0
+  }
+ ],
+ "steps": [
+  {
+   "id": 15,
+   "text": "Put the black cup inside the taped square",
+   "object": "object-203",
+   "to": [
+    0.5390978126976512,
+    0.20010938891670874,
+    0.9935773320364791
+   ],
+   "status": "finished",
+   "why": null,
+   "plan": {
+    "version": 18,
+    "skill": "reach_planner/1",
+    "kind": "planner",
+    "complete": true,
+    "ok": true,
+    "why": null,
+    "arm": "left",
+    "grasp": "side",
+    "duration_s": 19.27,
+    "warnings": [
+     "the arm stays above its resting place: lying down there would touch the object",
+     "carried 5 cm above the highest surface on the way"
+    ],
+    "note": null,
+    "turn_deg": 38,
+    "fail_i": null
+   }
+  }
+ ],
+ "n_steps": 1,
+ "failure": null,
+ "reference": {
+  "object": [
+   0.49580372249336013,
+   -0.027321297533357575,
+   0.9953500348938802
+  ],
+  "zone": {
+   "pos": [
+    0.6088778521458797,
+    0.2005915560405646,
+    0.9934404660390801
+   ],
+   "size": [
+    0.19149556945561774,
+    0.20496655485961535
+   ]
+  },
+  "object_id": "object-203",
+  "final": [
+   0.5602,
+   0.1926,
+   0.9894
+  ]
+ }
+}

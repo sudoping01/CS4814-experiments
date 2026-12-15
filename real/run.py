@@ -18,14 +18,14 @@ from .robot import Robot, _get
 
 ROOT = Path(__file__).resolve().parent.parent
 EPISODES = ROOT / "episodes"
-TASKS = ("capsule_square", "mug_square")
+TASKS = ("capsule_square", "mug_square", "capsule_mug_square", "cup_square", "capsule_cup", "capsule_mug", "blue_square", "white_to_blue_spot", "blue_to_white_spot")
 
 
 def reference(task):
     """Before the run: where the object and the zone are, by SAM 3 (for judging only)."""
     fr = P.grab()
     obj = P.find_sam3(fr, task.OBJECT["query"])
-    zone = P.find_sam3(fr, task.ZONE["query"], flat=True)
+    zone = P.find_sam3(fr, task.ZONE["query"], flat=True) if task.ZONE else None
     return fr, obj, zone
 
 
@@ -41,6 +41,8 @@ def main():
     ap.add_argument("--task", choices=TASKS, required=True)
     ap.add_argument("--perception", choices=("sam3", "classic"), required=True)
     ap.add_argument("--id", default=None)
+    ap.add_argument("--auto-approve", action="store_true",
+                    help="approve plans the planner marks ok (nobody at the live page); recorded in result.json")
     ap.add_argument("--dry", action="store_true", help="perceive and record, post no step (nothing moves)")
     a = ap.parse_args()
     task = importlib.import_module(f"real.tasks.{a.task}")
@@ -49,7 +51,7 @@ def main():
     d.mkdir(parents=True, exist_ok=False)
     shutil.copy(Path(task.__file__), d / "program.py")
     res = {"id": eid, "platform": "real", "brain": "claude", "task": a.task, "instruction": task.TEXT,
-           "perception": a.perception, "dry_run": a.dry, "started": time.strftime("%Y-%m-%d %H:%M:%S"), "status": "running"}
+           "perception": a.perception, "dry_run": a.dry, "approved_by": "claude (auto, plan ok)" if a.auto_approve else "person (live page)", "started": time.strftime("%Y-%m-%d %H:%M:%S"), "status": "running"}
     (d / "result.json").write_text(json.dumps(res, indent=1))
     t0 = time.time()
     fr, ref_obj, ref_zone = reference(task)
@@ -58,7 +60,7 @@ def main():
         o = tracked(ref_obj.pos)
         obj_id = o["id"] if o else None
     err = None
-    with Robot(d, a.perception, dry=a.dry) as r:
+    with Robot(d, a.perception, dry=a.dry, auto_approve=a.auto_approve) as r:
         r.say(f"reference (SAM 3, judge only): object {ref_obj!r}, zone {ref_zone!r}")
         try:
             task.run(r)
@@ -70,11 +72,19 @@ def main():
         final = None
         if obj_id:
             final = next((o for o in _get("/objects")["objects"] if o["id"] == obj_id), None)
-        inside = bool(final and ref_zone and Robot.contains(ref_zone, final["pos"]))
+        if hasattr(task, "judge"):                       # a task with its own success test (no zone)
+            inside, why_j = task.judge(P, P.grab())
+            r.say(f"judge: {why_j}")
+        else:
+            inside = bool(final and ref_zone and Robot.contains(ref_zone, final["pos"]))
+        if inside and hasattr(task, "check"):
+            ok2, why2 = task.check(P, P.grab(), final["pos"])
+            r.say(f"extra check: {why2}")
+            inside = inside and ok2
         r.say(f"verdict: {'SUCCESS' if inside else 'FAILURE'} (object {obj_id} at "
               f"{[round(v, 3) for v in final['pos']] if final else None}, zone {ref_zone.pos if ref_zone else None})")
     moved = [s for s in r.steps]
-    res.update({"status": "finished", "success": inside, "judge": "auto: tracked object inside the SAM 3 tape square",
+    res.update({"status": "finished", "success": inside, "judge": "auto: " + ("task.judge (SAM 3)" if hasattr(task, "judge") else "tracked object inside the SAM 3 tape square"),
                 "duration_s": round(time.time() - t0, 1), "program_error": err, "perception_calls": r.calls,
                 "steps": moved, "n_steps": len(moved),
                 "failure": None if inside else (

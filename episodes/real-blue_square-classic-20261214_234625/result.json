@@ -1,0 +1,76 @@
+{
+ "id": "real-blue_square-classic-20261214_234625",
+ "platform": "real",
+ "brain": "claude",
+ "task": "blue_square",
+ "instruction": "Put the blue cup inside the taped square",
+ "perception": "classic",
+ "dry_run": false,
+ "approved_by": "claude (auto, plan ok)",
+ "started": "2026-12-14 23:46:25",
+ "status": "finished",
+ "success": false,
+ "judge": "auto: tracked object inside the SAM 3 tape square",
+ "duration_s": 9.0,
+ "program_error": null,
+ "perception_calls": [
+  {
+   "i": 0,
+   "query": "black cup",
+   "method": "classic",
+   "found": true,
+   "error": null,
+   "ms": 109,
+   "score": 1.0,
+   "pos": [
+    0.4649988225296232,
+    -0.15510230347707774,
+    0.9952150672610639
+   ],
+   "size": [
+    0.05852882444905627,
+    0.08319419731359333
+   ],
+   "top": 0.2483126197444177
+  },
+  {
+   "i": 1,
+   "query": "square of masking tape on the table",
+   "method": "classic",
+   "found": false,
+   "error": null,
+   "ms": 60,
+   "score": null,
+   "pos": null,
+   "size": null,
+   "top": null
+  }
+ ],
+ "steps": [],
+ "n_steps": 0,
+ "failure": "perception: not found",
+ "reference": {
+  "object": [
+   0.5077850272256881,
+   -0.0165741685877449,
+   0.9949065286501153
+  ],
+  "zone": {
+   "pos": [
+    0.6088401984367218,
+    0.19763968980045965,
+    0.9933982343179089
+   ],
+   "size": [
+    0.19531996483100633,
+    0.20621867272963323
+   ]
+  },
+  "object_id": "object-321",
+  "final": [
+   0.5068,
+   -0.0149,
+   0.9881
+  ]
+ }
+}

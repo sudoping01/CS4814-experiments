@@ -1,0 +1,76 @@
+{
+ "id": "real-capsule_square-classic-20261214_214504",
+ "platform": "real",
+ "brain": "claude",
+ "task": "capsule_square",
+ "instruction": "Put the orange capsule inside the taped square",
+ "perception": "classic",
+ "dry_run": false,
+ "approved_by": "claude (auto, plan ok)",
+ "started": "2026-12-14 21:45:04",
+ "status": "finished",
+ "success": false,
+ "judge": "auto: tracked object inside the SAM 3 tape square",
+ "duration_s": 10.0,
+ "program_error": null,
+ "perception_calls": [
+  {
+   "i": 0,
+   "query": "orange coffee capsule",
+   "method": "classic",
+   "found": true,
+   "error": null,
+   "ms": 60,
+   "score": 1.0,
+   "pos": [
+    0.4947730306402855,
+    0.0036079165497394637,
+    0.9952571481920097
+   ],
+   "size": [
+    0.01153789033298469,
+    0.01725710397914092
+   ],
+   "top": 0.0738271349179918
+  },
+  {
+   "i": 1,
+   "query": "square of masking tape on the table",
+   "method": "classic",
+   "found": false,
+   "error": null,
+   "ms": 59,
+   "score": null,
+   "pos": null,
+   "size": null,
+   "top": null
+  }
+ ],
+ "steps": [],
+ "n_steps": 0,
+ "failure": "perception: not found",
+ "reference": {
+  "object": [
+   0.4934893726406974,
+   0.0030022123611562106,
+   0.9952672923439592
+  ],
+  "zone": {
+   "pos": [
+    0.6071197703193653,
+    0.2005112045850342,
+    0.9933991795328901
+   ],
+   "size": [
+    0.1923999764118729,
+    0.20816392057967106
+   ]
+  },
+  "object_id": "object-138",
+  "final": [
+   0.4863,
+   0.0027,
+   0.988
+  ]
+ }
+}

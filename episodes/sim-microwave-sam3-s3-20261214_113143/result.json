@@ -1,0 +1,65 @@
+{
+ "id": "sim-microwave-sam3-s3-20261214_113143",
+ "platform": "sim",
+ "brain": "gemini",
+ "task": "microwave",
+ "instruction": "close the microwave",
+ "perception": "sam3",
+ "backend": "sam3",
+ "preprocessing": "none",
+ "seed": 3,
+ "started": "2026-12-14 11:31:43",
+ "status": "finished",
+ "success": false,
+ "judge": "auto: LIBERO goal check",
+ "failure": "motion / task not achieved: program_completed",
+ "duration_s": 71.5,
+ "program_error": null,
+ "perception_calls": [
+  {
+   "i": 0,
+   "call": "text",
+   "query": "microwave door",
+   "backend": "sam3",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 5,
+   "score": 0.3984375,
+   "area_px": 13810,
+   "error": null,
+   "t_pre_s": 0.0006,
+   "t_seg_s": 2.291,
+   "img": {
+    "mean": 111.78259033203125,
+    "contrast": 72.25571159118145,
+    "sharpness": 385.1282399200858
+   },
+   "psnr_db": null
+  },
+  {
+   "i": 1,
+   "call": "text",
+   "query": "microwave",
+   "backend": "sam3",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 5,
+   "score": 0.3828125,
+   "area_px": 61219,
+   "error": null,
+   "t_pre_s": 0.0001,
+   "t_seg_s": 1.1592,
+   "img": {
+    "mean": 111.78259033203125,
+    "contrast": 72.25571159118145,
+    "sharpness": 385.1282399200858
+   },
+   "psnr_db": null
+  }
+ ],
+ "llm_s": 54.8,
+ "llm_tokens": 16123,
+ "termination_reason": "program_completed",
+ "sim_steps": 154,
+ "run": "20261214_113031_microwave_sam3_s3"
+}

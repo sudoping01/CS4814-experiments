@@ -1,0 +1,20 @@
+{
+ "conditions": [
+  "fixed/sam3/none",
+  "fixed/vlm_region/none"
+ ],
+ "tasks": [
+  "soup_basket",
+  "open_drawer",
+  "wine_cabinet",
+  "wine_rack",
+  "bowl_drawer",
+  "microwave"
+ ],
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "started": "2026-12-14 11:33:03"
+}

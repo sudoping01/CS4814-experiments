@@ -1,0 +1,65 @@
+{
+ "id": "sim-soup_basket-sam3-s3-20261214_112149",
+ "platform": "sim",
+ "brain": "gemini",
+ "task": "soup_basket",
+ "instruction": "Pick the alphabet soup and place it in the basket",
+ "perception": "sam3",
+ "backend": "sam3",
+ "preprocessing": "none",
+ "seed": 3,
+ "started": "2026-12-14 11:21:49",
+ "status": "finished",
+ "success": false,
+ "judge": "auto: LIBERO goal check",
+ "failure": "motion / task not achieved: program_completed",
+ "duration_s": 48.8,
+ "program_error": null,
+ "perception_calls": [
+  {
+   "i": 0,
+   "call": "text",
+   "query": "alphabet soup",
+   "backend": "sam3",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 5,
+   "score": 0.1259765625,
+   "area_px": 3059,
+   "error": null,
+   "t_pre_s": 0.0002,
+   "t_seg_s": 1.5945,
+   "img": {
+    "mean": 138.34904296875,
+    "contrast": 37.26369898144042,
+    "sharpness": 290.62132702326187
+   },
+   "psnr_db": null
+  },
+  {
+   "i": 1,
+   "call": "text",
+   "query": "basket",
+   "backend": "sam3",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 5,
+   "score": 0.89453125,
+   "area_px": 12024,
+   "error": null,
+   "t_pre_s": 0.0004,
+   "t_seg_s": 2.0817,
+   "img": {
+    "mean": 138.8634765625,
+    "contrast": 37.49615057095963,
+    "sharpness": 321.9215542830885
+   },
+   "psnr_db": null
+  }
+ ],
+ "llm_s": 21.0,
+ "llm_tokens": 11655,
+ "termination_reason": "program_completed",
+ "sim_steps": 596,
+ "run": "20261214_112100_soup_basket_sam3_s3"
+}

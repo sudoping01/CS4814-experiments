@@ -1,0 +1,12 @@
+open_gripper: True None
+localize_bowl: True None
+move_pregrasp: True None
+move_grasp: False timeout: final trajectory waypoint did not converge
+localize_drawer: True None
+localize_cabinet: True None
+move_above_drawer: True None
+move_place_drawer: False timeout: final trajectory waypoint did not converge
+open_gripper_release: True None
+retract_after_place: True None
+close_fist_for_push: True None
+move_pre_push: False timeout: final trajectory waypoint did not converge

@@ -1,0 +1,15 @@
+open_gripper: True None
+localize_bowl: True None
+pre_grasp_bowl: True None
+grasp_bowl: False timeout: final trajectory waypoint did not converge
+lift_bowl_0: True None
+lift_bowl_1: True None
+lift_bowl_2: True None
+lift_bowl_3: True None
+localize_drawer: True None
+above_drawer: True None
+in_drawer: False timeout: final trajectory waypoint did not converge
+clear_drawer: True None
+localize_handle: True None
+close_gripper_push: True None
+approach_push: False ik_failed: PyRoki solution exceeds the public pose residual limits

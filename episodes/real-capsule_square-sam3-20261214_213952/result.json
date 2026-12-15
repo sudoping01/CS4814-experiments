@@ -1,0 +1,111 @@
+{
+ "id": "real-capsule_square-sam3-20261214_213952",
+ "platform": "real",
+ "brain": "claude",
+ "task": "capsule_square",
+ "instruction": "Put the orange capsule inside the taped square",
+ "perception": "sam3",
+ "dry_run": false,
+ "approved_by": "claude (auto, plan ok)",
+ "started": "2026-12-14 21:39:52",
+ "status": "finished",
+ "success": false,
+ "judge": "auto: tracked object inside the SAM 3 tape square",
+ "duration_s": 17.4,
+ "program_error": null,
+ "perception_calls": [
+  {
+   "i": 0,
+   "query": "orange coffee capsule",
+   "method": "sam3",
+   "found": true,
+   "error": null,
+   "ms": 1467,
+   "score": 0.1318359375,
+   "pos": [
+    0.5803880002956296,
+    -0.023659846747768665,
+    0.9925750148525404
+   ],
+   "size": [
+    0.017096198813135288,
+    0.02148976038340411
+   ],
+   "top": 0.017575675917983126
+  },
+  {
+   "i": 1,
+   "query": "square of masking tape on the table",
+   "method": "sam3",
+   "found": true,
+   "error": null,
+   "ms": 4031,
+   "score": 0.828125,
+   "pos": [
+    0.6059914113810027,
+    0.20196963936446777,
+    0.9935252342056227
+   ],
+   "size": [
+    0.19633127071666956,
+    0.20573298034980003
+   ],
+   "top": 0.0
+  }
+ ],
+ "steps": [
+  {
+   "id": 4,
+   "text": "Put the orange capsule inside the taped square",
+   "object": "capsule-brown",
+   "to": [
+    0.5378257760226679,
+    0.20196963936446777,
+    0.9935252342056227
+   ],
+   "status": "refused",
+   "why": "neither arm can reach it where it stands (0.58, -0.03; the arms reach to about x 0.50-0.55 in the middle, less at the sides): the right arm cannot reach it with the hand pointing down: it gets within 6 cm and 3\u00b0; the left arm cannot either: the left arm cannot reach it with the hand pointing down: it gets within 8 cm and 4\u00b0",
+   "plan": {
+    "version": 4,
+    "skill": "reach_planner/1",
+    "kind": "planner",
+    "complete": true,
+    "ok": false,
+    "why": "neither arm can reach it where it stands (0.58, -0.03; the arms reach to about x 0.50-0.55 in the middle, less at the sides): the right arm cannot reach it with the hand pointing down: it gets within 6 cm and 3\u00b0; the left arm cannot either: the left arm cannot reach it with the hand pointing down: it gets within 8 cm and 4\u00b0",
+    "arm": "right",
+    "grasp": null,
+    "duration_s": 3.17,
+    "warnings": [],
+    "note": null,
+    "turn_deg": null,
+    "fail_i": 95
+   }
+  }
+ ],
+ "n_steps": 1,
+ "failure": "motion: refused",
+ "reference": {
+  "object": [
+   0.5803756558496186,
+   -0.02369392990726732,
+   0.9924999757238491
+  ],
+  "zone": {
+   "pos": [
+    0.6063070030921883,
+    0.20207512179858486,
+    0.9934167160190303
+   ],
+   "size": [
+    0.19760677487050726,
+    0.20702626551322273
+   ]
+  },
+  "object_id": "capsule-brown",
+  "final": [
+   0.5795,
+   -0.0252,
+   0.9862
+  ]
+ }
+}

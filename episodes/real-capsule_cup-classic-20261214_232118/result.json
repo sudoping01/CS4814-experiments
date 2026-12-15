@@ -1,0 +1,105 @@
+{
+ "id": "real-capsule_cup-classic-20261214_232118",
+ "platform": "real",
+ "brain": "claude",
+ "task": "capsule_cup",
+ "instruction": "Put the orange capsule in the black cup",
+ "perception": "classic",
+ "dry_run": false,
+ "approved_by": "claude (auto, plan ok)",
+ "started": "2026-12-14 23:21:18",
+ "status": "finished",
+ "success": true,
+ "judge": "person (on site): the capsule went into the cup; it was taken back out by hand before the automatic check, which then saw it on the table",
+ "duration_s": 56.2,
+ "program_error": null,
+ "perception_calls": [
+  {
+   "i": 0,
+   "query": "orange coffee capsule",
+   "method": "classic",
+   "found": true,
+   "error": null,
+   "ms": 75,
+   "score": 1.0,
+   "pos": [
+    0.4802910911529704,
+    -0.014748922639459304,
+    0.9947777635643196
+   ],
+   "size": [
+    0.015278290495809643,
+    0.0162835509700501
+   ],
+   "top": 0.019738177307120873
+  },
+  {
+   "i": 1,
+   "query": "black cup",
+   "method": "classic",
+   "found": true,
+   "error": null,
+   "ms": 103,
+   "score": 1.0,
+   "pos": [
+    0.46102170468458237,
+    0.41810021046934465,
+    0.9974672143652876
+   ],
+   "size": [
+    0.06285466547860791,
+    0.04107222457267884
+   ],
+   "top": 0.16058046520341918
+  }
+ ],
+ "steps": [
+  {
+   "id": 17,
+   "text": "Put the orange capsule in the black cup",
+   "object": "capsule-brown-40",
+   "to": [
+    0.4602,
+    0.4217,
+    1.1587
+   ],
+   "status": "finished",
+   "why": null,
+   "plan": {
+    "version": 20,
+    "skill": "reach_planner/1",
+    "kind": "planner",
+    "complete": true,
+    "ok": true,
+    "why": null,
+    "arm": "left",
+    "grasp": "top",
+    "duration_s": 27.03,
+    "warnings": [
+     "it is only 2 cm tall: the fingertips grip it just above the surface",
+     "carried 8 cm above the highest surface on the way"
+    ],
+    "note": null,
+    "turn_deg": 0,
+    "fail_i": null
+   }
+  }
+ ],
+ "n_steps": 1,
+ "failure": null,
+ "reference": {
+  "object": [
+   0.4805673192352115,
+   -0.016001984568954113,
+   0.9948025938539558
+  ],
+  "zone": null,
+  "object_id": "capsule-brown-40",
+  "final": [
+   0.4894,
+   -0.0079,
+   0.9891
+  ]
+ },
+ "success_auto": false
+}

@@ -1,0 +1,65 @@
+{
+ "id": "sim-open_drawer-sam3-s2-20261214_111202",
+ "platform": "sim",
+ "brain": "gemini",
+ "task": "open_drawer",
+ "instruction": "Open the middle layer of the drawer",
+ "perception": "sam3",
+ "backend": "sam3",
+ "preprocessing": "none",
+ "seed": 2,
+ "started": "2026-12-14 11:12:02",
+ "status": "finished",
+ "success": false,
+ "judge": "auto: LIBERO goal check",
+ "failure": "motion / task not achieved: program_completed",
+ "duration_s": 60.5,
+ "program_error": null,
+ "perception_calls": [
+  {
+   "i": 0,
+   "call": "text",
+   "query": "middle drawer handle",
+   "backend": "sam3",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 5,
+   "score": 0.162109375,
+   "area_px": 427,
+   "error": null,
+   "t_pre_s": 0.0001,
+   "t_seg_s": 1.2404,
+   "img": {
+    "mean": 126.491591796875,
+    "contrast": 43.671945690968855,
+    "sharpness": 259.6008939979018
+   },
+   "psnr_db": null
+  },
+  {
+   "i": 1,
+   "call": "text",
+   "query": "drawer",
+   "backend": "sam3",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 5,
+   "score": 0.0908203125,
+   "area_px": 29918,
+   "error": null,
+   "t_pre_s": 0.0001,
+   "t_seg_s": 2.3448,
+   "img": {
+    "mean": 126.35364013671875,
+    "contrast": 43.795874550219295,
+    "sharpness": 256.3674983633994
+   },
+   "psnr_db": null
+  }
+ ],
+ "llm_s": 39.1,
+ "llm_tokens": 13507,
+ "termination_reason": "program_completed",
+ "sim_steps": 279,
+ "run": "20261214_111102_open_drawer_sam3_s2"
+}

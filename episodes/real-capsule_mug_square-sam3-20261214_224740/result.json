@@ -1,0 +1,185 @@
+{
+ "id": "real-capsule_mug_square-sam3-20261214_224740",
+ "platform": "real",
+ "brain": "claude",
+ "task": "capsule_mug_square",
+ "instruction": "Put the orange capsule in the white mug, then the mug inside the taped square",
+ "perception": "sam3",
+ "dry_run": false,
+ "approved_by": "claude (auto, plan ok)",
+ "started": "2026-12-14 22:47:40",
+ "status": "finished",
+ "success": false,
+ "judge": "auto: tracked object inside the SAM 3 tape square",
+ "duration_s": 107.7,
+ "program_error": null,
+ "perception_calls": [
+  {
+   "i": 0,
+   "query": "orange coffee capsule",
+   "method": "sam3",
+   "found": true,
+   "error": null,
+   "ms": 3210,
+   "score": 0.07568359375,
+   "pos": [
+    0.4776397503109807,
+    0.01062940589912707,
+    0.995799558497613
+   ],
+   "size": [
+    0.016905722725390426,
+    0.021228565630059176
+   ],
+   "top": 0.017132443731281657
+  },
+  {
+   "i": 1,
+   "query": "white mug",
+   "method": "sam3",
+   "found": true,
+   "error": null,
+   "ms": 1837,
+   "score": 0.96875,
+   "pos": [
+    0.5320877328446092,
+    -0.07742969429817498,
+    0.993446726493153
+   ],
+   "size": [
+    0.08762677172317562,
+    0.06257344391608975
+   ],
+   "top": 0.07958525926646448
+  },
+  {
+   "i": 2,
+   "query": "square of masking tape on the table",
+   "method": "sam3",
+   "found": true,
+   "error": null,
+   "ms": 3535,
+   "score": 0.890625,
+   "pos": [
+    0.6078441868853244,
+    0.19774579635604428,
+    0.9930651715073449
+   ],
+   "size": [
+    0.1923680478284443,
+    0.20060475084499252
+   ],
+   "top": 0.0
+  },
+  {
+   "i": 3,
+   "query": "white mug",
+   "method": "sam3",
+   "found": true,
+   "error": null,
+   "ms": 1250,
+   "score": 0.95703125,
+   "pos": [
+    0.5298301564239238,
+    -0.06632945493671305,
+    0.993308383714766
+   ],
+   "size": [
+    0.06900053718457572,
+    0.061821118296462974
+   ],
+   "top": 0.08180097273280806
+  }
+ ],
+ "steps": [
+  {
+   "id": 10,
+   "text": "Put the orange capsule in the white mug",
+   "object": "capsule-brown-36",
+   "to": [
+    0.548,
+    -0.0803,
+    1.0719
+   ],
+   "status": "finished",
+   "why": null,
+   "plan": {
+    "version": 11,
+    "skill": "reach_planner/1",
+    "kind": "planner",
+    "complete": true,
+    "ok": true,
+    "why": null,
+    "arm": "right",
+    "grasp": "top",
+    "duration_s": 20.6,
+    "warnings": [
+     "it is only 2 cm tall: the fingertips grip it just above the surface",
+     "carried 8 cm above the highest surface on the way"
+    ],
+    "note": null,
+    "turn_deg": 0,
+    "fail_i": null
+   }
+  },
+  {
+   "id": 11,
+   "text": "Put the white mug inside the taped square",
+   "object": "object-101",
+   "to": [
+    0.5366601629711022,
+    0.19774579635604428,
+    0.9930651715073449
+   ],
+   "status": "failed",
+   "why": "the right hand closed on nothing at 8.3 s (gripper 0.22, 0.22 planned: the object was not between the fingers); planned again: neither arm can reach it where it stands (0.61, -0.03; the arms reach to about x 0.50-0.55 in the middle, less at the sides): the right arm cannot reach it with the hand tilted 20\u00b0 from pointing down: it gets within 6 cm and 3\u00b0; the left arm cannot either: the left arm cannot reach it with the hand pointing down: it gets within 9 cm and 7\u00b0",
+   "plan": {
+    "version": 14,
+    "skill": "reach_planner/1",
+    "kind": "planner",
+    "complete": true,
+    "ok": false,
+    "why": "the right hand closed on nothing at 8.3 s (gripper 0.22, 0.22 planned: the object was not between the fingers); planned again: neither arm can reach it where it stands (0.61, -0.03; the arms reach to about x 0.50-0.55 in the middle, less at the sides): the right arm cannot reach it with the hand tilted 20\u00b0 from pointing down: it gets within 6 cm and 3\u00b0; the left arm cannot either: the left arm cannot reach it with the hand pointing down: it gets within 9 cm and 7\u00b0",
+    "arm": "right",
+    "grasp": null,
+    "duration_s": 3.77,
+    "warnings": [
+     "retry 2 of 2: the right hand closed on nothing at 8.3 s (gripper 0.22, 0.22 planned: the object was not between the fingers); it backed off and planned again from where the cameras see the object now"
+    ],
+    "note": null,
+    "turn_deg": null,
+    "fail_i": 113
+   }
+  }
+ ],
+ "n_steps": 2,
+ "failure": "mug into square: the right hand closed on nothing twice (grasp missed the mug; each try pushed it farther, to x 0.61, out of reach). Capsule into mug succeeded (seen inside the mug).",
+ "reference": {
+  "object": [
+   0.5321585227226926,
+   -0.0774188648730144,
+   0.993373165141991
+  ],
+  "zone": {
+   "pos": [
+    0.6076685132679625,
+    0.19762844857966647,
+    0.9930704024641092
+   ],
+   "size": [
+    0.19200755106599143,
+    0.20004904194080125
+   ]
+  },
+  "object_id": "object-101",
+  "final": [
+   0.6151,
+   -0.0187,
+   0.9853
+  ]
+ },
+ "subgoals": {
+  "capsule_in_mug": true,
+  "mug_in_square": false
+ }
+}

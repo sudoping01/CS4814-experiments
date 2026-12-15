@@ -135,12 +135,68 @@ def real_perception_figure(numbers):
     numbers["real_perception"] = {"sam3": [repr(t) for t in sam], "classic": [repr(t) for t in cla]}
 
 
+REAL_TASKS = {"cup_square": "Cup into square", "capsule_cup": "Capsule into dark cup",
+              "capsule_mug": "Capsule into white mug",
+              "capsule_mug_square": "Capsule into mug, mug into square", "capsule_square": "Capsule into square"}
+
+
+def real_tasks(numbers):
+    """Real-robot episodes (not dry runs): task success and whether perception returned the intended objects.
+    Perception counts as wrong when the episode's failure is a perception failure (not found or wrong object)."""
+    rows = [json.load(open(f)) for f in sorted(glob.glob(str(ROOT / "episodes/real-*/result.json")))]
+    rows = [r for r in rows if not r.get("dry_run")]
+    for r in rows:                       # "blue cup" and "black cup" are the same dark tumbler: one task, two pairs
+        if r["task"] == "blue_square":
+            r["task"] = "cup_square"
+    out = {"by_task": {}, "episodes": []}
+    for t in REAL_TASKS:
+        for p in ("sam3", "classic"):
+            R = [r for r in rows if r["task"] == t and r["perception"] == p]
+            if R:
+                out["by_task"][f"{t}/{p}"] = {"n": len(R), "success": sum(r.get("success") is True for r in R),
+                                              "failures": [r.get("failure") or r.get("note") for r in R]}
+    for p in ("sam3", "classic"):
+        R = [r for r in rows if r["perception"] == p]
+        perc = [not (r.get("failure") or "").startswith("perception") for r in R]
+        out[p] = {"n": len(R), "success": sum(r.get("success") is True for r in R), "perception_ok": sum(perc)}
+    s, c = out["sam3"], out["classic"]
+    out["fisher_success"] = fisher_two_sided(s["success"], s["n"] - s["success"], c["success"], c["n"] - c["success"])
+    out["fisher_perception"] = fisher_two_sided(s["perception_ok"], s["n"] - s["perception_ok"],
+                                                c["perception_ok"], c["n"] - c["perception_ok"])
+    out["episodes"] = [{k: r.get(k) for k in ("id", "task", "perception", "success", "failure", "note", "judge")} for r in rows]
+    numbers["real_tasks"] = out
+
+
+def video_strip(episode, times, path, labels):
+    """A row of frames from an episode's video, for the report."""
+    cap = cv2.VideoCapture(str(ROOT / "episodes" / episode / "video.mp4"))
+    fps = cap.get(cv2.CAP_PROP_FPS) or 10
+    frames = []
+    for t in times:
+        cap.set(cv2.CAP_PROP_POS_FRAMES, int(t * fps))
+        ok, f = cap.read()
+        if ok:
+            f = cv2.resize(f, (640, int(640 * f.shape[0] / f.shape[1])))
+            cv2.rectangle(f, (0, f.shape[0] - 34), (f.shape[1], f.shape[0]), (255, 255, 255), -1)
+            cv2.putText(f, labels[len(frames)], (10, f.shape[0] - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (40, 40, 40), 2)
+            frames.append(f)
+    if frames:
+        gap = np.full((frames[0].shape[0], 10, 3), 255, np.uint8)
+        row = [frames[0]]
+        for f in frames[1:]:
+            row += [gap, f]
+        cv2.imwrite(str(path), np.hstack(row))
+
+
 def main():
     nf = ROOT / "report" / "numbers.json"
     numbers = json.loads(nf.read_text()) if nf.exists() else {}
     sim_llm(numbers)
     sim_fixed(numbers)
     sim_perception_figure()
+    real_tasks(numbers)
+    video_strip("real-capsule_mug-sam3-20261214_232732", [3, 15, 27, 42], OUT / "real_capsule_mug.png",
+                ["1  start", "2  grasp the capsule", "3  over the mug", "4  done, back"])
     if "--real" in sys.argv:
         real_perception_figure(numbers)
     nf.write_text(json.dumps(numbers, indent=1, default=float))

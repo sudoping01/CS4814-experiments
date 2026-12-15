@@ -1,0 +1,13 @@
+open_gripper: True None
+found alphabet soup: True
+approach: True None
+descend: True None
+close_gripper: True None
+lift step: True None
+lift step: True None
+lift step: True None
+found basket: True
+above basket: False timeout: final trajectory waypoint did not converge
+lower into basket: True None
+release: True None
+retreat: True None

@@ -1,0 +1,110 @@
+{
+ "id": "real-capsule_square-sam3-20261214_214514",
+ "platform": "real",
+ "brain": "claude",
+ "task": "capsule_square",
+ "instruction": "Put the orange capsule inside the taped square",
+ "perception": "sam3",
+ "dry_run": false,
+ "approved_by": "claude (auto, plan ok)",
+ "started": "2026-12-14 21:45:14",
+ "status": "finished",
+ "success": false,
+ "judge": "auto: tracked object inside the SAM 3 tape square",
+ "duration_s": 49.1,
+ "program_error": null,
+ "perception_calls": [
+  {
+   "i": 0,
+   "query": "orange coffee capsule",
+   "method": "sam3",
+   "found": true,
+   "error": null,
+   "ms": 1712,
+   "score": 0.078125,
+   "pos": [
+    0.49346603116725984,
+    0.00291324402652014,
+    0.9951742492575424
+   ],
+   "size": [
+    0.021888623636636295,
+    0.02363219675396122
+   ],
+   "top": 0.07383454042876574
+  },
+  {
+   "i": 1,
+   "query": "square of masking tape on the table",
+   "method": "sam3",
+   "found": true,
+   "error": null,
+   "ms": 3515,
+   "score": 0.86328125,
+   "pos": [
+    0.6072933330449328,
+    0.2006613471167578,
+    0.9932808268442884
+   ],
+   "size": [
+    0.19297519411122155,
+    0.2088528285729933
+   ],
+   "top": 0.0
+  }
+ ],
+ "steps": [
+  {
+   "id": 5,
+   "text": "Put the orange capsule inside the taped square",
+   "object": "object-138",
+   "to": [
+    0.5408057359893221,
+    0.2006613471167578,
+    0.9932808268442884
+   ],
+   "status": "finished",
+   "why": null,
+   "plan": {
+    "version": 5,
+    "skill": "reach_planner/1",
+    "kind": "planner",
+    "complete": true,
+    "ok": true,
+    "why": null,
+    "arm": "left",
+    "grasp": "top",
+    "duration_s": 20.83,
+    "warnings": [
+     "carried 12 cm above the highest surface on the way"
+    ],
+    "note": null,
+    "turn_deg": 0,
+    "fail_i": null
+   }
+  }
+ ],
+ "n_steps": 1,
+ "failure": "wrong object moved: the capsule lay on a box, merged into it in the object layer; the program matched the box by position, the arm moved the box and the capsule fell off",
+ "reference": {
+  "object": [
+   0.49347336828784943,
+   0.0030193688282508374,
+   0.9952089085643964
+  ],
+  "zone": {
+   "pos": [
+    0.607275122264816,
+    0.20064589517163145,
+    0.9933504689115717
+   ],
+   "size": [
+    0.19189334667321822,
+    0.20768328152891516
+   ]
+  },
+  "object_id": "object-138",
+  "final": null
+ },
+ "note": "arm ran the full plan safely; a person moved the box and mug after the step finished"
+}

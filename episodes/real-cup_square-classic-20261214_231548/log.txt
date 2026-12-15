@@ -1,0 +1,6 @@
+[   0.0s] start, perception = classic
+[   0.0s] reference (SAM 3, judge only): object <'black cup' via sam3: pos (0.496, -0.027, 0.995) top 14.4 cm, size 6.5 x 6.4 cm, score 0.92>, zone <'square of masking tape on the table' via sam3: pos (0.610, 0.200, 0.993) top 0.0 cm, size 18.6 x 20.1 cm, score 0.92>
+[   0.2s] find 'black cup': <'black cup' via classic: pos (0.496, -0.028, 0.995) top 14.4 cm, size 6.5 x 6.2 cm, score 1.00>
+[   0.3s] find 'square of masking tape on the table': not found 
+[   0.3s] cannot see the cup or the square: stop
+[   2.3s] verdict: FAILURE (object object-203 at [0.492, -0.027, 0.989], zone [0.6100433198505211, 0.1996289572615162, 0.9933949075436844])

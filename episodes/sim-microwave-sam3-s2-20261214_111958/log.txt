@@ -1,0 +1,8 @@
+close_gripper: True None
+localize door: True
+approach_above: False ik_failed: PyRoki solution exceeds the public pose residual limits
+approach_height: False ik_failed: PyRoki solution exceeds the public pose residual limits
+push_step_0: False terminated: episode ended before trajectory execution completed
+push_step_1: False terminated: episode ended before trajectory execution completed
+push_step_2: False terminated: episode ended before trajectory execution completed
+push_step_3: False terminated: episode ended before trajectory execution completed

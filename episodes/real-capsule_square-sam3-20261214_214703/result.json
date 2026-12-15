@@ -1,0 +1,110 @@
+{
+ "id": "real-capsule_square-sam3-20261214_214703",
+ "platform": "real",
+ "brain": "claude",
+ "task": "capsule_square",
+ "instruction": "Put the orange capsule inside the taped square",
+ "perception": "sam3",
+ "dry_run": false,
+ "approved_by": "claude (auto, plan ok)",
+ "started": "2026-12-14 21:47:03",
+ "status": "finished",
+ "success": null,
+ "judge": "auto: tracked object inside the SAM 3 tape square",
+ "duration_s": 46.2,
+ "program_error": null,
+ "perception_calls": [
+  {
+   "i": 0,
+   "query": "orange coffee capsule",
+   "method": "sam3",
+   "found": true,
+   "error": null,
+   "ms": 1855,
+   "score": 0.11572265625,
+   "pos": [
+    0.46506520415035046,
+    -0.006922745059336684,
+    0.9959151283607075
+   ],
+   "size": [
+    0.01683314061841462,
+    0.019839199657624377
+   ],
+   "top": 0.01810387191267006
+  },
+  {
+   "i": 1,
+   "query": "square of masking tape on the table",
+   "method": "sam3",
+   "found": true,
+   "error": null,
+   "ms": 3722,
+   "score": 0.85546875,
+   "pos": [
+    0.6073986567712591,
+    0.19948950904229373,
+    0.993306937792818
+   ],
+   "size": [
+    0.1952946734793488,
+    0.2078610733877051
+   ],
+   "top": 0.0
+  }
+ ],
+ "steps": [
+  {
+   "id": 6,
+   "text": "Put the orange capsule inside the taped square",
+   "object": "capsule-brown-6",
+   "to": [
+    0.5397513200315848,
+    0.19948950904229373,
+    0.993306937792818
+   ],
+   "status": "finished",
+   "why": null,
+   "plan": {
+    "version": 6,
+    "skill": "reach_planner/1",
+    "kind": "planner",
+    "complete": true,
+    "ok": true,
+    "why": null,
+    "arm": "left",
+    "grasp": "top",
+    "duration_s": 16.43,
+    "warnings": [
+     "it is only 2 cm tall: the fingertips grip it just above the surface",
+     "carried 9 cm above the highest surface on the way"
+    ],
+    "note": null,
+    "turn_deg": 0,
+    "fail_i": null
+   }
+  }
+ ],
+ "n_steps": 1,
+ "failure": "not verified: the arm placed the capsule at (0.54, 0.20) under the left hand's home pose, out of the camera's view; no person verdict recorded",
+ "reference": {
+  "object": [
+   0.4652078783866709,
+   -0.00718385997572195,
+   0.995867690099274
+  ],
+  "zone": {
+   "pos": [
+    0.60696700297877,
+    0.19962692223638223,
+    0.9933011694075025
+   ],
+   "size": [
+    0.19639482746952108,
+    0.20825738329844626
+   ]
+  },
+  "object_id": "capsule-brown-6",
+  "final": null
+ }
+}

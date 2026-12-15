@@ -162,5 +162,263 @@
    "<'white mug' via classic: pos (0.586, 0.225, 0.991) top 4.9 cm, size 8.2 x 2.0 cm, score 1.00>",
    "None"
   ]
+ },
+ "real_tasks": {
+  "by_task": {
+   "cup_square/sam3": {
+    "n": 2,
+    "success": 2,
+    "failures": [
+     "side effect: the white mug standing in the square beside the target was pushed ~7 cm (0.56, 0.29 -> 0.63, 0.29) during the place",
+     null
+    ]
+   },
+   "cup_square/classic": {
+    "n": 2,
+    "success": 0,
+    "failures": [
+     "perception: not found",
+     "perception: not found"
+    ]
+   },
+   "capsule_cup/sam3": {
+    "n": 1,
+    "success": 1,
+    "failures": [
+     "checked on the camera: the capsule rests in the drinking opening of the cup's lid (the tumbler is closed), not down inside it"
+    ]
+   },
+   "capsule_cup/classic": {
+    "n": 1,
+    "success": 1,
+    "failures": [
+     null
+    ]
+   },
+   "capsule_mug/sam3": {
+    "n": 1,
+    "success": 1,
+    "failures": [
+     null
+    ]
+   },
+   "capsule_mug/classic": {
+    "n": 1,
+    "success": 0,
+    "failures": [
+     "perception: wrong object. Classic colour threshold took another white thing at (0.74, -0.51) for the white mug (true mug at 0.57, 0.28); the planner refused to drop there, nothing moved"
+    ]
+   },
+   "capsule_mug_square/sam3": {
+    "n": 2,
+    "success": 0,
+    "failures": [
+     "mug into square: two-arm handoff failed. The right arm lost the mug on the way to the handoff spot (it ended at x 0.59, out of reach); the left hand closed on nothing. Capsule into mug succeeded (seen inside the mug by the camera).",
+     "mug into square: the right hand closed on nothing twice (grasp missed the mug; each try pushed it farther, to x 0.61, out of reach). Capsule into mug succeeded (seen inside the mug)."
+    ]
+   },
+   "capsule_mug_square/classic": {
+    "n": 2,
+    "success": 0,
+    "failures": [
+     "perception: not found",
+     "perception: not found"
+    ]
+   },
+   "capsule_square/sam3": {
+    "n": 3,
+    "success": 0,
+    "failures": [
+     "motion: refused",
+     "wrong object moved: the capsule lay on a box, merged into it in the object layer; the program matched the box by position, the arm moved the box and the capsule fell off",
+     "not verified: the arm placed the capsule at (0.54, 0.20) under the left hand's home pose, out of the camera's view; no person verdict recorded"
+    ]
+   },
+   "capsule_square/classic": {
+    "n": 3,
+    "success": 0,
+    "failures": [
+     "perception: not found",
+     "perception: not found",
+     "perception: not found"
+    ]
+   }
+  },
+  "episodes": [
+   {
+    "id": "real-blue_square-classic-20261214_234625",
+    "task": "cup_square",
+    "perception": "classic",
+    "success": false,
+    "failure": "perception: not found",
+    "note": null,
+    "judge": "auto: tracked object inside the SAM 3 tape square"
+   },
+   {
+    "id": "real-blue_square-sam3-20261214_234636",
+    "task": "cup_square",
+    "perception": "sam3",
+    "success": true,
+    "failure": null,
+    "note": "side effect: the white mug standing in the square beside the target was pushed ~7 cm (0.56, 0.29 -> 0.63, 0.29) during the place",
+    "judge": "auto: tracked object inside the SAM 3 tape square"
+   },
+   {
+    "id": "real-capsule_cup-classic-20261214_232118",
+    "task": "capsule_cup",
+    "perception": "classic",
+    "success": true,
+    "failure": null,
+    "note": null,
+    "judge": "person (on site): the capsule went into the cup; it was taken back out by hand before the automatic check, which then saw it on the table"
+   },
+   {
+    "id": "real-capsule_cup-sam3-20261214_232226",
+    "task": "capsule_cup",
+    "perception": "sam3",
+    "success": true,
+    "failure": null,
+    "note": "checked on the camera: the capsule rests in the drinking opening of the cup's lid (the tumbler is closed), not down inside it",
+    "judge": "auto: task.judge (SAM 3)"
+   },
+   {
+    "id": "real-capsule_mug-classic-20261214_232710",
+    "task": "capsule_mug",
+    "perception": "classic",
+    "success": false,
+    "failure": "perception: wrong object. Classic colour threshold took another white thing at (0.74, -0.51) for the white mug (true mug at 0.57, 0.28); the planner refused to drop there, nothing moved",
+    "note": null,
+    "judge": "auto: task.judge (SAM 3)"
+   },
+   {
+    "id": "real-capsule_mug-sam3-20261214_232732",
+    "task": "capsule_mug",
+    "perception": "sam3",
+    "success": true,
+    "failure": null,
+    "note": null,
+    "judge": "auto: task.judge (SAM 3)"
+   },
+   {
+    "id": "real-capsule_mug_square-classic-20261214_222343",
+    "task": "capsule_mug_square",
+    "perception": "classic",
+    "success": false,
+    "failure": "perception: not found",
+    "note": null,
+    "judge": "auto: tracked object inside the SAM 3 tape square"
+   },
+   {
+    "id": "real-capsule_mug_square-classic-20261214_224731",
+    "task": "capsule_mug_square",
+    "perception": "classic",
+    "success": false,
+    "failure": "perception: not found",
+    "note": null,
+    "judge": "auto: tracked object inside the SAM 3 tape square"
+   },
+   {
+    "id": "real-capsule_mug_square-sam3-20261214_222405",
+    "task": "capsule_mug_square",
+    "perception": "sam3",
+    "success": false,
+    "failure": "mug into square: two-arm handoff failed. The right arm lost the mug on the way to the handoff spot (it ended at x 0.59, out of reach); the left hand closed on nothing. Capsule into mug succeeded (seen inside the mug by the camera).",
+    "note": null,
+    "judge": "auto: tracked object inside the SAM 3 tape square"
+   },
+   {
+    "id": "real-capsule_mug_square-sam3-20261214_224740",
+    "task": "capsule_mug_square",
+    "perception": "sam3",
+    "success": false,
+    "failure": "mug into square: the right hand closed on nothing twice (grasp missed the mug; each try pushed it farther, to x 0.61, out of reach). Capsule into mug succeeded (seen inside the mug).",
+    "note": null,
+    "judge": "auto: tracked object inside the SAM 3 tape square"
+   },
+   {
+    "id": "real-capsule_square-classic-20261214_213932",
+    "task": "capsule_square",
+    "perception": "classic",
+    "success": false,
+    "failure": "perception: not found",
+    "note": null,
+    "judge": "auto: tracked object inside the SAM 3 tape square"
+   },
+   {
+    "id": "real-capsule_square-classic-20261214_214504",
+    "task": "capsule_square",
+    "perception": "classic",
+    "success": false,
+    "failure": "perception: not found",
+    "note": null,
+    "judge": "auto: tracked object inside the SAM 3 tape square"
+   },
+   {
+    "id": "real-capsule_square-classic-20261214_214653",
+    "task": "capsule_square",
+    "perception": "classic",
+    "success": false,
+    "failure": "perception: not found",
+    "note": null,
+    "judge": "auto: tracked object inside the SAM 3 tape square"
+   },
+   {
+    "id": "real-capsule_square-sam3-20261214_213952",
+    "task": "capsule_square",
+    "perception": "sam3",
+    "success": false,
+    "failure": "motion: refused",
+    "note": null,
+    "judge": "auto: tracked object inside the SAM 3 tape square"
+   },
+   {
+    "id": "real-capsule_square-sam3-20261214_214514",
+    "task": "capsule_square",
+    "perception": "sam3",
+    "success": false,
+    "failure": "wrong object moved: the capsule lay on a box, merged into it in the object layer; the program matched the box by position, the arm moved the box and the capsule fell off",
+    "note": "arm ran the full plan safely; a person moved the box and mug after the step finished",
+    "judge": "auto: tracked object inside the SAM 3 tape square"
+   },
+   {
+    "id": "real-capsule_square-sam3-20261214_214703",
+    "task": "capsule_square",
+    "perception": "sam3",
+    "success": null,
+    "failure": "not verified: the arm placed the capsule at (0.54, 0.20) under the left hand's home pose, out of the camera's view; no person verdict recorded",
+    "note": null,
+    "judge": "auto: tracked object inside the SAM 3 tape square"
+   },
+   {
+    "id": "real-cup_square-classic-20261214_231548",
+    "task": "cup_square",
+    "perception": "classic",
+    "success": false,
+    "failure": "perception: not found",
+    "note": null,
+    "judge": "auto: tracked object inside the SAM 3 tape square"
+   },
+   {
+    "id": "real-cup_square-sam3-20261214_231607",
+    "task": "cup_square",
+    "perception": "sam3",
+    "success": true,
+    "failure": null,
+    "note": null,
+    "judge": "auto: tracked object inside the SAM 3 tape square"
+   }
+  ],
+  "sam3": {
+   "n": 9,
+   "success": 4,
+   "perception_ok": 9
+  },
+  "classic": {
+   "n": 9,
+   "success": 1,
+   "perception_ok": 1
+  },
+  "fisher_success": 0.29411764705882354,
+  "fisher_perception": 0.00041135335252982314
  }
 }

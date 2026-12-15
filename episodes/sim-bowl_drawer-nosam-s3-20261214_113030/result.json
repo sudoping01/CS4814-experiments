@@ -1,0 +1,100 @@
+{
+ "id": "sim-bowl_drawer-nosam-s3-20261214_113030",
+ "platform": "sim",
+ "brain": "gemini",
+ "task": "bowl_drawer",
+ "instruction": "put the black bowl in the bottom drawer of the cabinet and close it",
+ "perception": "nosam",
+ "backend": "vlm_region",
+ "preprocessing": "none",
+ "seed": 3,
+ "started": "2026-12-14 11:30:30",
+ "status": "finished",
+ "success": false,
+ "judge": "auto: LIBERO goal check",
+ "failure": "motion / task not achieved: program_completed",
+ "duration_s": 67.0,
+ "program_error": null,
+ "perception_calls": [
+  {
+   "i": 0,
+   "call": "text",
+   "query": "black bowl",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 111,
+   "error": null,
+   "t_pre_s": 0.0002,
+   "t_seg_s": 3.726,
+   "img": {
+    "mean": 126.1363671875,
+    "contrast": 71.527097873198,
+    "sharpness": 493.1252384774926
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1376,
+   "vlm_point": [
+    418.4,
+    263.2
+   ]
+  },
+  {
+   "i": 1,
+   "call": "text",
+   "query": "open drawer",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 4524,
+   "error": null,
+   "t_pre_s": 0.0001,
+   "t_seg_s": 3.7642,
+   "img": {
+    "mean": 125.7076513671875,
+    "contrast": 72.0752025343171,
+    "sharpness": 512.9852756690025
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1371,
+   "vlm_point": [
+    301.6,
+    279.0
+   ]
+  },
+  {
+   "i": 2,
+   "call": "text",
+   "query": "white cabinet",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 14609,
+   "error": null,
+   "t_pre_s": 0.0002,
+   "t_seg_s": 3.8526,
+   "img": {
+    "mean": 129.8906103515625,
+    "contrast": 70.551287145517,
+    "sharpness": 517.6790680214826
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1326,
+   "vlm_point": [
+    180.0,
+    243.7
+   ]
+  }
+ ],
+ "llm_s": 35.8,
+ "llm_tokens": 13809,
+ "termination_reason": "program_completed",
+ "sim_steps": 429,
+ "run": "20261214_112923_bowl_drawer_nosam_s3"
+}

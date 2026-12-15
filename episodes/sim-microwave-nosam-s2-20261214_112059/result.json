@@ -1,0 +1,50 @@
+{
+ "id": "sim-microwave-nosam-s2-20261214_112059",
+ "platform": "sim",
+ "brain": "gemini",
+ "task": "microwave",
+ "instruction": "close the microwave",
+ "perception": "nosam",
+ "backend": "vlm_region",
+ "preprocessing": "none",
+ "seed": 2,
+ "started": "2026-12-14 11:20:59",
+ "status": "finished",
+ "success": false,
+ "judge": "auto: LIBERO goal check",
+ "failure": "motion / task not achieved: program_completed",
+ "duration_s": 59.2,
+ "program_error": null,
+ "perception_calls": [
+  {
+   "i": 0,
+   "call": "text",
+   "query": "microwave door",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 5303,
+   "error": null,
+   "t_pre_s": 0.0006,
+   "t_seg_s": 4.7912,
+   "img": {
+    "mean": 109.90353271484375,
+    "contrast": 71.99098337788725,
+    "sharpness": 434.30621087493904
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1442,
+   "vlm_point": [
+    483.2,
+    225.3
+   ]
+  }
+ ],
+ "llm_s": 37.5,
+ "llm_tokens": 13285,
+ "termination_reason": "program_completed",
+ "sim_steps": 356,
+ "run": "20261214_111959_microwave_nosam_s2"
+}

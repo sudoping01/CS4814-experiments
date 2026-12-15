@@ -37,8 +37,10 @@
 \newcommand{\fixSamK}{6}\newcommand{\fixSamN}{18}\newcommand{\fixSamRate}{33.3\%}
 \newcommand{\fixNoK}{6}\newcommand{\fixNoN}{18}\newcommand{\fixNoRate}{33.3\%}
 \newcommand{\fixFisher}{1.0}
-\newcommand{\realSamK}{\tofill{k}}\newcommand{\realSamN}{\tofill{n}}
-\newcommand{\realCvK}{\tofill{k}}\newcommand{\realCvN}{\tofill{n}}
+\newcommand{\realSamK}{4}\newcommand{\realSamN}{9}
+\newcommand{\realCvK}{1}\newcommand{\realCvN}{9}
+\newcommand{\realSamP}{9}\newcommand{\realCvP}{1}
+\newcommand{\realFisherTask}{0.29}\newcommand{\realFisherPerc}{0.0004}
 
 \lstset{basicstyle=\ttfamily\footnotesize, columns=fullflexible, frame=single, framerule=0.4pt,
         rulecolor=\color{greycol!60}, backgroundcolor=\color{lightbg}, keywordstyle=\color{llmcol}\bfseries,
@@ -62,7 +64,7 @@ Professor: \tofill{name}}
 \maketitle
 
 \begin{abstract}
-Robots can now be told what to do in plain language. One of the most transparent ways to do this is \emph{code as policy}: a large language model (LLM) reads the instruction and writes a short program that calls perception and motion functions, and the robot runs it. The program is readable and checkable, but it can only be as good as what the robot sees: every \texttt{localize\_object("...")} call hides a computer vision pipeline. In this project we ask how much that pipeline matters. We compare a modern text-prompted segmentation model, \textbf{SAM 3}, with \textbf{classical image processing} (colour thresholds, depth, edges, region growing, morphology and connected components) on two testbeds: a simulated Franka arm in LIBERO-Pro driven by NVIDIA's ASPIRE framework, where Gemini writes the programs, and a real bimanual OpenArm with a torso depth camera, where Claude writes the programs and a person approves every motion. In simulation, with model-written programs, SAM 3 succeeded in \simSamK/\simSamN{} episodes (\simSamRate) against \simNoK/\simNoN{} (\simNoRate) without SAM; every failure came from motion, not from a failed perception call, so the brain, not the eyes, was the bottleneck. With ASPIRE's hand-written programs, where only perception changes, both conditions reached \fixSamK/\fixSamN{} (\fixSamRate), with the same outcome on every task: in these scenes, the program decided success and either pipeline saw well enough. SAM 3 was also 2.7 times faster per perception call (1.8~s against 4.9~s), because the pipeline without SAM needs a call to the language model to point. On the real robot, both pipelines located a small orange capsule within a few millimetres of each other, but only SAM 3 separated a white mug from a white box and kept finding a taped square when another object covered part of it. We release the code, the benchmark page and every recorded episode (video, perception images, program, log).
+Robots can now be told what to do in plain language. One of the most transparent ways to do this is \emph{code as policy}: a large language model (LLM) reads the instruction and writes a short program that calls perception and motion functions, and the robot runs it. The program is readable and checkable, but it can only be as good as what the robot sees: every \texttt{localize\_object("...")} call hides a computer vision pipeline. In this project we ask how much that pipeline matters. We compare a modern text-prompted segmentation model, \textbf{SAM 3}, with \textbf{classical image processing} (colour thresholds, depth, edges, region growing, morphology and connected components) on two testbeds: a simulated Franka arm in LIBERO-Pro driven by NVIDIA's ASPIRE framework, where Gemini writes the programs, and a real bimanual OpenArm with a torso depth camera, where Claude writes the programs and a motion planner checks every motion for collisions before it runs. In simulation, with model-written programs, SAM 3 succeeded in \simSamK/\simSamN{} episodes (\simSamRate) against \simNoK/\simNoN{} (\simNoRate) without SAM; every failure came from motion, not from a failed perception call, so the brain, not the eyes, was the bottleneck. With ASPIRE's hand-written programs, where only perception changes, both conditions reached \fixSamK/\fixSamN{} (\fixSamRate), with the same outcome on every task: in these scenes, the program decided success and either pipeline saw well enough. SAM 3 was also 2.7 times faster per perception call (1.8~s against 4.9~s), because the pipeline without SAM needs a call to the language model to point. On the real robot, in 9 pairs of episodes run on the same scenes, SAM 3 returned the intended objects in \realSamP/\realSamN{} episodes against \realCvP/\realCvN{} for classical processing (Fisher's $p = \realFisherPerc$): the classical pipeline lost a faint taped square in the room's light and could not tell one white object from another, while it located saturated objects as precisely as SAM 3. Tasks succeeded in \realSamK/\realSamN{} episodes with SAM 3 and \realCvK/\realCvN{} with classical processing ($p = \realFisherTask$, too few episodes to conclude); every SAM 3 failure came after perception, from reach, grasping or a two-arm handoff. We release the code, the benchmark page and every recorded episode (video, perception images, program, log).
 \end{abstract}
 
 %==========================================================
@@ -225,9 +227,11 @@ def run(r):
     r.move(cap, r.inside(zone))     # a point inside the square, within reach
 \end{lstlisting}
 
-\paragraph{Safety: a person in the loop.} Programs never drive the motors. \texttt{move} posts a step to the robot's live server; a motion planner (by a teammate) plans a collision-checked pick and place, the plan is shown on a web page as a ghost arm, and a person with the emergency stop approves it before it runs. The planner only reaches the near part of the table ($x < 0.55$~m), so \texttt{inside} puts the goal 3~cm inside the square's near edge.
+\paragraph{Safety: programs never drive the motors.} \texttt{move} posts a step to the robot's live server. A motion planner (written by a teammate) plans a pick and place checked against collisions with the table, the objects and the robot itself, and the plan must be approved before it runs; the executor then stops the arm if a joint lags its setpoint or a motor reports a fault. Approval is normally given by a person on a web page that shows the plan as a ghost arm. During the main real-robot session nobody was at that page, so, at our instruction, the run script approved a plan only when the planner marked it complete and collision-free (\texttt{--auto-approve}; recorded in every episode); a person stayed at the robot throughout. The planner only reaches the near part of the table (about $x < 0.55$~m), so goals are placed just inside the square's near edge, and the objects were set out within reach before each pair of episodes. We also asked the planner for a plan without approving it, to check that a move was feasible before running an episode.
 
-\paragraph{Judge.} Success must not depend on the perception being tested. Before the episode, SAM~3 locates the square once as a reference; after the episode, the moved object's position comes from the live server's depth-based object tracker. The episode succeeds if that position lies inside the reference square. A person can override the verdict on the benchmark page after watching the video.
+\paragraph{Tasks and protocol.} We ran five tasks: put a coffee capsule inside the taped square; put a dark tumbler (``cup'') inside the square; put the capsule into the dark cup; put the capsule into a white mug; and put the capsule into the mug, then the mug into the square. For the dark cup, the program asks SAM~3 for a ``black cup'' (score 0.91, against 0.03--0.16 for ``dark blue cup'' or ``navy travel mug'') and the classical pipeline uses its dark-colour threshold. Each run is a \emph{pair}: the classical pipeline first, then SAM~3, on the same scene. When the classical run moved an object, the scene was reset before the SAM~3 run.
+
+\paragraph{Judge.} Success must not depend on the perception being tested. For the square tasks, SAM~3 locates the square once before the episode as a reference, and after the episode the moved object's position comes from the live server's depth-based object tracker; the episode succeeds if that position lies inside the reference square. For the capsule-into-cup tasks, SAM~3 looks after the episode: the capsule must no longer be seen on the table away from the cup. We checked every automatic verdict against the camera and the video, and recorded corrections in the episode: one classical run was a success that the automatic check missed (the capsule was taken back out of the cup by hand before the check), and one SAM~3 run was left unverified because the object was placed out of the camera's view, under the robot's own hand.
 
 \subsection{Recording and the benchmark page}
 
@@ -306,7 +310,41 @@ Figure~\ref{fig:simperc} shows the first perception call of the soup task. LIBER
 \label{fig:realperc}
 \end{figure}
 
-\paragraph{Task success.} With Claude-written programs and every motion approved by a person, SAM~3 succeeded in \realSamK/\realSamN{} capsule episodes and the classical pipeline in \realCvK/\realCvN. \tofill{describe the real runs: failures, retries, what the videos show}
+\paragraph{Task success.} Table~\ref{tab:real} gives the 18 real-robot episodes (9 pairs), and Figure~\ref{fig:realstrip} shows one of them.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lccl}
+\toprule
+Task (pairs) & Classical & SAM 3 & What happened \\
+\midrule
+Cup into square (2) & 0/2 & 2/2 & Classical never found the tape square (and once took the robot's hand for the cup). \\
+Capsule into dark cup (1) & 1/1 & 1/1 & Both succeeded. With SAM 3 the capsule rests in the lid's opening. \\
+Capsule into white mug (1) & 0/1 & 1/1 & Classical took another white object, 0.8~m away, for the mug. \\
+Capsule into mug, mug into square (2) & 0/2 & 0/2 & Classical: square not found. SAM 3: capsule into the mug 2/2, \\
+ & & & \quad then the mug's grasp or two-arm handoff failed. \\
+Capsule into square (3) & 0/3 & 0/3 & Classical: square not found. SAM 3: out of reach; wrong object \\
+ & & & \quad (bug in our matching code, fixed); result hidden under the hand. \\
+\midrule
+Perception returned the intended objects & \realCvP/\realCvN & \realSamP/\realSamN & Fisher's $p = \realFisherPerc$ \\
+Task completed & \realCvK/\realCvN & \realSamK/\realSamN & Fisher's $p = \realFisherTask$ \\
+\bottomrule
+\end{tabular}
+\caption{Real robot, Claude-written programs, the same scene for both pipelines in each pair (classical first). A perception failure means the program's \texttt{find} returned nothing or the wrong object.}
+\label{tab:real}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{images/real_capsule_mug.png}
+\caption{Real robot, SAM 3: the capsule into the white mug standing in the square. The left arm picks the 2~cm capsule and drops it into the mug at rim height in one 25~s motion. The inset in each frame is the latest perception call.}
+\label{fig:realstrip}
+\end{figure}
+
+The perception result is clear. SAM~3 returned the intended objects in every episode (\realSamP/\realSamN), the classical pipeline in one (\realCvP/\realCvN), Fisher's $p = \realFisherPerc$. The classical failures are of two kinds, both expected from the method. First, the taped square: under the room's light the faint tape has little contrast with the light wooden table, and the robot's own hand covers part of it in its resting pose, so the contour-hole detector found nothing in 7 of the 9 classical episodes. Second, colour is not identity: asked for ``the white mug'', the colour threshold returned the largest white object it could see, which was another object 0.8~m away; asked for the dark cup, it once returned the robot's dark hand. When the targets were distinctive in colour (the orange capsule and the dark cup), the classical pipeline located them within a millimetre of SAM~3, and its one complete task succeeded.
+
+Task success is lower and, with 9 episodes per condition, the difference is not significant (\realSamK/\realSamN{} against \realCvK/\realCvN{}, $p = \realFisherTask$). Every SAM~3 failure happened after perception had succeeded. Objects placed beyond the arms' reach were refused by the planner; a capsule resting on a box was merged with the box by the robot's object tracker, and our code asked the planner to move the box (we fixed it by also checking the object's size); the mug's side grasp missed or the two-arm handoff dropped it; and one capsule was put down under the robot's own hand, out of the camera's view. As in simulation, once perception is good enough, motion decides the outcome.
 
 %==========================================================
 \section{Discussion}
@@ -314,7 +352,7 @@ Figure~\ref{fig:simperc} shows the first perception call of the soup task. LIBER
 
 \subsection{Brain or eyes?}
 
-The two simulation experiments tell different parts of the story. When a language model writes the program, motion errors dominate: wrong approach heights, too few steps to converge, grasps that close beside the object. Better segmentation cannot fix a program that asks for an unreachable pose. When the program is fixed, perception is the only thing that changes, and still nothing changed: the same tasks succeeded and failed with both pipelines. In these scenes, one named object stands apart from the others on a plain floor, which is an easy case for any segmentation method; a good enough position is all the program needs. Perception becomes the bottleneck only when the scene makes it hard: similar objects, occlusion, clutter. This is what the real robot showed (two white objects, a partly covered square), and it is where SAM~3's advantage lies. For a code-as-policy system, better eyes pay off once the brain is good enough \emph{and} the scene is hard enough to need them.
+The two simulation experiments tell different parts of the story. When a language model writes the program, motion errors dominate: wrong approach heights, too few steps to converge, grasps that close beside the object. Better segmentation cannot fix a program that asks for an unreachable pose. When the program is fixed, perception is the only thing that changes, and still nothing changed: the same tasks succeeded and failed with both pipelines. In these scenes, one named object stands apart from the others on a plain floor, which is an easy case for any segmentation method; a good enough position is all the program needs. Perception becomes the bottleneck only when the scene makes it hard: similar objects, occlusion, clutter. This is what the real robot showed: a faint tape square partly covered by the robot's hand, several white objects, a dark cup next to a dark robot hand. There, the classical pipeline returned the intended objects in only \realCvP{} of \realCvN{} episodes, SAM~3 in all of them; and the SAM~3 episodes that still failed, failed in motion, like the simulated ones. For a code-as-policy system, better eyes pay off once the brain is good enough \emph{and} the scene is hard enough to need them.
 
 \subsection{Words versus appearance}
 
@@ -322,7 +360,7 @@ Text-prompted segmentation inherits a weakness from language: it segments what a
 
 \subsection{What classical image processing still offers}
 
-The classical pipeline is fast, needs no GPU or training data, and every step can be explained and tuned. On the real robot it located a small, saturated object as precisely as SAM~3. Its limits are exactly those taught in an image processing course: it sees colours and shapes, not objects. Two white objects are the same to a colour threshold, and a shape detector built on a closed contour fails as soon as something occludes it. SAM~3's advantage is semantic and grows with clutter.
+The classical pipeline is fast, needs no GPU or training data, and every step can be explained and tuned. On the real robot it located the small orange capsule and the dark cup as precisely as SAM~3, within a millimetre, and completed a task with them. Its limits are exactly those taught in an image processing course: it sees colours and shapes, not objects. Two white objects are the same to a colour threshold, and a shape detector built on a closed contour fails as soon as something occludes it. SAM~3's advantage is semantic and grows with clutter.
 
 \subsection{Limitations}
 
@@ -330,23 +368,23 @@ The classical pipeline is fast, needs no GPU or training data, and every step ca
   \item \textbf{Small samples.} With 18 episodes per condition, only large differences can be detected. More seeds would narrow the intervals.
   \item \textbf{Low base rate and easy scenes.} With model-written programs, few episodes succeed, which hides perception effects (a floor effect). The simulated scenes have few, well-separated objects; harder scenes (clutter, similar objects) are needed to measure the gap in simulation.
   \item \textbf{Different baselines on each platform.} The sim pipeline without SAM still uses a language model to point; the real one uses only classical processing with parameters written in the program. They answer the same question, but they are not the same method.
-  \item \textbf{Real-robot scale.} Real episodes are slow and need a person at the robot, so there are few of them, on one task and one table.
-  \item \textbf{Judge.} The real-robot judge uses SAM~3 once to locate the square before the run. It is applied identically to both conditions, but it is not fully independent of SAM~3.
+  \item \textbf{Real-robot scale and design.} Nine pairs of episodes on five tasks, one table and one lighting condition. The classical run always came first in a pair, objects were placed by hand within reach, and some early failures came from the set-up (out of reach) or from our own code (the object matching bug), not from the method being compared.
+  \item \textbf{Judge.} The real-robot judge uses SAM~3 as its reference (the square before the run, or the capsule after it). It is applied identically to both conditions, but it is not fully independent of SAM~3; we checked every verdict on the video and recorded two corrections.
 \end{itemize}
 
 \subsection{Safety}
 
-Programs written by a language model can be wrong in ways that are dangerous on a real robot. In this project, model-written code ran without restriction only in simulation. On the real robot, programs could only request motions through a planner that checks collisions, and nothing moved without a person approving the plan with the emergency stop at hand.
+Programs written by a language model can be wrong in ways that are dangerous on a real robot. In this project, model-written code ran without restriction only in simulation. On the real robot, programs could only request motions through a planner that checks collisions, and nothing moved without an approved plan; during the main session plans were approved automatically when the planner marked them complete and collision-free, with a person at the robot. The checks mattered: the planner refused unreachable or colliding moves, and the executor stopped when a grasp closed on nothing. They are not enough on their own, though: one run moved the wrong object (a box under the capsule), and another pushed a mug standing next to the target, both without any check firing.
 
 %==========================================================
 \section{Conclusion and Future Work}
 %==========================================================
 
-We built a benchmark that changes only the eyes of a code-as-policy robot, SAM~3 against classical image processing, in simulation and on a real robot arm, and recorded every episode. With programs written by a language model, success was low in both conditions and limited by motion, not perception. With fixed hand-written programs, both pipelines gave exactly the same outcomes, task by task: in simple simulated scenes, perception was good enough either way. On the real robot, SAM~3 handled what classical processing cannot: two objects of the same colour, and a shape partly hidden by another object. Classical processing remained as precise as SAM~3 for a simple, saturated object, at a fraction of the cost.
+We built a benchmark that changes only the eyes of a code-as-policy robot, SAM~3 against classical image processing, in simulation and on a real robot arm, and recorded every episode. With programs written by a language model, success was low in both conditions and limited by motion, not perception. With fixed hand-written programs, both pipelines gave exactly the same outcomes, task by task: in simple simulated scenes, perception was good enough either way. On the real robot, in 9 pairs of episodes, SAM~3 found the intended objects every time and the classical pipeline once, because a faint, partly hidden shape and several objects of the same colour defeat thresholds and contours; SAM~3 completed \realSamK{} tasks and classical processing \realCvK, a difference that more episodes would be needed to confirm, since motion, not perception, caused every remaining SAM~3 failure. Classical processing remained as precise as SAM~3 for distinctive, saturated objects, at a fraction of the cost.
 
 For future work, we want to:
 \begin{itemize}
-  \item run more seeds and more real-robot episodes, to measure smaller differences;
+  \item run more seeds and more real-robot episodes, with the order of the two pipelines alternated, to measure the difference in task success on the real robot;
   \item let the program-writing model choose its queries from the image (appearance, not category), and give it feedback from failed motions so it can repair its program;
   \item measure the effect of image degradations (noise, blur, low light, compression) and classical enhancement (denoising, CLAHE, gamma) on both pipelines; the code for this study is already in the project (\texttt{fp/preprocess.py});
   \item compare with set-of-mark prompting~\cite{yang2023som}, where the model writes its program from the image annotated by SAM~3.
@@ -364,7 +402,7 @@ Code, the benchmark page and every recorded episode: \url{https://github.com/sud
 
 AI models are part of this project's method, and we also used an AI assistant to build and document it:
 \begin{itemize}
-  \item \textbf{In the experiments.} Gemini writes the simulated robot programs and points at objects in the pipeline without SAM. Claude (Anthropic) writes the real-robot programs. These roles are described in Section~3 and are part of what is evaluated.
+  \item \textbf{In the experiments.} Gemini writes the simulated robot programs and points at objects in the pipeline without SAM. Claude (Anthropic) writes the real-robot programs and, during the main real-robot session, approved the planner's plans when they were marked complete and collision-free, at our instruction and with a person at the robot. These roles are described in Section~3 and are part of what is evaluated.
   \item \textbf{In building the project.} We used Claude as a coding assistant to write the benchmark code, the perception pipelines, the web page and the analysis scripts.
   \item \textbf{In writing.} Claude helped turn our notes and results into this report, draw the diagrams and format the tables and bibliography. The slide illustrations were generated with Gemini's image model.
 \end{itemize}

@@ -1,0 +1,10 @@
+[   0.0s] start, perception = sam3
+[   0.0s] reference (SAM 3, judge only): object <'orange coffee capsule' via sam3: pos (0.580, -0.024, 0.992) top 1.8 cm, size 1.7 x 2.1 cm, score 0.10>, zone <'square of masking tape on the table' via sam3: pos (0.606, 0.202, 0.993) top 0.0 cm, size 19.8 x 20.7 cm, score 0.77>
+[   1.5s] find 'orange coffee capsule': <'orange coffee capsule' via sam3: pos (0.580, -0.024, 0.993) top 1.8 cm, size 1.7 x 2.1 cm, score 0.13>
+[   5.6s] find 'square of masking tape on the table': <'square of masking tape on the table' via sam3: pos (0.606, 0.202, 0.994) top 0.0 cm, size 19.6 x 20.6 cm, score 0.83>
+[   5.6s] goal (0.538, 0.202) inside the square
+[   5.6s] step 4 queued (capsule-brown, 0.2 cm from the program's estimate): waiting for plan and approval
+[   5.6s] step 4 queued
+[   5.9s] step 4 planning
+[   7.7s] step 4 refused: neither arm can reach it where it stands (0.58, -0.03; the arms reach to about x 0.50-0.55 in the middle, less at the sides): the right arm cannot reach it with the hand pointing down: it gets within 6 cm and 3°; the left arm cannot either: the left arm cannot reach it with the hand pointing down: it gets within 8 cm and 4°
+[   9.7s] verdict: FAILURE (object capsule-brown at [0.58, -0.025, 0.986], zone [0.6063070030921883, 0.20207512179858486, 0.9934167160190303])

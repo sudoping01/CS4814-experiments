@@ -1,0 +1,4 @@
+close_gripper: True None
+localize_door: True None
+localize_micro: True None
+move_high: False ik_failed: PyRoki solution exceeds the public pose residual limits

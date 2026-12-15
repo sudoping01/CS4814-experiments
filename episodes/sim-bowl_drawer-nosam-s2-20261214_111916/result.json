@@ -1,0 +1,125 @@
+{
+ "id": "sim-bowl_drawer-nosam-s2-20261214_111916",
+ "platform": "sim",
+ "brain": "gemini",
+ "task": "bowl_drawer",
+ "instruction": "put the black bowl in the bottom drawer of the cabinet and close it",
+ "perception": "nosam",
+ "backend": "vlm_region",
+ "preprocessing": "none",
+ "seed": 2,
+ "started": "2026-12-14 11:19:16",
+ "status": "finished",
+ "success": false,
+ "judge": "auto: LIBERO goal check",
+ "failure": "motion / task not achieved: program_completed",
+ "duration_s": 86.2,
+ "program_error": null,
+ "perception_calls": [
+  {
+   "i": 0,
+   "call": "text",
+   "query": "black bowl",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 1039,
+   "error": null,
+   "t_pre_s": 0.0005,
+   "t_seg_s": 3.0878,
+   "img": {
+    "mean": 126.32553955078124,
+    "contrast": 71.56111180474592,
+    "sharpness": 469.0156583993676
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1312,
+   "vlm_point": [
+    438.4,
+    258.0
+   ]
+  },
+  {
+   "i": 1,
+   "call": "text",
+   "query": "open drawer",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 4563,
+   "error": null,
+   "t_pre_s": 0.0003,
+   "t_seg_s": 4.299,
+   "img": {
+    "mean": 126.94474853515625,
+    "contrast": 71.31903379570545,
+    "sharpness": 481.3903744922578
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1352,
+   "vlm_point": [
+    300.8,
+    281.6
+   ]
+  },
+  {
+   "i": 2,
+   "call": "text",
+   "query": "drawer handle",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 514,
+   "error": null,
+   "t_pre_s": 0.0002,
+   "t_seg_s": 4.8464,
+   "img": {
+    "mean": 128.3858251953125,
+    "contrast": 70.61906865478095,
+    "sharpness": 520.5339064210652
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1805,
+   "vlm_point": [
+    265.6,
+    251.4
+   ]
+  },
+  {
+   "i": 3,
+   "call": "text",
+   "query": "cabinet",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 14784,
+   "error": null,
+   "t_pre_s": 0.0003,
+   "t_seg_s": 4.4589,
+   "img": {
+    "mean": 128.3858251953125,
+    "contrast": 70.61906865478095,
+    "sharpness": 520.5339064210652
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1495,
+   "vlm_point": [
+    180.8,
+    249.3
+   ]
+  }
+ ],
+ "llm_s": 40.2,
+ "llm_tokens": 14395,
+ "termination_reason": "program_completed",
+ "sim_steps": 794,
+ "run": "20261214_111749_bowl_drawer_nosam_s2"
+}

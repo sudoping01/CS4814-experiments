@@ -1,0 +1,4 @@
+open_gripper: True None
+localize_middle_handle: True None
+move_to_pregrasp: True None
+move_to_grasp: False timeout: final trajectory waypoint did not converge

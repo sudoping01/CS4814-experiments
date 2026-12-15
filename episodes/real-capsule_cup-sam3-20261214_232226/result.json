@@ -1,0 +1,101 @@
+{
+ "id": "real-capsule_cup-sam3-20261214_232226",
+ "platform": "real",
+ "brain": "claude",
+ "task": "capsule_cup",
+ "instruction": "Put the orange capsule in the black cup",
+ "perception": "sam3",
+ "dry_run": false,
+ "approved_by": "claude (auto, plan ok)",
+ "started": "2026-12-14 23:22:26",
+ "status": "finished",
+ "success": true,
+ "judge": "auto: task.judge (SAM 3)",
+ "duration_s": 59.3,
+ "program_error": null,
+ "perception_calls": [
+  {
+   "i": 0,
+   "query": "orange coffee capsule",
+   "method": "sam3",
+   "found": true,
+   "error": null,
+   "ms": 3921,
+   "score": 0.150390625,
+   "pos": [
+    0.4894921943370891,
+    -0.008242049706446765,
+    0.9945523841509121
+   ],
+   "size": [
+    0.01914867890756855,
+    0.01981060337756278
+   ],
+   "top": 0.018072996480733784
+  },
+  {
+   "i": 1,
+   "query": "black cup",
+   "method": "sam3",
+   "found": true,
+   "error": null,
+   "ms": 1186,
+   "score": 0.89453125,
+   "pos": [
+    0.46243071277884973,
+    0.41995308487581573,
+    0.9975917836734256
+   ],
+   "size": [
+    0.06354694558503143,
+    0.043637559114637736
+   ],
+   "top": 0.15707636937420227
+  }
+ ],
+ "steps": [
+  {
+   "id": 18,
+   "text": "Put the orange capsule in the black cup",
+   "object": "capsule-brown-40",
+   "to": [
+    0.461,
+    0.4242,
+    1.1548
+   ],
+   "status": "finished",
+   "why": null,
+   "plan": {
+    "version": 21,
+    "skill": "reach_planner/1",
+    "kind": "planner",
+    "complete": true,
+    "ok": true,
+    "why": null,
+    "arm": "left",
+    "grasp": "top",
+    "duration_s": 26.8,
+    "warnings": [
+     "it is only 2 cm tall: the fingertips grip it just above the surface",
+     "carried 8 cm above the highest surface on the way"
+    ],
+    "note": null,
+    "turn_deg": 0,
+    "fail_i": null
+   }
+  }
+ ],
+ "n_steps": 1,
+ "failure": null,
+ "reference": {
+  "object": [
+   0.4893709965141987,
+   -0.00824211308347443,
+   0.9945756167657662
+  ],
+  "zone": null,
+  "object_id": "capsule-brown-40",
+  "final": null
+ },
+ "note": "checked on the camera: the capsule rests in the drinking opening of the cup's lid (the tumbler is closed), not down inside it"
+}

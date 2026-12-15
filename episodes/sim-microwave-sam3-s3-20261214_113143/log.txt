@@ -1,0 +1,5 @@
+Starting task: close the microwave
+close_gripper: True None
+localize_door: True None
+localize_mw: True None
+move_pre_push: False timeout: final trajectory waypoint did not converge

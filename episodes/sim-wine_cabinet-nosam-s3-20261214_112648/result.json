@@ -1,0 +1,50 @@
+{
+ "id": "sim-wine_cabinet-nosam-s3-20261214_112648",
+ "platform": "sim",
+ "brain": "gemini",
+ "task": "wine_cabinet",
+ "instruction": "Put the wine bottle on the top of the drawer",
+ "perception": "nosam",
+ "backend": "vlm_region",
+ "preprocessing": "none",
+ "seed": 3,
+ "started": "2026-12-14 11:26:48",
+ "status": "finished",
+ "success": false,
+ "judge": "auto: LIBERO goal check",
+ "failure": "motion / task not achieved: program_completed",
+ "duration_s": 66.2,
+ "program_error": null,
+ "perception_calls": [
+  {
+   "i": 0,
+   "call": "text",
+   "query": "wine bottle",
+   "backend": "vlm_region",
+   "preprocessing": "none",
+   "ok": true,
+   "n": 1,
+   "score": 0.5,
+   "area_px": 1670,
+   "error": null,
+   "t_pre_s": 0.0002,
+   "t_seg_s": 2.9854,
+   "img": {
+    "mean": 126.5053564453125,
+    "contrast": 43.57085661888926,
+    "sharpness": 250.29006880258922
+   },
+   "psnr_db": null,
+   "vlm_tokens": 1253,
+   "vlm_point": [
+    393.6,
+    262.7
+   ]
+  }
+ ],
+ "llm_s": 49.2,
+ "llm_tokens": 25436,
+ "termination_reason": "program_completed",
+ "sim_steps": 178,
+ "run": "20261214_112542_wine_cabinet_nosam_s3"
+}

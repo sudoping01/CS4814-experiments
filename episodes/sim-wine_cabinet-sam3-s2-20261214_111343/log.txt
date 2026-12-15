@@ -1,0 +1,6 @@
+open_gripper: True None
+localize_bottle: True None
+move_pregrasp: True None
+move_grasp: False timeout: final trajectory waypoint did not converge
+localize_drawer: True None
+move_above_drawer: False ik_failed: PyRoki solution exceeds the public pose residual limits

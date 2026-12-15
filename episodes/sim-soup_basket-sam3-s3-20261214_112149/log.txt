@@ -1,0 +1,11 @@
+open_gripper: True None
+soup_loc: True
+approach_soup: False timeout: final trajectory waypoint did not converge
+descend_soup: False timeout: final trajectory waypoint did not converge
+close_gripper: False timeout: gripper did not reach its target within the step limit
+lift_soup: True None
+basket_loc: True
+above_basket: True None
+into_basket: True None
+open_gripper_release: True None
+retract: True None

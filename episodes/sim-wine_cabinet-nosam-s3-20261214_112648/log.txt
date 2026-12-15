@@ -1,0 +1,4 @@
+open_gripper: True
+bottle localization: True
+move pregrasp: True
+move grasp: False

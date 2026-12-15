@@ -1,0 +1,9 @@
+open_gripper: True
+localize target: True
+pre_grasp: True
+grasp: False
+close_gripper: True
+pull_step 1 : True
+pull_step 2 : True
+pull_step 3 : True
+open_gripper: True

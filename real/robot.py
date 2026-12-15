@@ -98,11 +98,14 @@ def _h264(src: Path, dst: Path):
 
 
 class Robot:
-    def __init__(self, episode_dir, perception="sam3", approve_timeout_s=600, record=True, dry=False):
+    def __init__(self, episode_dir, perception="sam3", approve_timeout_s=600, record=True, dry=False, auto_approve=False):
         assert perception in ("sam3", "classic")
         self.dir = Path(episode_dir)
         (self.dir / "perception").mkdir(parents=True, exist_ok=True)
         self.perception, self.approve_timeout_s, self.dry = perception, approve_timeout_s, dry
+        # auto_approve: nobody at the live page; approve a plan only if the planner marks it complete and ok (user's
+        # instruction, 2026-12-14). The planner's collision checks and the executor's tracking checks still apply.
+        self.auto_approve = auto_approve
         self.calls, self.steps, self.log_lines = [], [], []
         self.rec = Recorder(self.dir / "video.mp4") if record else None
         self.t0 = time.time()
@@ -183,9 +186,17 @@ class Robot:
         if best is None:
             return None, None
         d = float(np.hypot(best["pos"][0] - thing.pos[0], best["pos"][1] - thing.pos[1]))
+        # the size must fit too: a capsule lying on a box is merged into the box in the object layer, and the nearest
+        # object by position alone was the box (2026-12-14: the arm moved the box, the capsule fell off)
+        seen = max(thing.size[:2]) if thing.size else None
+        r = best.get("r") or (max((best.get("box") or {}).get("size", [0, 0])[:2]) / 2 if best.get("box") else None)
+        if seen and r and 2 * r > max(2.0 * seen, seen + 0.04):
+            self.say(f"move: nearest tracked object {best['id']} is {200 * r:.0f} cm wide, the program's object "
+                     f"{100 * seen:.0f} cm: not the same thing")
+            return None, d
         return (best if d <= max_d else None), d
 
-    def move(self, thing, to, text=None) -> bool:
+    def move(self, thing, to, text=None, on=None) -> bool:
         """Pick `thing` and put it down at `to` ([x, y, z]). True when the planner ran it to the end."""
         if thing is None:
             self.say("move: nothing to move (perception found nothing)")
@@ -196,7 +207,16 @@ class Robot:
             self.steps.append({"text": text, "status": "no_match", "d": d})
             return False
         text = text or f"[final-project] move {thing.name} to ({to[0]:.2f}, {to[1]:.2f})"
-        body = {"kind": "move", "text": text[:200], "object": obj["id"], "to": [float(v) for v in to], "on": "table"}
+        on_id = "table"
+        if on is not None:                                   # put it on/in another object: the planner wants its id
+            tgt, _ = self._match(on, max_d=0.06)
+            if tgt is None:
+                self.say(f"move: cannot find {on.name!r} in the object layer"); self.steps.append({"text": text, "status": "no_match"})
+                return False
+            # put it in at the rim's height: the base of the object goes there (asking for the target's base height
+            # pushed it through the mug's bottom: "the object would hit the surface")
+            on_id, to = tgt["id"], [tgt["pos"][0], tgt["pos"][1], tgt["pos"][2] + (tgt.get("h") or 0.09)]
+        body = {"kind": "move", "text": text[:200], "object": obj["id"], "to": [float(v) for v in to], "on": on_id}
         for k in ("r", "h", "box"):
             if obj.get(k) is not None:
                 body[k] = obj[k]
@@ -218,6 +238,15 @@ class Robot:
                 last = s["status"]
                 why = f": {s.get('why')}" if s.get("why") else ""
                 self.say(f"step {sid} {last}{why}" + ("  -> approve it on the live page (:8010)" if last == "proposed" else ""))
+                if last == "proposed" and self.auto_approve:
+                    p = s.get("plan") or {}
+                    if p.get("ok") and p.get("complete"):
+                        _post(f"/step/{sid}/approve", {"version": p["version"]})
+                        self.say(f"step {sid}: plan ok ({p.get('arm')} arm, {p.get('duration_s')} s, warnings "
+                                 f"{p.get('warnings')}): approved by Claude (auto-approve)")
+                    else:
+                        _post(f"/step/{sid}/cancel", {})
+                        self.say(f"step {sid}: plan not ok, cancelled")
             if last in ("approved", "running"):
                 approved = True
             if last in ("finished", "done", "failed", "refused", "cancelled"):
